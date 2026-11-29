@@ -15,6 +15,13 @@ https://github.com/dannylisandy-arch/aplikasi-desktop/releases/tag/installer
 | MediaPro | MediaPro-Setup.exe |
 | PDF Studio | PDFStudio-Setup.exe |
 
+## Label versi otomatis
+Workflow `.github/workflows/label-versi-installer.yml` membaca versi asli di dalam setiap installer
+(.exe) di rilis **installer** dan menulisnya sebagai label aset, mis. `MailPro-Setup.exe (v1.10.0)`.
+Nama file dan link download tetap sama. Katalog katalog-danny.pages.dev menampilkan versi dari label ini,
+jadi cukup ganti file installer di rilis; label dan katalog ikut berubah sendiri (paling lambat 3 jam,
+atau langsung lewat **Actions → Label versi installer → Run workflow**).
+
 ## SaveAll Desktop: build otomatis
 Folder `SaveAll-Desktop/` berisi kode sumbernya. Setiap ada perubahan di folder itu,
 GitHub Actions (`.github/workflows/saveall-desktop.yml`) otomatis mem-build installer di Windows

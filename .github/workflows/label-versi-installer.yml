@@ -1,0 +1,44 @@
+# Label versi installer: baca versi asli di dalam setiap .exe pada rilis "installer"
+# lalu tulis sebagai label aset, mis. "MailPro-Setup.exe (v1.10.0)".
+# Nama file dan link download TIDAK berubah. Katalog katalog-danny.pages.dev membaca label ini,
+# jadi versi di katalog selalu sama dengan file yang diunduh.
+# Jalan otomatis tiap 3 jam, setelah build SaveAll Desktop, atau manual (Actions > Run workflow).
+# Credit to Danny Lisandy
+name: Label versi installer
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_run:
+    workflows: ['SaveAll Desktop - build installer']
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/label_versi.py'
+      - '.github/workflows/label-versi-installer.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: label-versi-installer
+  cancel-in-progress: false
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pefile==2024.8.26
+      - name: Tulis label versi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/label_versi.py "$GITHUB_REPOSITORY" installer
