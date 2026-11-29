@@ -1,0 +1,109 @@
+MediaPro Player - Riwayat Versi
+================================
+
+v1.0.13 (29 Nov 26)
+- Perbaikan suara film 5.1 (WEB/Netflix, dll.) sangat kecil walau 200%:
+  banyak laptop/driver melaporkan speaker 5.1/7.1 walau hanya ada 2 speaker
+  atau headset, sehingga dialog di kanal tengah hilang. Kini suara 5.1/7.1
+  digabung ke stereo oleh MediaPro (seperti GOM): dialog masuk kiri+kanan.
+- Menu baru Audio > Paksa stereo (aktif bawaan). Matikan hanya bila memakai
+  speaker 5.1 sungguhan.
+
+v1.0.12 (29 Nov 26)
+- Suara terlalu kecil walau 200% (terutama film/siaran WEB seperti Netflix):
+  * Penguat di atas 100% kini sampai +12 dB (4x) di 200%, naik rata
+    (150% = +6 dB). Di v1.0.11 hanya 2x sehingga terasa kecil.
+  * Normalisasi volume lebih kuat: dialog pelan diangkat +12 dB, bagian keras
+    ditekan supaya tidak pecah. Dialog dan sorak/musik jadi lebih rata.
+
+v1.0.11 (29 Nov 26)
+- Perbaikan volume digeser naik malah mengecil, digeser turun kadang hilang:
+  * Output audio diganti ke DirectSound (Windows 7 s.d. 11). Output bawaan VLC
+    mengubah volume sesi aplikasi di mixer Windows secara tidak langsung; nilai
+    itu diingat Windows dan bisa diubah driver/aplikasi lain.
+  * Kurva slider dibuat rata: dulu 30% sudah hampir tak terdengar (kurva
+    pangkat tiga VLC). Sekarang 50% = setengah keras, 20% masih terdengar,
+    dan menaikkan slider selalu membuat suara lebih keras.
+
+v1.0.10 (29 Nov 26)
+- Perbaikan suara ngaco saat volume dinaik-turunkan:
+  * Pengecekan volume terus-menerus dari v1.0.9 dihapus (bisa bentrok dengan
+    slider). Volume kini dikirim ke VLC lewat satu jalur saja, paling sering
+    tiap 80 ms saat slider digeser, ditambah sekali 1,5 dtk setelah file mulai.
+  * Penguat di atas 100% dibuat linear: 150% = 1,5x, 200% = 2x. Sebelumnya
+    200% = 8x lebih keras sehingga suara pecah/kresek dan melonjak tajam.
+  * Normalisasi volume diperhalus: hanya compressor lembut, normvol yang
+    membuat volume memompa naik turun dibuang.
+
+v1.0.9 (29 Nov 26)
+- Perbaikan volume kadang kecil kadang besar: volume VLC kini dijaga selalu
+  sama dengan slider. Sebelumnya VLC kadang memasang ulang volume sendiri saat
+  file baru mulai, ganti trek audio, colok/cabut headset, dll.
+- Status bisu juga dijaga tetap sama saat pindah file.
+- Baru: Audio > Normalisasi volume (suara rata), aktif bawaan. Dialog yang
+  pelan diangkat, ledakan/musik/iklan yang keras diredam, dan level antar
+  file disamakan. Bisa dimatikan; video yang diputar lanjut dari posisi sama.
+
+v1.0.8 (29 Nov 26)
+- Tidak hang lagi saat disk sibuk (mis. sedang download): mesin VLC disiapkan
+  di latar belakang dan perintah buka/stop file berjalan di thread terpisah,
+  jendela tetap responsif.
+- Pembukaan aplikasi jauh lebih cepat: daftar plugin VLC (plugins.dat) dibuat
+  saat build, jadi tidak memeriksa ~400 file plugin setiap kali dibuka.
+
+v1.0.7 (29 Nov 26)
+- Lanjut otomatis kini hanya memasukkan file dari judul yang SAMA
+  (Episode 1, 2, 3 / S01E01, S01E02 / Part 1, 2), bukan semua video di folder.
+  Tag seperti [Grup], (1080p), x264, WEB-DL diabaikan saat mencocokkan.
+  Film tunggal tanpa nomor episode tidak menarik file lain.
+
+v1.0.6 (26 Nov 26)
+- Perbaikan BUAT-INSTALLER: VLC hasil unduhan resmi sempat ditolak
+  ("Isi ZIP VLC tidak sesuai") dan folder versi lama tidak terdeteksi.
+  Pengecekan diperbaiki dan alasan penolakan kini ditampilkan.
+
+v1.0.5 (26 Nov 26)
+- Build jadi sekali klik: cukup BUAT-INSTALLER.bat (komponen, compile, Setup).
+- Komponen VLC & .NET disimpan di cache %LOCALAPPDATA%\MediaPro-Build dan
+  otomatis diambil dari folder versi lama: update berikutnya tanpa unduh ulang.
+
+v1.0.4 (26 Nov 26)
+- Lanjut otomatis berdasarkan nama file: buka 1 file (dobel-klik, Ctrl+O,
+  seret-lepas) -> file sejenis lain di folder yang sama ikut masuk playlist,
+  urut nama alami (Episode 2 sebelum Episode 10), lalu diputar berurutan.
+- Bisa dimatikan di menu Playlist > Buka 1 file: lanjut otomatis...
+
+v1.0.3 (21 Nov 26)
+- Ikon file per jenis seperti GOM: MP4, MKV, AVI, MP3, FLAC, M3U8, dll.
+  Video oranye, audio hijau, playlist ungu, label format tercetak di ikon.
+- Tiap jenis file punya nama sendiri di Explorer (mis. "Video MP4 (MediaPro)").
+- Installer: hilangkan peringatan "x64 is deprecated" di Inno Setup baru.
+
+v1.0.2 (21 Nov 26)
+- Asosiasi file langsung jadi: opsi Setup "Jadikan MediaPro pemutar default".
+  Windows 7 otomatis; Windows 8/10/11 MediaPro terdaftar resmi di Default Apps
+  dan halamannya dibuka (Windows melarang aplikasi mengubah default sendiri).
+- Menu Bantuan > Jadikan pemutar default (juga untuk versi portable).
+- Uninstall mengembalikan pemutar default sebelumnya (Windows 7).
+
+v1.0.1 (21 Nov 26)
+- Installer kini membawa .NET Framework 4.8 offline: dipasang otomatis bila
+  komputer (mis. Windows 7) belum punya .NET 4.x. Klien cukup 1 file Setup.
+- Skrip 1-AMBIL-KOMPONEN.bat (VLC + .NET), verifikasi tanda tangan Microsoft.
+
+v1.0.0 (21 Nov 26)
+- Rilis pertama, mendukung Windows 7 SP1 sampai Windows 11 (32 & 64-bit).
+- Mesin putar libVLC 3.0: hampir semua format video/audio tanpa install codec
+  (MKV, MP4, AVI, FLV, WMV, MOV, TS, VOB, WEBM, MP3, FLAC, AAC, WAV, OPUS, dll).
+- Buka file, folder (termasuk subfolder), URL/stream, dan seret-lepas.
+- Playlist: tambah, hapus, urut ulang, acak, ulangi, simpan/muat M3U.
+- Lanjutkan dari posisi terakhir per file, daftar file terakhir.
+- Subtitle: otomatis (nama file sama), muat file, pilih trek, sinkron +/-.
+- Audio: pilih trek, sinkron +/-, equalizer preset, kanal kiri/kanan, volume s.d. 200%.
+- Video: rasio aspek, crop, zoom, deinterlace, warna (kecerahan, kontras,
+  saturasi, hue, gamma), screenshot, maju per frame.
+- Kecepatan 0.25x - 4x, ulang A-B, lompat ke waktu.
+- Layar penuh dengan kontrol muncul otomatis, selalu di atas, OSD di layar.
+- Pintasan keyboard ala GOM/KMPlayer, roda mouse untuk volume.
+- Layar tidak mati/sleep saat video diputar.
+- Installer dengan asosiasi file (Buka dengan MediaPro).

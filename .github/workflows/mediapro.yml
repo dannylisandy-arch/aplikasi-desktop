@@ -1,0 +1,77 @@
+# MediaPro: build installer otomatis di Windows (GitHub Actions), lalu upload ke rilis "installer"
+# sebagai MediaPro-Setup.exe (nama tetap, link katalog tidak berubah).
+# Jalan sendiri setiap ada perubahan di folder MediaPro, atau manual lewat tab Actions > Run workflow.
+# Credit to Danny Lisandy
+name: MediaPro - build installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'MediaPro/**'
+      - '.github/workflows/mediapro.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mediapro
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: MediaPro
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Ambil komponen (VLC 32-bit + .NET 4.8 offline)
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\komponen.ps1; if ($LASTEXITCODE -ne 0) { throw 'Komponen gagal.' }
+
+      - name: 2. Build MediaPro.exe
+        shell: cmd
+        run: |
+          set "CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+          set "OUT=%CD%\dist\MediaPro"
+          if exist "%OUT%" rmdir /s /q "%OUT%"
+          mkdir "%OUT%"
+          "%CSC%" /nologo /target:winexe /platform:x86 /optimize+ /codepage:65001 /out:"%OUT%\MediaPro.exe" /win32icon:app.ico /win32manifest:app.manifest /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll src\*.cs
+          if errorlevel 1 exit /b 1
+          copy /y MediaPro.exe.config "%OUT%\" >nul
+          copy /y README.txt "%OUT%\" >nul
+          copy /y CHANGELOG.txt "%OUT%\" >nul
+          copy /y app.ico "%OUT%\" >nul
+          xcopy /e /i /y /q demo "%OUT%\demo" >nul
+          xcopy /e /i /y /q icons "%OUT%\icons" >nul
+          xcopy /e /i /y /q vlc "%OUT%\vlc" >nul
+          exit /b 0
+
+      - name: 3. Buat installer (Inno Setup 6)
+        shell: cmd
+        run: |
+          set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+          if not exist "%ISCC%" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
+          if not exist "%ISCC%" choco install innosetup -y --no-progress
+          if not exist "%ISCC%" set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+          "%ISCC%" /Q installer.iss
+          if errorlevel 1 exit /b 1
+
+      - name: 4. Upload ke rilis "installer"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $out = Join-Path $PWD 'installer-output'
+          $exe = Get-ChildItem $out -Filter 'MediaPro-Setup-v*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Installer MediaPro tidak ditemukan.' }
+          $f = Join-Path $out 'MediaPro-Setup.exe'
+          Copy-Item $exe.FullName $f -Force
+          Write-Host "MediaPro-Setup.exe  SHA-256 $((Get-FileHash $f -Algorithm SHA256).Hash)"
+          gh release upload installer $f --clobber -R $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Upload ke rilis gagal.' }
+          Write-Host "Selesai: $($exe.Name) diunggah sebagai MediaPro-Setup.exe"

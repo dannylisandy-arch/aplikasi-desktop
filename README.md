@@ -27,3 +27,9 @@ Folder `SaveAll-Desktop/` berisi kode sumbernya. Setiap ada perubahan di folder 
 GitHub Actions (`.github/workflows/saveall-desktop.yml`) otomatis mem-build installer di Windows
 dan mengunggahnya ke rilis **installer** (menimpa versi lama). Bisa juga dijalankan manual:
 tab **Actions → SaveAll Desktop - build installer → Run workflow**.
+
+## MediaPro: build otomatis
+Folder `MediaPro/` berisi kode sumbernya. Setiap ada perubahan di folder itu,
+GitHub Actions (`.github/workflows/mediapro.yml`) otomatis mem-build installer di Windows
+dan mengunggahnya ke rilis **installer** sebagai `MediaPro-Setup.exe` (menimpa versi lama).
+Bisa juga dijalankan manual: tab **Actions → MediaPro - build installer → Run workflow**.
