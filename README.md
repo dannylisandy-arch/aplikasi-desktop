@@ -7,7 +7,7 @@ https://github.com/dannylisandy-arch/aplikasi-desktop/releases/tag/installer
 
 | Aplikasi | File |
 |---|---|
-| SaveAll Desktop (Windows 10/11) | SaveAll-Desktop-Setup.exe |
+| SaveAll Desktop (Windows 10/11) | SaveAll-Desktop-Setup-win10.exe |
 | SaveAll Desktop (Windows 7/8) | SaveAll-Desktop-Setup-win7.exe |
 | ArsipPro | ArsipPro-Setup.exe |
 | GaleriPro | GaleriPro-Setup.exe |

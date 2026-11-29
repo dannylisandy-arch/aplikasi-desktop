@@ -57,8 +57,8 @@ jobs:
           $w10 = Get-ChildItem $out -Filter 'SaveAll-Desktop-Setup-v*-win10.exe' | Select-Object -First 1
           $w7  = Get-ChildItem $out -Filter 'SaveAll-Desktop-Setup-v*-win7.exe'  | Select-Object -First 1
           if (-not $w10) { throw 'Installer Windows 10/11 tidak ditemukan.' }
-          Copy-Item $w10.FullName (Join-Path $out 'SaveAll-Desktop-Setup.exe') -Force
-          $files = @((Join-Path $out 'SaveAll-Desktop-Setup.exe'))
+          Copy-Item $w10.FullName (Join-Path $out 'SaveAll-Desktop-Setup-win10.exe') -Force
+          $files = @((Join-Path $out 'SaveAll-Desktop-Setup-win10.exe'))
           if ($w7) {
             Copy-Item $w7.FullName (Join-Path $out 'SaveAll-Desktop-Setup-win7.exe') -Force
             $files += (Join-Path $out 'SaveAll-Desktop-Setup-win7.exe')
@@ -69,4 +69,7 @@ jobs:
           }
           gh release upload installer @files --clobber -R $env:GITHUB_REPOSITORY
           if ($LASTEXITCODE -ne 0) { throw 'Upload ke rilis gagal.' }
-          Write-Host "Selesai: $($w10.Name) diunggah sebagai SaveAll-Desktop-Setup.exe"
+          # nama lama (tanpa -win10) dihapus supaya tidak dobel; link katalog memakai -win10
+          gh release delete-asset installer SaveAll-Desktop-Setup.exe -y -R $env:GITHUB_REPOSITORY 2>$null
+          $global:LASTEXITCODE = 0
+          Write-Host "Selesai: $($w10.Name) diunggah sebagai SaveAll-Desktop-Setup-win10.exe"
