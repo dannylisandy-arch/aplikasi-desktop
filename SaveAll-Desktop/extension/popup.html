@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SaveAll</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="24" height="24">
+  <h1>SaveAll</h1>
+  <span class="ver" id="ver" title="Changelog" style="cursor:pointer">v-</span>
+  <span class="grow"></span>
+  <span class="lang-sw no-tr" title="Bahasa / Language"><button data-l="id">ID</button><button data-l="en">EN</button></span>
+  <button class="icon" id="btnSearchT" title="Cari torrent">&#128270;</button>
+  <button class="icon" id="btnTorFile" title="Buka file .torrent dari komputer">&#129522;</button>
+  <button class="icon" id="btnMgr" title="Manajer Unduhan">&#11015;</button>
+  <button class="icon" id="btnHist" title="Riwayat Unduhan">&#128339;</button>
+  <button class="icon hidden" id="btnLog" title="Changelog">&#9776;</button>
+  <button class="icon" id="btnSet" title="Pengaturan">&#9881;</button>
+</header>
+
+<div class="status" id="status"><span class="dot"></span><span id="statusText">Memeriksa helper&hellip;</span></div>
+
+<main>
+  <!-- Panel utama sesuai tab aktif -->
+  <section id="card" class="card"></section>
+  <section id="streamCard" class="card hidden"></section>
+  <section id="imgCard" class="card hidden"></section>
+
+  <!-- Helper belum terpasang -->
+  <section id="setup" class="card hidden">
+    <h2>Helper belum terpasang</h2>
+    <p class="muted">Untuk video (YouTube dan situs lain), torrent dan fitur lain, SaveAll butuh program pendamping gratis di komputer. Cukup sekali pasang:</p>
+    <button class="btn" id="btnGetHelper">Download helper</button>
+    <ol>
+      <li>Ekstrak ZIP helper (atau pakai folder helper dari ZIP SaveAll).</li>
+      <li>Windows: klik dua kali install.bat</li>
+      <li>Mac/Linux: jalankan install.sh</li>
+      <li>Tutup semua jendela browser, lalu buka lagi.</li>
+    </ol>
+    <p class="muted small">ID ekstensi: <code id="extId"></code></p>
+    <p class="muted small err" id="setupErr"></p>
+    <button class="btn ghost" id="btnRecheck">Cek lagi</button>
+  </section>
+
+  <section id="adCard" class="card hidden">
+    <p style="margin:0 0 6px"><b>File hosting: <span id="adCardHost"></span></b></p>
+    <p class="muted small" style="margin:0 0 8px">Unduh file di halaman ini lewat AllDebrid: tanpa antre, tanpa batas kecepatan, dengan beberapa koneksi.</p>
+    <button class="btn" id="btnAdPage">Unduh lewat AllDebrid</button>
+    <div id="adMsg"></div>
+  </section>
+
+  <section id="helperUpd" class="card hidden">
+    <p style="margin:0 0 6px"><b>Helper versi baru tersedia</b> <span class="muted small" id="helperUpdVer"></span></p>
+    <p class="muted small" style="margin:0 0 8px">Unduh lalu jalankan install.bat sekali lagi supaya perbaikan terbaru berfungsi.</p>
+    <button class="btn" id="btnUpdHelper">Perbarui helper</button>
+  </section>
+
+  <section id="jobsWrap" class="hidden">
+    <div class="row between"><h3>Unduhan berjalan</h3><span><button class="link" id="btnHist2">Riwayat</button> &middot; <button class="link" id="btnMgr2">Manajer</button><button class="link hidden" id="btnClear">Bersihkan</button></span></div>
+    <ul id="jobs"></ul>
+  </section>
+
+  <section id="settings" class="card hidden">
+    <h2>Pengaturan</h2>
+    <label>Lokasi simpan saat mengunduh</label>
+    <label class="tog"><input type="radio" name="askDir" value="ask" id="askYes"> Tanya setiap kali (folder terakhir diingat)</label>
+    <label class="tog"><input type="radio" name="askDir" value="fixed" id="askNo"> Selalu simpan ke folder ini:</label>
+    <input id="dir" type="text" spellcheck="false" placeholder="Default: Downloads/SaveAll">
+    <div class="row gap">
+      <button class="btn" id="btnSaveDir">Simpan</button>
+      <button class="btn ghost" id="btnPickDir">Ubah&hellip;</button>
+      <button class="btn ghost" id="btnOpenDir">Buka folder</button>
+    </div>
+    <p class="muted small" style="margin-top:6px">Telegram: memakai jendela "Simpan sebagai" browser bila "Tanya setiap kali" dipilih.</p>
+    <hr>
+    <div class="row between"><label style="margin:0">Daftar lokasi simpan</label><span class="muted small" id="savedCount">0/8</span></div>
+    <p class="muted small" style="margin:2px 0 6px">Muncul di menu "Simpan ke" setiap kali mengunduh. Maksimal 8 lokasi; nama bisa diubah.</p>
+    <ul id="savedDirs" class="saved-list"></ul>
+    <input id="newSavedDir" type="text" spellcheck="false">
+    <div class="row gap">
+      <button class="btn" id="btnAddSaved">Tambah</button>
+      <button class="btn ghost" id="btnPickSaved">&#128194; Pilih folder&hellip;</button>
+    </div>
+    <p class="muted small err" id="savedMsg"></p>
+    <hr>
+    <div class="row between"><label style="margin:0">Folder otomatis per jenis file</label><span class="muted small" id="catCount"></span></div>
+    <label class="tog" style="margin-top:4px"><input type="checkbox" id="catOn"> Aktifkan (seperti kategori di IDM)</label>
+    <p class="muted small" style="margin:0 0 6px">Jenis file yang punya folder langsung disimpan ke sana tanpa ditanya. Jenis tanpa folder tetap memakai menu "Simpan ke".</p>
+    <ul id="cats" class="cat-list"></ul>
+    <div class="row gap">
+      <button class="btn ghost" id="btnAddCat">+ Kategori</button>
+      <button class="link" id="btnResetCat">Kembalikan bawaan</button>
+    </div>
+    <p class="muted small err" id="catMsg"></p>
+    <hr>
+    <div class="row between"><label style="margin:0">Jenis file yang diingat</label><span class="muted small" id="lrnCount"></span></div>
+    <label class="tog" style="margin-top:4px"><input type="checkbox" id="lrnOn"> Ingat folder yang dipilih untuk tiap jenis file</label>
+    <p class="muted small" style="margin:0 0 6px">Pilih folder sekali di menu "Simpan ke" &rarr; file berjenis sama berikutnya langsung ke folder itu. Jenis baru tetap ditanya.</p>
+    <ul id="lrnList" class="lrn-list"></ul>
+    <button class="link" id="btnLrnClear">Lupakan semua</button>
+    <hr>
+    <label for="optImgFmt">Gambar WebP / AVIF (mis. dari Instagram) disimpan sebagai:</label>
+    <select id="optImgFmt" style="width:100%;margin:4px 0 2px">
+      <option value="jpg">JPG (paling umum, ukuran kecil)</option>
+      <option value="png">PNG (tanpa penurunan kualitas, ukuran besar)</option>
+      <option value="orig">Format asli (WebP / AVIF)</option>
+    </select>
+    <p class="muted small" style="margin:0 0 6px">Diubah otomatis setelah diunduh (butuh ffmpeg dari pemasang helper). Gambar JPG, PNG, GIF dan WebP bergerak tidak diubah.</p>
+    <hr>
+    <label>Jendela proses &amp; Manajer Unduhan</label>
+    <label for="optView" style="margin:4px 0 2px">Saat unduhan dimulai, tampilkan:</label>
+    <select id="optView" style="width:100%;margin-bottom:6px">
+      <option value="progress">Jendela proses per unduhan (ala IDM)</option>
+      <option value="manager">Manajer Unduhan</option>
+      <option value="none">Tidak ada jendela</option>
+    </select>
+    <label class="tog"><input type="checkbox" id="optProgClose"> Tutup jendela proses otomatis setelah selesai</label>
+    <label class="tog"><input type="checkbox" id="optHistDone"> Tampilkan Riwayat Unduhan setelah unduhan selesai</label>
+    <label class="tog"><input type="checkbox" id="optDiscard"> Hapus otomatis unduhan yang gagal / dibatalkan (beserta sisa filenya)</label>
+    <label class="tog"><input type="checkbox" id="optMgrClose"> Tutup Manajer Unduhan otomatis setelah semua selesai</label>
+    <p class="muted small" style="margin:0">Riwayat unduhan ada di jendela tersendiri: klik &#128339; di atas.</p>
+    <hr>
+    <label class="tog"><input type="checkbox" id="optOverlay"> Tampilkan tombol unduh di atas video</label>
+    <label class="tog"><input type="checkbox" id="optOverlayImg"> Tampilkan tombol unduh di atas gambar</label>
+    <hr>
+    <label>Tangkap stream (situs streaming)</label>
+    <label class="tog"><input type="checkbox" id="optStream"> Aktifkan Tangkap stream</label>
+    <p class="muted small" style="margin:0 0 6px">Untuk situs yang videonya tidak terbaca langsung (mis. situs drama &amp; anime). SaveAll mencatat alamat video (m3u8/mpd/mp4) yang diputar halaman. Setelah aktif: muat ulang halaman (F5), putar videonya, lalu klik ikon SaveAll &rarr; "Stream terdeteksi". Video ber-DRM tidak bisa diunduh.</p>
+    <p class="muted small err" id="streamMsg"></p>
+    <hr>
+    <label>Situs yang tombolnya disembunyikan</label>
+    <div class="small" id="overlaySites"></div>
+    <hr>
+    <label>SaveAll Desktop (aplikasi Windows)</label>
+    <label class="tog"><input type="checkbox" id="optDesk"> Kirim unduhan ke SaveAll Desktop (bila terpasang)</label>
+    <p class="muted small" id="deskInfo" style="margin:0 0 6px">Tombol Download, klik kanan, link file dan torrent langsung masuk ke daftar SaveAll Desktop, seperti IDM.</p>
+    <hr>
+    <label>Unduhan file (ala IDM)</label>
+    <label class="tog"><input type="checkbox" id="optCapture"> Ambil alih unduhan browser untuk jenis file ini:</label>
+    <input id="captureExts" type="text" spellcheck="false">
+    <div class="row gap" style="margin-bottom:6px">
+      <label for="conns" style="margin:0">Koneksi per file</label>
+      <select id="conns"><option>4</option><option selected>8</option><option>16</option></select>
+    </div>
+    <p class="muted small">Klik kanan link &rarr; "Unduh file dari link ini" juga memakai unduhan cepat ini.</p>
+    <hr>
+    <label>Torrent &amp; magnet</label>
+    <label class="tog"><input type="checkbox" id="optTorClick"> Klik link magnet / .torrent langsung ke SaveAll</label>
+    <label class="tog"><input type="checkbox" id="optTorAsk"> Tanya file mana yang diunduh (torrent berisi banyak file)</label>
+    <div class="row gap" style="margin-bottom:6px">
+      <label for="torSeed" style="margin:0">Berbagi balik</label>
+      <select id="torSeed">
+        <option value="off">Berhenti saat selesai</option>
+        <option value="r1">Sampai rasio 1.0 (maks 4 jam)</option>
+        <option value="r2">Sampai rasio 2.0 (maks 4 jam)</option>
+      </select>
+    </div>
+    <p class="muted small">Alamat IP Anda terlihat oleh pengguna lain di torrent yang sama. Unduh hanya konten yang legal.</p>
+    <hr>
+    <label>AllDebrid (torrent lewat server)</label>
+    <p class="muted small" style="margin:0 0 6px">Torrent yang tidak jalan di komputer (0 peer, diblokir provider, situs privat) bisa diunduh server AllDebrid dulu, lalu hasilnya otomatis diunduh ke komputer dengan cepat. Butuh akun premium AllDebrid.</p>
+    <label for="adKey" style="margin:0">API key AllDebrid</label>
+    <div class="row gap" style="margin:2px 0 4px">
+      <input id="adKey" type="password" spellcheck="false" autocomplete="off" placeholder="Tempel API key di sini" style="flex:1;min-width:0">
+      <button class="btn ghost" id="adEye" type="button" title="Tampilkan / sembunyikan" style="width:auto;padding:4px 8px">&#128065;</button>
+    </div>
+    <div class="row gap" style="margin-bottom:4px">
+      <button class="btn ghost" id="adSave" style="width:auto">Simpan &amp; cek</button>
+      <button class="btn ghost" id="adGet" style="width:auto">Ambil API key</button>
+    </div>
+    <p class="small" id="adInfo" style="margin:0 0 6px"></p>
+    <div class="row gap" style="margin-bottom:4px">
+      <label for="torVia" style="margin:0">Torrent diunduh</label>
+      <select id="torVia">
+        <option value="local">Di komputer ini (bawaan)</option>
+        <option value="ad">Selalu lewat AllDebrid</option>
+      </select>
+    </div>
+    <label class="tog"><input type="checkbox" id="adHosters"> Link file hosting (Rapidgator, 1fichier, Nitroflare, dll.) otomatis dibuka lewat AllDebrid</label>
+    <p class="muted small">Di jendela proses torrent juga ada tombol "Kirim ke AllDebrid" untuk torrent yang macet. API key hanya disimpan di browser ini dan hanya dikirim ke api.alldebrid.com.</p>
+    <hr>
+    <label>Audio, subtitle &amp; thumbnail</label>
+    <label class="tog"><input type="checkbox" id="setSubs"> Sertakan subtitle (.srt) saat unduh video/audio</label>
+    <label class="tog"><input type="checkbox" id="setThumb"> Sertakan thumbnail (.jpg)</label>
+    <label for="subLangs" style="margin-top:4px">Bahasa subtitle (kode, dipisah koma)</label>
+    <input id="subLangs" type="text" spellcheck="false" placeholder="id,en">
+    <button class="btn ghost" id="btnSaveMedia">Simpan</button>
+    <hr>
+    <label>Situs yang memakai login Anda</label>
+    <div class="small" id="loginSites"></div>
+    <hr>
+    <label>Situs diblokir provider</label>
+    <label class="tog"><input type="checkbox" id="optDns"> DNS aman untuk helper (DNS over HTTPS)</label>
+    <p class="muted small" style="margin:0 0 6px">Mengatasi error "Hostname mismatch" / "CERTIFICATE_VERIFY_FAILED" karena situs diblokir provider (Internet Positif). Helper mencari alamat situs lewat DNS terenkripsi Cloudflare/Google; bila tidak bisa dicapai, otomatis kembali ke DNS biasa. Hanya berlaku untuk helper SaveAll, tidak mengubah pengaturan Windows.</p>
+    <hr>
+    <p class="muted small" id="toolInfo"></p>
+    <button class="btn ghost" id="btnUpdate">Perbarui yt-dlp</button>
+    <p class="muted small" id="updateMsg"></p>
+    <p class="muted small">Video Telegram disimpan ke folder unduhan default browser.</p>
+  </section>
+
+  <section id="changelog" class="card hidden">
+    <h2>Changelog</h2>
+    <div id="logList"></div>
+  </section>
+</main>
+<footer class="credit">Credit to <b>Danny Lisandy</b> &middot; <span id="credVer"></span></footer>
+<script src="compat.js"></script>
+<script src="guard.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="perm.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

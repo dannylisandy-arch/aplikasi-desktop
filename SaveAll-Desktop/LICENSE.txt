@@ -1,0 +1,21 @@
+﻿SaveAll Desktop
+Hak cipta (c) 2026 Danny Lisandy. Semua hak dilindungi.
+Credit to Danny Lisandy
+
+Anda boleh memasang dan memakai SaveAll Desktop untuk keperluan pribadi.
+Tanpa izin tertulis dari Danny Lisandy, Anda TIDAK boleh:
+  - mengubah, menghapus, atau menyembunyikan tulisan credit / nama pembuat;
+  - menjual, menerbitkan ulang, atau membagikan SaveAll Desktop (atau versi
+    yang diubah) atas nama orang lain.
+
+Unduh hanya konten yang Anda berhak unduh. Pengguna bertanggung jawab atas
+apa yang diunduhnya.
+
+Komponen pihak ketiga yang ikut dibundel, masing-masing tunduk pada
+lisensinya sendiri:
+  - Python (Python Software Foundation License)
+  - yt-dlp (Unlicense), gallery-dl (GPLv2), requests/urllib3/idna/certifi/
+    charset-normalizer/mutagen/websockets (lisensi masing-masing, open source)
+  - ffmpeg build GPL (GPLv3), aria2 (GPLv2), Deno (MIT)
+  - Microsoft .NET Framework 4.8 dan Visual C++ Redistributable (lisensi
+    Microsoft, hanya di versi Windows 7)

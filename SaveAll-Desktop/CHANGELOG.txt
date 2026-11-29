@@ -1,0 +1,147 @@
+﻿SaveAll Desktop - Changelog
+Credit to Danny Lisandy
+
+v1.2.11 (2026-11-29)
+- Baru: selesai install, layar terakhir installer menjelaskan langkah pasang add-on ke browser,
+  dan pilihan (tercentang) "Buka SaveAll Desktop dan tampilkan panduan memasang add-on ke
+  browser" langsung membuka panduannya. Berlaku juga saat update dari versi lama.
+- Panduan pasang add-on diperjelas langkah demi langkah: hapus SaveAll lama, Developer mode,
+  Load unpacked + Ctrl+V + Select Folder (folder tampak kosong itu normal), tutup browser sampai
+  benar-benar keluar, cek "Helper aktif"; Firefox perlu versi 2.22.0 ke atas.
+- Panduan tidak tampil dua kali bila dibuka dari installer sekaligus pertama kali dibuka.
+
+v1.2.10 (2026-11-29)
+- Perbaikan: unduhan tidak lagi tertahan selamanya di "Menghubungi server…". Bila server diam
+  (sering terjadi pada link AllDebrid setelah beberapa file), dicoba ulang otomatis sampai 3x
+  ("Server belum menjawab, mencoba lagi…"), lalu gagal dengan pesan jelas.
+- Link AllDebrid yang macet otomatis dibuka ulang dari link aslinya (dapat server baru), maks. 2x.
+- Unduhan yang berhenti total (2,5 menit tanpa data) dihentikan dan bisa dilanjutkan (Lanjut),
+  tidak menggantung di daftar dan tidak menahan antrean.
+- Link AllDebrid diunduh dengan maks. 4 koneksi per file (server AllDebrid membatasi jumlah
+  koneksi; terlalu banyak membuat file berikutnya macet).
+- Mesin unduh helper v2.10.4.
+
+v1.2.9 (2026-11-29)
+- Baru: jendela progres untuk setiap unduhan, seperti IDM. Klik Download di browser (atau tambah
+  satu link) langsung memunculkan jendela berisi nama file, link, status, ukuran, terunduh,
+  kecepatan, sisa waktu, folder simpan dan bilah progres, dengan tombol Jeda/Lanjut, Batal,
+  Sembunyikan, lalu Buka file / Buka folder saat selesai. Pilihan "Tutup otomatis bila selesai".
+- Klik dua kali unduhan yang belum selesai di daftar membuka jendela progresnya; klik kanan ->
+  Jendela progres. Unduhan yang sudah selesai tetap dibuka filenya saat diklik dua kali.
+- Pengaturan: "Tampilkan jendela progres untuk setiap unduhan" (bawaan nyala).
+- Tambah banyak link sekaligus tidak membuka banyak jendela (maksimal 8 jendela progres).
+
+v1.2.8 (2026-11-29)
+- Baru: pengaturan sumber cari torrent. Tombol "Sumber..." di jendela Cari torrent (juga di
+  Pengaturan -> Atur sumber): nyalakan/matikan Internet Archive, tambah sampai 5 sumber Torznab
+  (Jackett / Prowlarr) dengan nama, alamat dan API key (tombol Lihat/Sembunyi), centang untuk
+  memakai, tombol Tes untuk mencoba sumber sebelum disimpan.
+- Baris info di jendela Cari torrent menampilkan sumber yang aktif.
+- Pengaturan Torznab lama (1 sumber) otomatis dipindah ke daftar sumber baru.
+- Keamanan: alamat harus http/https, API key disimpan terenkripsi DPAPI, jawaban Torznab tetap
+  diperiksa (tanpa DTD/entity XML), hanya link http/https/magnet yang diterima.
+
+v1.2.7 (2026-11-28)
+- Perbaikan: video tegak (YouTube Shorts / drama vertikal 1080x1920) dengan kualitas 1080p,
+  720p, dll. tidak lagi gagal "Requested format is not available". Kualitas kini dihitung
+  dari sisi terpendek video; bila ukuran itu tidak ada, otomatis diambil yang terdekat.
+- README: penjelasan kenapa tombol Download bisa lari ke jendela extension (helper terpisah
+  merebut sambungan) dan cara membetulkannya.
+- Mesin unduh helper v2.10.3.
+
+v1.2.6 (2026-11-27)
+- SaveAll dari toko Opera (addons.opera.com) kini tersambung ke mesin unduh SaveAll Desktop.
+- Mesin unduh helper v2.10.2.
+
+v1.2.5 (2026-11-25)
+- Jendela "Pasang extension browser": tombol Firefox langsung membuka halaman resmi SaveAll di
+  Firefox Add-ons (addons.mozilla.org/firefox/addon/saveall), tinggal klik "Add to Firefox".
+  Link koleksi semua add-on Danny Lisandy ada di README.
+
+v1.2.4 (2026-11-25)
+- Jendela "Pasang extension browser": tombol Firefox langsung membuka koleksi resmi
+  "Danny Lisandy Add-ons" di Firefox Add-ons (SaveAll, ReachAll, ShieldAll), bukan halaman pencarian.
+
+v1.2.3 (2026-11-24)
+- Build: 2-BUILD.bat hanya meng-compile file program yang benar. Salinan seperti Util_1.cs /
+  Program_2.cs (muncul bila saat menimpa folder dipilih "simpan keduanya") tidak lagi bikin gagal.
+- README: cara menimpa folder lama dengan benar (pilih "Replace", bukan "Keep both").
+
+v1.2.2 (2026-11-24)
+- Build: komponen disimpan sekali di %LOCALAPPDATA%\SaveAll Desktop Build dan dipakai lagi oleh
+  setiap versi baru. 2-BUILD.bat mengambil komponen otomatis bila folder ini belum punya,
+  jadi tidak gagal lagi walau langsung dijalankan tanpa langkah 1.
+- Baru: BUILD-SEMUA.bat, sekali klik untuk langkah 1, 2 dan 3.
+
+v1.2.1 (2026-11-24)
+- Perbaikan: unduhan video (YouTube dll.) tampil dengan judul aslinya sejak mulai mengunduh,
+  bukan "watch". Playlist tampil dengan nama playlist-nya.
+- Mesin unduh helper v2.10.1.
+
+v1.2.0 (2026-11-24)
+- Baru: kategori unduhan seperti IDM (Video, Audio, Program, Arsip, Dokumen, Gambar, Torrent).
+  Tiap kategori bisa punya folder sendiri dan daftar jenis file sendiri (Pengaturan -> Kategori & folder,
+  atau "Atur kategori & folder" di jendela Tambah link). Tombol "Isi otomatis" membuat subfolder
+  Downloads\Video, Downloads\Audio, dst.
+- Jendela Tambah link: pilihan Kategori (Otomatis sesuai jenis file / pilih sendiri / tanpa kategori).
+  Folder "Simpan ke" otomatis mengikuti folder kategori.
+- Unduhan dari extension browser juga masuk ke kategori dan folder kategorinya.
+- Daftar unduhan bisa disaring per kategori (kotak saring di kanan atas).
+
+v1.1.4 (2026-11-24)
+- Perbaikan build: 3-BUAT-INSTALLER.bat gagal "Type mismatch" (installer.iss baris 141).
+
+v1.1.3 (2026-11-24)
+- Installer: mesin unduh SaveAll yang sedang dipakai browser (Python, aria2, ffmpeg, Deno dari folder
+  SaveAll Desktop) dihentikan otomatis, jadi pertanyaan "applications are using files: Python" tidak
+  muncul lagi saat memperbarui. Extension di browser otomatis menyambung lagi. Begitu juga saat uninstall.
+
+v1.1.2 (2026-11-24)
+- Perbaikan build: 1-AMBIL-KOMPONEN.bat berhenti diam-diam setelah "yt-dlp terpasang".
+  yt-dlp, gallery-dl dan paket pendukungnya kini diunduh langsung oleh skrip (SHA-256 dari PyPI),
+  tanpa menjalankan Python saat build. Lebih jarang dicurigai antivirus.
+- Setiap error di skrip build kini selalu ditampilkan beserta nomor barisnya.
+
+v1.1.1 (2026-11-24)
+- Perbaikan build: 1-AMBIL-KOMPONEN.bat memeriksa Python yang sudah ada. Bila ada file yang hilang
+  (mis. dihapus antivirus, error "No module named '_socket'"), Python otomatis diunduh ulang.
+- README: cara menangani peringatan antivirus (Kaspersky dll.) saat build.
+
+v1.1.0 (2026-11-24)
+- Baru: unduhan dari extension SaveAll di browser (2.22.0 ke atas) langsung masuk ke daftar
+  SaveAll Desktop, seperti IDM: tombol Download di atas video, klik kanan, link file dan torrent.
+  SaveAll Desktop otomatis terbuka di tray bila belum jalan; muncul notifikasi "Ditambahkan dari browser".
+- Login situs (cookie), Referer dan pilihan subtitle dari browser ikut dipakai; cookie hanya di memori.
+- File .torrent yang diambil browser disimpan di folder pengaturan sehingga tetap bisa dilanjutkan.
+- Mesin unduh helper v2.10.0.
+
+v1.0.1 (2026-11-24)
+- Baru: folder extension SaveAll (Chrome, Edge, Opera, Brave, Vivaldi) ikut dibawa installer.
+- Baru: jendela "Pasang extension browser" (tombol Extension browser, juga di Pengaturan, dan
+  otomatis muncul saat pertama kali dibuka). Mendeteksi browser yang terpasang; Firefox langsung
+  membuka halaman SaveAll di Firefox Add-ons, browser lain membuka halaman extension + folder
+  extension (alamatnya disalin) untuk "Load unpacked".
+
+v1.0.0 (2026-11-24)
+- Rilis pertama SaveAll Desktop: aplikasi Windows untuk mengunduh video, audio,
+  file, torrent dan link file hosting, mirip IDM.
+- Dua versi installer: Windows 10/11 (lengkap) dan Windows 7/8 (terbatas: Python 3.8,
+  yt-dlp lama, tanpa Deno, sehingga YouTube terbatas).
+- Satu installer membawa semua komponen: Python, yt-dlp, gallery-dl, ffmpeg, aria2,
+  Deno (Windows 10/11), serta .NET 4.8 dan Visual C++ Runtime (Windows 7).
+- Daftar unduhan dengan progres, kecepatan dan sisa waktu; jeda, lanjut, coba lagi,
+  batal, hapus, buka file/folder; antrean dengan jumlah unduhan bersamaan.
+- Tambah banyak link sekaligus (video, audio MP3, file, torrent, magnet), pilih kualitas
+  dan folder. Pantau clipboard dan seret link ke jendela.
+- Torrent: pilih file di dalam torrent, seeding opsional, cari torrent (Internet Archive
+  dan Jackett/Prowlarr lewat Torznab).
+- AllDebrid: torrent lewat server AllDebrid, link Rapidgator/1fichier/Nitroflare dll.
+  otomatis dibuka lewat AllDebrid, tombol "Kirim ke AllDebrid" untuk torrent macet.
+- Extension SaveAll di browser otomatis memakai mesin unduh SaveAll Desktop
+  (helper\install.bat tidak perlu lagi).
+- Ikon di pojok kanan bawah, jalan saat Windows mulai, bahasa Indonesia/English,
+  tema terang/gelap, pintasan keyboard (F1).
+- Keamanan: komponen diperiksa SHA-256/tanda tangan saat build, API key terenkripsi
+  (DPAPI), tanpa hak Administrator saat dipakai.
+- Mesin unduh (helper v2.9.2): data disimpan di folder pengguna, yt-dlp bisa diperbarui
+  tanpa pip.

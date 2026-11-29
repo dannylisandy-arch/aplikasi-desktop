@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SaveAll - Proses unduhan</title>
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="16" height="16">
+  <b>SaveAll</b><span class="ver" id="ver">v-</span>
+  <span class="grow"></span>
+  <span class="credit">Credit to <b>Danny Lisandy</b> &middot; <span id="credVer"></span></span>
+  <span class="lang-sw no-tr" title="Bahasa / Language"><button data-l="id">ID</button><button data-l="en">EN</button></span>
+</header>
+<main>
+  <fieldset class="box">
+    <legend>Status unduhan</legend>
+    <div class="url no-tr" id="pUrl"></div>
+    <table class="kv">
+      <tr><td>Nama file</td><td class="no-tr" id="pTitle">Memuat&hellip;</td></tr>
+      <tr><td>Status</td><td id="pStatus"></td></tr>
+      <tr><td>Ukuran file</td><td id="pSize">-</td></tr>
+      <tr><td>Terunduh</td><td id="pGot">-</td></tr>
+      <tr><td>Kecepatan</td><td id="pSpeed">-</td></tr>
+      <tr><td>Sisa waktu</td><td id="pEta">-</td></tr>
+      <tr><td>Bisa dilanjutkan</td><td id="pResume">-</td></tr>
+      <tr><td>Disimpan di</td><td class="no-tr" id="pDir">-</td></tr>
+    </table>
+  </fieldset>
+  <div class="bar" id="pBarBox"><i id="pBar"></i><span id="pPct"></span></div>
+  <div class="msg" id="pMsg"></div>
+  <div class="btns">
+    <button id="aDetails">&laquo; Sembunyikan rincian</button>
+    <span class="grow"></span>
+    <button id="aOpenFile" class="hidden">Buka file</button>
+    <button id="aOpenDir" class="hidden">Buka folder</button>
+    <button id="aPause" class="hidden">Jeda</button>
+    <button id="aResume" class="hidden">Lanjutkan</button>
+    <button id="aRetry" class="hidden">Coba lagi</button>
+    <button id="aDebrid" class="hidden" title="Unduh torrent ini lewat server AllDebrid, lalu hasilnya diunduh ke komputer">Kirim ke AllDebrid</button>
+    <button id="aCancel" class="hidden">Batal</button>
+    <button id="aDiscard" class="hidden" title="Hapus dari daftar beserta sisa file yang belum jadi">Hapus</button>
+  </div>
+  <section id="pDetails">
+    <div class="cap">Posisi awal dan progres unduhan per koneksi</div>
+    <div class="segs" id="pSegs"></div>
+    <div class="tbl">
+      <table class="conn">
+        <thead><tr><th>N.</th><th>Terunduh</th><th>Info</th></tr></thead>
+        <tbody id="pConns"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <label><input type="checkbox" id="optClose"> Tutup otomatis setelah selesai</label>
+  <button class="link" id="aMgr">Manajer Unduhan</button>
+</footer>
+<script src="compat.js"></script>
+<script src="guard.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="progress.js"></script>
+</body>
+</html>

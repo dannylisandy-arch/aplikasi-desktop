@@ -1,0 +1,16 @@
+﻿# SaveAll Desktop - contoh link (data demo). Credit to Danny Lisandy.
+# Semua contoh di bawah adalah konten legal / domain publik / lisensi terbuka.
+# Di jendela "Tambah link" klik "Isi contoh link (demo)", lalu klik Unduh.
+# Baris yang diawali tanda # diabaikan.
+
+# 1. File video langsung (Big Buck Bunny, Blender Foundation, CC BY 3.0)
+https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
+
+# 2. Video YouTube (kanal resmi Blender) - di versi Windows 7 bisa gagal (YouTube terbatas)
+https://www.youtube.com/watch?v=aqz-KE-bpKQ
+
+# 3. Torrent dari Internet Archive (domain publik)
+https://archive.org/download/BigBuckBunny_124/BigBuckBunny_124_archive.torrent
+
+# 4. Link magnet (Sintel, Blender Foundation, CC BY 3.0)
+magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10&dn=Sintel

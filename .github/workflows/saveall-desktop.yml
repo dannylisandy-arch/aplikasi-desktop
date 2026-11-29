@@ -1,0 +1,72 @@
+# SaveAll Desktop: build installer otomatis di Windows (GitHub Actions), lalu upload ke rilis "installer".
+# Jalan sendiri setiap ada perubahan di folder SaveAll-Desktop, atau manual lewat tab Actions > Run workflow.
+# Credit to Danny Lisandy
+name: SaveAll Desktop - build installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'SaveAll-Desktop/**'
+      - '.github/workflows/saveall-desktop.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: saveall-desktop
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      NOPAUSE: '1'
+    defaults:
+      run:
+        working-directory: SaveAll-Desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Ambil komponen (Windows 10/11 dan Windows 7)
+        shell: cmd
+        run: |
+          call 1-AMBIL-KOMPONEN.bat semua
+          if errorlevel 1 exit /b 1
+
+      - name: 2. Build SaveAll.exe
+        shell: cmd
+        run: |
+          call 2-BUILD.bat
+          if errorlevel 1 exit /b 1
+
+      - name: 3. Buat installer (Inno Setup 6)
+        shell: cmd
+        run: |
+          call 3-BUAT-INSTALLER.bat semua
+          if errorlevel 1 exit /b 1
+
+      - name: 4. Upload ke rilis "installer"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $out = Join-Path $PWD 'installer-output'
+          $w10 = Get-ChildItem $out -Filter 'SaveAll-Desktop-Setup-v*-win10.exe' | Select-Object -First 1
+          $w7  = Get-ChildItem $out -Filter 'SaveAll-Desktop-Setup-v*-win7.exe'  | Select-Object -First 1
+          if (-not $w10) { throw 'Installer Windows 10/11 tidak ditemukan.' }
+          Copy-Item $w10.FullName (Join-Path $out 'SaveAll-Desktop-Setup.exe') -Force
+          $files = @((Join-Path $out 'SaveAll-Desktop-Setup.exe'))
+          if ($w7) {
+            Copy-Item $w7.FullName (Join-Path $out 'SaveAll-Desktop-Setup-win7.exe') -Force
+            $files += (Join-Path $out 'SaveAll-Desktop-Setup-win7.exe')
+          }
+          foreach ($f in $files) {
+            $h = (Get-FileHash $f -Algorithm SHA256).Hash
+            Write-Host "$([IO.Path]::GetFileName($f))  SHA-256 $h"
+          }
+          gh release upload installer @files --clobber -R $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Upload ke rilis gagal.' }
+          Write-Host "Selesai: $($w10.Name) diunggah sebagai SaveAll-Desktop-Setup.exe"

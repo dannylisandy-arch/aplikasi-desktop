@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SaveAll - Manajer Unduhan</title>
+<link rel="stylesheet" href="manager.css">
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="22" height="22">
+  <h1>SaveAll</h1>
+  <span class="ver" id="ver">v-</span>
+  <span class="sub" id="subTitle">Manajer Unduhan</span>
+  <span class="grow"></span>
+  <span class="total" id="total"></span>
+  <span class="lang-sw no-tr" title="Bahasa / Language"><button data-l="id">ID</button><button data-l="en">EN</button></span>
+  <button class="btn sm only-mgr" id="btnHist" title="Buka Riwayat Unduhan di jendela terpisah">&#128339; Riwayat</button>
+  <button class="btn sm only-hist" id="btnMgrOpen" title="Buka Manajer Unduhan">&#11015; Manajer Unduhan</button>
+  <button class="btn sm only-mgr" id="btnLinks" title="Tempel satu atau banyak link untuk diunduh (Rapidgator, magnet, file langsung, ...)">&#10133; Tambah link</button>
+  <button class="btn sm only-mgr" id="btnSearch" title="Cari file torrent">&#128270; Cari torrent</button>
+  <button class="btn sm only-mgr" id="btnTor" title="Unduh dari file .torrent yang ada di komputer">&#129522; Buka .torrent</button>
+</header>
+
+<main>
+  <!-- Tambah link -->
+  <section class="tpanel hidden" id="lPanel">
+    <div class="tp-head"><b>&#10133; Tambah link</b><span class="grow"></span><button class="link" id="lClose">Tutup</button></div>
+    <textarea id="lText" rows="5" spellcheck="false" placeholder="Tempel link di sini, satu per baris (Rapidgator, 1fichier, magnet, link file langsung, ...)" style="width:100%;box-sizing:border-box;font:inherit;resize:vertical"></textarea>
+    <div class="row" style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap">
+      <button class="btn primary" id="lGo">Unduh semua</button>
+      <span class="muted" id="lMsg" style="min-width:0;overflow-wrap:anywhere"></span>
+    </div>
+    <p class="s-note">Link dari situs file hosting yang didukung AllDebrid otomatis dibuka lewat AllDebrid (isi API key di Pengaturan SaveAll). Link magnet / .torrent diunduh sebagai torrent.</p>
+  </section>
+  <!-- Cari torrent -->
+  <section class="tpanel hidden" id="sPanel">
+    <div class="tp-head"><b>&#128270; Cari torrent</b><span class="grow"></span><button class="link" id="sSrcBtn">&#9881; Sumber</button><button class="link" id="sClose">Tutup</button></div>
+    <form class="s-form" id="sForm"><input type="search" id="sQ" placeholder="Judul, nama file, atau kata kunci…" spellcheck="false" maxlength="200">
+      <button class="btn primary" id="sGo" type="submit">Cari</button></form>
+    <div class="s-srcs" id="sSrcs"></div>
+    <div class="s-cfg hidden" id="sCfg">
+      <div class="tp-sub">Sumber pencarian</div>
+      <label class="tp-chk"><input type="checkbox" id="sIA"> Internet Archive (bawaan: film lama, musik, buku, software &amp; konten domain publik)</label>
+      <p class="s-note">Tambah sumber lain lewat <b>Jackett</b> atau <b>Prowlarr</b> (aplikasi gratis yang menghubungkan banyak situs torrent). Pasang di komputer Anda, lalu salin alamat <b>Torznab</b> dan <b>API key</b> dari aplikasi itu ke sini.</p>
+      <ul class="s-list" id="sList"></ul>
+      <div class="s-add">
+        <input id="sNName" placeholder="Nama (mis. Jackett)" maxlength="40" spellcheck="false">
+        <input id="sNUrl" placeholder="Alamat Torznab, mis. http://127.0.0.1:9117/api/v2.0/indexers/all/results/torznab/" spellcheck="false">
+        <input id="sNKey" placeholder="API key" spellcheck="false" autocomplete="off">
+        <button class="btn" id="sAdd">+ Tambah sumber</button>
+      </div>
+      <div class="msg err" id="sCfgMsg"></div>
+    </div>
+    <div class="msg" id="sMsg"></div>
+    <div class="s-legend hidden" id="sLegend"><span class="se">&#9650; Seeder</span> = sudah punya file utuh &amp; mengirim (makin banyak makin cepat) &middot; <span class="le">&#9660; Leecher</span> = sedang mengunduh</div>
+    <ul class="s-res" id="sRes"></ul>
+    <div id="sWhere" class="hidden">
+      <div class="tp-sub" id="sWhereT">Simpan ke &mdash; klik folder untuk mulai</div>
+      <div id="sDirs"></div>
+      <button class="btn" id="sPick">&#128194; Pilih folder lain&hellip;</button>
+      <button class="link" id="sBack">&larr; Kembali ke hasil</button>
+    </div>
+    <p class="s-note">Unduh hanya konten yang legal atau milik Anda. Alamat IP Anda terlihat oleh pengguna lain di torrent yang sama.</p>
+  </section>
+  <!-- Buka file .torrent dari komputer -->
+  <section class="tpanel hidden" id="tPanel">
+    <div class="tp-head"><b>&#129522; Buka file .torrent</b><span class="grow"></span><button class="link" id="tpClose">Tutup</button></div>
+    <label class="drop" id="tpDrop"><input type="file" id="tpInput" accept=".torrent,application/x-bittorrent" multiple hidden>
+      <span>Seret file .torrent ke sini, atau <u>pilih file&hellip;</u></span><small>Bisa beberapa file sekaligus (maks 20)</small></label>
+    <ul class="tp-files" id="tpFiles"></ul>
+    <div id="tpWhere" class="hidden">
+      <div class="tp-sub">Simpan ke &mdash; klik folder untuk mulai</div>
+      <div id="tpDirs"></div>
+      <button class="btn" id="tpPick">&#128194; Pilih folder lain&hellip;</button>
+      <label class="tp-chk"><input type="checkbox" id="tpLearn" checked> Ingat: file TORRENT berikutnya langsung ke folder ini</label>
+    </div>
+    <div class="msg err" id="tpMsg"></div>
+  </section>
+  <!-- Detail unduhan yang dipilih -->
+  <section class="detail" id="detail">
+    <div class="empty" id="empty">Belum ada unduhan. Klik "Unduh" di atas video, gambar, atau link mana pun.</div>
+    <div id="dBody" class="hidden">
+      <div class="d-top">
+        <div class="kind" id="dKind"></div>
+        <div class="grow">
+          <div class="d-title" id="dTitle"></div>
+          <div class="d-url" id="dUrl"></div>
+        </div>
+      </div>
+      <div class="d-status" id="dStatus"></div>
+      <!-- Torrent berisi banyak file: pilih yang mau diunduh -->
+      <div id="dSel" class="hidden">
+        <div class="sel-head"><b>Pilih isi torrent</b><span class="grow"></span>
+          <button class="link" id="selAll">Pilih semua</button><button class="link" id="selNone">Kosongkan</button></div>
+        <ul class="sel-list" id="selList"></ul>
+        <div class="sel-foot"><span id="selInfo"></span><span class="grow"></span>
+          <button class="btn primary" id="aStartSel">&#11015; Mulai unduh</button></div>
+      </div>
+      <!-- Saat berjalan: progres lengkap -->
+      <div id="dLive">
+        <div class="bigbar"><i id="dBar"></i><span id="dPct"></span></div>
+        <div class="segs" id="dSegs" title="Progres tiap koneksi"></div>
+        <dl class="grid">
+          <div><dt>Ukuran</dt><dd id="dSize">-</dd></div>
+          <div><dt>Terunduh</dt><dd id="dGot">-</dd></div>
+          <div><dt>Kecepatan</dt><dd id="dSpeed">-</dd></div>
+          <div><dt>Sisa waktu</dt><dd id="dEta">-</dd></div>
+          <div><dt>Koneksi</dt><dd id="dConns">-</dd></div>
+          <div><dt>Jenis</dt><dd id="dType">-</dd></div>
+          <div class="wide"><dt>Disimpan di</dt><dd id="dDir">-</dd></div>
+        </dl>
+      </div>
+      <!-- Setelah selesai: riwayat & lokasi file saja -->
+      <div id="dDone" class="hidden">
+        <div class="loc-label">Lokasi file</div>
+        <div class="loc">
+          <span class="loc-ico">&#128193;</span>
+          <span class="loc-path" id="hPath"></span>
+          <button class="btn sm" id="aCopy" title="Salin lokasi file">Salin</button>
+        </div>
+        <dl class="grid">
+          <div><dt>Ukuran</dt><dd id="hSize">-</dd></div>
+          <div><dt>Selesai</dt><dd id="hTime">-</dd></div>
+          <div><dt>Jenis</dt><dd id="hType">-</dd></div>
+        </dl>
+      </div>
+      <div class="msg" id="dMsg"></div>
+      <div class="actions">
+        <button class="btn" id="aPause">❚❚ Jeda</button>
+        <button class="btn" id="aResume">▶ Lanjutkan</button>
+        <button class="btn primary" id="aRetry">&#8635; Coba lagi</button>
+        <button class="btn primary" id="aOpenFile">Buka file</button>
+        <button class="btn" id="aOpenDir">📂 Buka folder</button>
+        <button class="btn danger" id="aCancel">✕ Batal</button>
+        <button class="btn danger" id="aDiscard" title="Hapus dari daftar beserta sisa file yang belum jadi">&#128465; Hapus</button>
+        <button class="btn ghost" id="aRemove" title="Hapus dari riwayat (file tidak ikut terhapus)">Hapus dari riwayat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daftar semua unduhan -->
+  <section class="list">
+    <div class="tabs" id="tabs">
+      <button data-f="running" class="on only-mgr">Berjalan</button>
+      <button data-f="done" class="only-mgr">Selesai</button>
+      <button data-f="failed" class="only-mgr">Gagal</button>
+      <input type="search" id="q" class="only-hist" placeholder="Cari di riwayat…" spellcheck="false">
+      <span class="grow"></span>
+      <button class="link" id="btnClear"><span class="only-mgr" title="Hapus yang sudah selesai/gagal dari daftar ini (tetap ada di Riwayat)">Bersihkan daftar</span><span class="only-hist" title="Hapus riwayat unduhan (file tidak ikut terhapus)">Bersihkan riwayat</span></button>
+    </div>
+    <ul id="rows"></ul>
+  </section>
+</main>
+
+<div class="dropcover hidden" id="dropCover">&#129522; Lepas file .torrent di sini</div>
+<footer>
+  <label class="only-mgr"><input type="checkbox" id="optAuto"> Munculkan jendela proses untuk setiap unduhan</label>
+  <label class="only-mgr"><input type="checkbox" id="optClose"> Tutup Manajer otomatis setelah semua selesai</label>
+  <span class="grow"></span>
+  <span class="credit">Credit to <b>Danny Lisandy</b> · <span id="credVer"></span></span>
+</footer>
+<script src="compat.js"></script>
+<script src="guard.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="manager.js"></script>
+</body>
+</html>
