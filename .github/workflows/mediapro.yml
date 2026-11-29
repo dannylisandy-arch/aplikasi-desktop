@@ -29,6 +29,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 0. Unduh VLC dan .NET ke cache (curl, ikut redirect mirror)
+        shell: pwsh
+        run: |
+          $cache = Join-Path $env:LOCALAPPDATA 'MediaPro-Build'
+          New-Item -ItemType Directory -Force -Path $cache | Out-Null
+          $v = '3.0.21'
+          $name = "vlc-$v-win32.zip"
+          curl.exe -fL --retry 3 -o (Join-Path $cache $name) "https://download.videolan.org/pub/videolan/vlc/$v/win32/$name"
+          if ($LASTEXITCODE -ne 0) { throw 'Unduh VLC gagal.' }
+          curl.exe -fL --retry 3 -o (Join-Path $cache 'ndp48-x86-x64-allos-enu.exe') 'https://go.microsoft.com/fwlink/?linkid=2088631'
+          if ($LASTEXITCODE -ne 0) { throw 'Unduh .NET 4.8 gagal.' }
+          # SHA-256 VLC dan tanda tangan Microsoft tetap dicek oleh tools\komponen.ps1
+
       - name: 1. Ambil komponen (VLC 32-bit + .NET 4.8 offline)
         shell: pwsh
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\komponen.ps1; if ($LASTEXITCODE -ne 0) { throw 'Komponen gagal.' }
