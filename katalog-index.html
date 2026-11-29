@@ -207,7 +207,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><span class="mark"><i class="fa-solid fa-layer-group"></i></span><span class="js-nama">Danny Lisandy Apps</span></a>
     <div style="display:flex;align-items:center;gap:10px">
-      <button class="ver js-ver" title="Lihat changelog">v1.8.0</button>
+      <button class="ver js-ver" title="Lihat changelog">v1.8.1</button>
       <a class="btn btn-wa js-wa" role="button" data-msg="umum"><i class="fa-brands fa-whatsapp"></i><span class="hide-sm">Konsultasi</span></a>
     </div>
   </div>
@@ -248,7 +248,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> <b class="js-nama">Danny Lisandy Apps</b> · <span class="js-vertext">v1.8.0</span></span>
+    <span>© <span id="yr"></span> <b class="js-nama">Danny Lisandy Apps</b> · <span class="js-vertext">v1.8.1</span></span>
     <span>Credit to <b>Danny Lisandy</b> · <button class="lnk" id="btnAdmin">Admin</button></span>
   </div>
 </footer>
@@ -258,7 +258,7 @@
 <div id="adminPage">
   <div class="abar">
     <div class="wrap">
-      <div style="display:flex;align-items:center;gap:10px;font-weight:800"><i class="fa-solid fa-gear"></i> Admin Katalog <button class="ver js-ver">v1.8.0</button></div>
+      <div style="display:flex;align-items:center;gap:10px;font-weight:800"><i class="fa-solid fa-gear"></i> Admin Katalog <button class="ver js-ver">v1.8.1</button></div>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="hide-sm" id="adminEmail" style="font-size:13px;color:#e2e8f0"></span>
         <button class="btn btn-ghost btn-sm" id="btnLihat"><i class="fa-solid fa-eye"></i> Lihat Website</button>
@@ -346,7 +346,7 @@
 <div class="ov" id="ovLogin" role="dialog" aria-modal="true"><div class="modal" style="max-width:420px">
   <button class="x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
   <h2 style="display:flex;align-items:center;gap:10px"><i class="fa-solid fa-lock" style="color:#4f46e5"></i> Login Admin</h2>
-  <p style="color:#475569;font-size:13px;margin:6px 0 18px">Katalog Aplikasi <span class="js-vertext">v1.8.0</span></p>
+  <p style="color:#475569;font-size:13px;margin:6px 0 18px">Katalog Aplikasi <span class="js-vertext">v1.8.1</span></p>
   <div class="f" data-form>
     <div class="err" id="loginErr"></div>
     <div class="fl"><label>Email</label><input id="lEmail" type="email" autocomplete="username" maxlength="100"></div>
@@ -457,8 +457,11 @@
 /* =====================================================================
    KONFIGURASI
    ===================================================================== */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.8.1';
 const CHANGELOG = [
+  { v: '1.8.1', tgl: '2026-11-29', isi: [
+    'Perbaikan: versi aplikasi desktop kadang tidak muncul karena hasil kosong dari GitHub ikut disimpan sementara di browser',
+  ]},
   { v: '1.8.0', tgl: '2026-11-29', isi: [
     'Versi aplikasi tampil di kartu, detail (juga di tombol Download), dan kolom Versi di tabel Admin',
     'Aplikasi desktop: versi dibaca otomatis dari label installer di rilis GitHub, selalu sama dengan file yang diunduh',
@@ -703,7 +706,7 @@ function cleanApp(a){
 // Untuk link GitHub, (1) dipakai bila ada supaya versi selalu sama dengan file yang diunduh.
 function cleanVer(v){ const m = String(v ?? '').trim().replace(/^v(?=\d)/i, '').match(/^\d+(?:\.\d+){0,3}(?:[-+][0-9A-Za-z.]{1,12})?$/); return m ? m[0] : ''; }
 const GH_DL_RE = /^https:\/\/github\.com\/([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})\/releases\/download\/([^\/?#]{1,100})\/([^\/?#]{1,200})$/;
-const REL_TTL = 30 * 60 * 1000;
+const REL_TTL = 10 * 60 * 1000;
 let RELVER = {};            // 'owner/repo/tag' -> { 'File.exe': '1.2.3' }
 const relPending = {};
 function ghDl(u){ const m = GH_DL_RE.exec(safeUrl(u)); return m ? { key: `${m[1]}/${m[2]}/${decodeURIComponent(m[3])}`.toLowerCase(), file: decodeURIComponent(m[4]) } : null; }
@@ -717,8 +720,8 @@ function loadRelVers(){
   Object.values(DATA.apps || {}).forEach(a => [a.download, a.download7].forEach(u => { const g = ghDl(u); if (g) keys.add(g.key); }));
   keys.forEach(key => {
     if (RELVER[key] || relPending[key]) return;
-    try { const c = JSON.parse(sessionStorage.getItem('relver:' + key) || 'null');
-      if (c && Date.now() - c.t < REL_TTL && c.v && typeof c.v === 'object'){ RELVER[key] = c.v; fromCache = true; return; } } catch(e){}
+    try { const c = JSON.parse(sessionStorage.getItem('relver2:' + key) || 'null');
+      if (c && Date.now() - c.t < REL_TTL && c.v && typeof c.v === 'object' && Object.keys(c.v).length){ RELVER[key] = c.v; fromCache = true; return; } } catch(e){}
     const [o, r, ...t] = key.split('/');
     relPending[key] = fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/releases/tags/${encodeURIComponent(t.join('/'))}`,
         { headers: { Accept: 'application/vnd.github+json' } })
@@ -727,7 +730,7 @@ function loadRelVers(){
         const v = {};
         (Array.isArray(rel.assets) ? rel.assets : []).forEach(x => { const ver = verFromLabel(x && x.label); if (ver && typeof x.name === 'string') v[x.name] = ver; });
         RELVER[key] = v;
-        try { sessionStorage.setItem('relver:' + key, JSON.stringify({ t: Date.now(), v })); } catch(e){}
+        if (Object.keys(v).length) try { sessionStorage.setItem('relver2:' + key, JSON.stringify({ t: Date.now(), v })); } catch(e){}
         renderGrid(); if (user) renderAdminTable();
       })
       .catch(e => console.warn('Versi rilis', key, e))
