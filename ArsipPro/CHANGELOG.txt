@@ -1,0 +1,39 @@
+CHANGELOG ArsipPro - Credit to Danny Lisandy
+
+v1.2.0 (24-11-2026)
+- BARU: bila file tujuan sudah ada saat ekstrak, muncul pilihan: Timpa, Lewati (simpan file lama), Ganti nama
+  (simpan keduanya) - untuk satu file atau semua sekaligus, plus Timpa hanya yang lebih baru.
+- Dialog konflik menampilkan ukuran & tanggal file lama vs file dari arsip.
+- Ekstrak di sini / Ekstrak ke folder / menu klik kanan kini ikut bertanya (sebelumnya langsung ganti nama).
+- Pengaturan: pilih perilaku bawaan ekstrak cepat (Tanyakan dulu / Timpa / Lewati / Ganti nama / Lebih baru).
+
+v1.1.1 (24-11-2026)
+- Perbaikan error kompilasi (tanda kutip di teks changelog).
+
+v1.1.0 (24-11-2026)
+- BARU: daftar password tersimpan (terenkripsi Windows DPAPI, hanya bisa dibuka akun Windows yang sama).
+- Saat membuka arsip berpassword: password tersimpan dicoba otomatis; bila belum cocok, pilih dari daftar.
+- Centang "Simpan password ini" saat mengetik password (hanya disimpan bila password terbukti benar).
+- Tombol "Tersimpan..." di dialog Ekstrak dan Buat arsip; opsi simpan password saat membuat arsip.
+- Menu Alat > Password tersimpan (Ctrl+P): tambah, ubah, hapus, salin, tampilkan/sembunyikan, atur coba otomatis.
+
+v1.0.2 (24-11-2026)
+- PERBAIKAN PENTING: buat arsip, tambah, hapus, ekstrak file terpilih dan data demo
+  sempat gagal membaca daftar file (peringatan "filename syntax is incorrect").
+- Pesan peringatan/error kini menampilkan nama file yang bermasalah.
+
+v1.0.1 (24-11-2026)
+- Installer: hilangkan peringatan arsitektur x64 (tetap kompatibel Inno Setup 6.2.2 untuk Win7).
+
+v1.0.0 (24-11-2026)
+- Rilis pertama ArsipPro.
+- Buka & ekstrak: ZIP, RAR (termasuk RAR5), 7Z, TAR, GZ, TGZ, BZ2, XZ, ISO, CAB, ARJ, LZH, WIM, Z, DMG, dll.
+- Buat arsip: ZIP, 7Z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2; RAR bila WinRAR terpasang.
+- Password (ZIP AES-256, 7Z AES-256 + enkripsi nama file), pecah volume, level kompresi.
+- Tambah, hapus, ganti nama file di dalam arsip; tambah ke folder aktif.
+- Tes integritas, info arsip, checksum CRC32/SHA-256, konversi format arsip.
+- Arsip self-extract (SFX .exe) untuk 7Z (dan RAR lewat WinRAR).
+- Drag & drop masuk/keluar, lihat file langsung, buka arsip di dalam arsip.
+- Menu klik kanan Explorer: Ekstrak di sini, Ekstrak ke folder, Ekstrak ke..., Tambah ke arsip, Kompres jadi ZIP.
+- Jadikan aplikasi default (Win7 langsung; Win8/10/11 lewat Pengaturan Windows).
+- Tema gelap/terang, file terakhir, cari file, data demo, pintasan keyboard (F1).

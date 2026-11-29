@@ -1,0 +1,86 @@
+# GaleriPro: build installer otomatis di Windows (GitHub Actions), lalu upload ke rilis "installer"
+# sebagai GaleriPro-Setup.exe (nama tetap, link katalog tidak berubah).
+# Jalan sendiri setiap ada perubahan di folder GaleriPro, atau manual lewat tab Actions > Run workflow.
+# Credit to Danny Lisandy
+name: GaleriPro - build installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'GaleriPro/**'
+      - '.github/workflows/galeripro.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galeripro
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: GaleriPro
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 0. Unduh .NET 4.8 offline (curl, ikut redirect)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path redist | Out-Null
+          curl.exe -fL --retry 3 -o redist\ndp48-x86-x64-allos-enu.exe 'https://go.microsoft.com/fwlink/?linkid=2088631'
+          if ($LASTEXITCODE -ne 0) { throw 'Unduh .NET 4.8 gagal.' }
+
+      - name: 1. Verifikasi .NET 4.8 (tanda tangan Microsoft)
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File bahan\tools\ambil-komponen.ps1; if ($LASTEXITCODE -ne 0) { throw 'Komponen gagal.' }
+
+      - name: 2. Build GaleriPro.exe
+        shell: cmd
+        run: |
+          set "CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+          set "B=bahan"
+          set "OUT=dist\GaleriPro"
+          if exist "%OUT%" rmdir /s /q "%OUT%"
+          mkdir "%OUT%"
+          "%CSC%" /nologo /target:winexe /platform:x86 /optimize+ /codepage:65001 /warn:0 /out:"%OUT%\GaleriPro.exe" /win32icon:%B%\app.ico /win32manifest:%B%\app.manifest /resource:%B%\sound\shutter.wav,GaleriPro.shutter.wav /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.VisualBasic.dll %B%\src\*.cs
+          if errorlevel 1 exit /b 1
+          copy /y "%B%\GaleriPro.exe.config" "%OUT%\" >nul
+          copy /y "%B%\app.ico" "%OUT%\" >nul
+          copy /y README.txt "%OUT%\" >nul
+          copy /y CHANGELOG.txt "%OUT%\" >nul
+          mkdir "%OUT%\Demo Foto" "%OUT%\icons" "%OUT%\sound"
+          copy /y "%B%\demo\*.*" "%OUT%\Demo Foto\" >nul
+          copy /y "%B%\icons\*.ico" "%OUT%\icons\" >nul
+          copy /y "%B%\sound\*.wav" "%OUT%\sound\" >nul
+          exit /b 0
+
+      - name: 3. Buat installer (Inno Setup 6)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup 6 tidak bisa dipasang' }
+          & $iscc /Q bahan\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer gagal' }
+          $exe = Get-ChildItem installer-output -Filter 'GaleriPro-Setup-v*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Installer tidak ditemukan' }
+          if ($exe.Length -lt 50MB) { throw 'Installer terlalu kecil - .NET 4.8 tidak ikut dibundel' }
+
+      - name: 4. Upload ke rilis "installer"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Get-ChildItem installer-output -Filter 'GaleriPro-Setup-v*.exe' | Select-Object -First 1
+          $f = Join-Path $PWD 'installer-output\GaleriPro-Setup.exe'
+          Copy-Item $exe.FullName $f -Force
+          Write-Host "GaleriPro-Setup.exe  SHA-256 $((Get-FileHash $f -Algorithm SHA256).Hash)"
+          gh release upload installer $f --clobber -R $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Upload ke rilis gagal.' }
+          Write-Host "Selesai: $($exe.Name) diunggah sebagai GaleriPro-Setup.exe"

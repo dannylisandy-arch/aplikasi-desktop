@@ -1,0 +1,90 @@
+# ArsipPro: build installer otomatis di Windows (GitHub Actions), lalu upload ke rilis "installer"
+# sebagai ArsipPro-Setup.exe (nama tetap, link katalog tidak berubah).
+# Jalan sendiri setiap ada perubahan di folder ArsipPro, atau manual lewat tab Actions > Run workflow.
+# Credit to Danny Lisandy
+name: ArsipPro - build installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ArsipPro/**'
+      - '.github/workflows/arsippro.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arsippro
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ArsipPro
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 0. Unduh 7-Zip dan .NET 4.8 (curl, ikut redirect)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path redist | Out-Null
+          curl.exe -fL --retry 3 -o redist\7z2606.exe 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606.exe'
+          if ($LASTEXITCODE -ne 0) { throw 'Unduh 7-Zip gagal.' }
+          curl.exe -fL --retry 3 -o redist\7zr.exe 'https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe'
+          if ($LASTEXITCODE -ne 0) { throw 'Unduh 7zr gagal.' }
+          curl.exe -fL --retry 3 -o redist\ndp48-x86-x64-allos-enu.exe 'https://go.microsoft.com/fwlink/?linkid=2088631'
+          if ($LASTEXITCODE -ne 0) { throw 'Unduh .NET 4.8 gagal.' }
+          # SHA-256 7-Zip dan tanda tangan Microsoft tetap dicek oleh tools\ambil-komponen.ps1
+
+      - name: 1. Ambil & verifikasi komponen
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\ambil-komponen.ps1 -Root "$PWD"; if ($LASTEXITCODE -ne 0) { throw 'Komponen gagal.' }
+
+      - name: 2. Build ArsipPro.exe
+        shell: cmd
+        run: |
+          set "CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+          set "FW=%WINDIR%\Microsoft.NET\Framework\v4.0.30319"
+          set "OUT=dist\ArsipPro"
+          if exist "%OUT%" rmdir /s /q "%OUT%"
+          mkdir "%OUT%"
+          "%CSC%" /nologo /target:winexe /platform:x86 /optimize+ /codepage:65001 /out:"%OUT%\ArsipPro.exe" /win32icon:app.ico /win32manifest:app.manifest /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Security.dll /r:"%FW%\Microsoft.VisualBasic.dll" src\*.cs
+          if errorlevel 1 exit /b 1
+          copy /y ArsipPro.exe.config "%OUT%\" >nul
+          copy /y README.txt "%OUT%\" >nul
+          copy /y CHANGELOG.txt "%OUT%\" >nul
+          copy /y app.ico "%OUT%\" >nul
+          xcopy /e /i /y /q 7zip "%OUT%\7zip" >nul
+          xcopy /e /i /y /q demo "%OUT%\demo" >nul
+          if not exist "%OUT%\7zip\7z.exe" exit /b 1
+          exit /b 0
+
+      - name: 3. Buat installer (Inno Setup 6)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup 6 tidak bisa dipasang' }
+          & $iscc /Q installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer gagal' }
+          $exe = Get-ChildItem installer-output -Filter 'ArsipPro-Setup-v*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Installer tidak ditemukan' }
+          if ($exe.Length -lt 50MB) { throw 'Installer terlalu kecil - .NET 4.8 tidak ikut dibundel' }
+
+      - name: 4. Upload ke rilis "installer"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Get-ChildItem installer-output -Filter 'ArsipPro-Setup-v*.exe' | Select-Object -First 1
+          $f = Join-Path $PWD 'installer-output\ArsipPro-Setup.exe'
+          Copy-Item $exe.FullName $f -Force
+          Write-Host "ArsipPro-Setup.exe  SHA-256 $((Get-FileHash $f -Algorithm SHA256).Hash)"
+          gh release upload installer $f --clobber -R $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Upload ke rilis gagal.' }
+          Write-Host "Selesai: $($exe.Name) diunggah sebagai ArsipPro-Setup.exe"

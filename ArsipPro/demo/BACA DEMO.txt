@@ -1,0 +1,13 @@
+DATA DEMO ArsipPro v1.2.0 - Credit to Danny Lisandy
+
+Isi folder demo:
+- Contoh File\          : contoh dokumen, CSV, gambar (bisa dicoba "Tambah ke arsip")
+- Contoh-Arsip.zip      : ZIP biasa -> coba buka, lihat, ekstrak, tambah, hapus, ganti nama
+- Contoh-Password.zip   : ZIP berpassword -> password: demo123
+- Contoh.tar.gz         : format TAR.GZ (Linux) -> coba buka & ekstrak
+
+Data demo lengkap (7Z, 7Z berpassword + nama terenkripsi, arsip pecahan,
+ZIP AES-256, TAR.GZ, dan RAR bila WinRAR terpasang) dibuat dari aplikasi:
+menu Alat > Buat data demo  (hasil di Documents\ArsipPro-Demo)
+
+Menghapus data demo: hapus saja folder demo ini dan folder Documents\ArsipPro-Demo.
