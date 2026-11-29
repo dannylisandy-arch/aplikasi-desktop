@@ -45,3 +45,9 @@ MailPro sudah di-build oleh repo `mailpro` dan diterbitkan di `mailpro-update`.
 Workflow `.github/workflows/mailpro-sync.yml` mengecek tiap 3 jam dan menyalin installer Windows 10/11
 terbaru dari sana ke rilis **installer** sebagai `MailPro-Setup.exe` (hanya bila versinya lebih baru).
 Manual: **Actions → MailPro - salin installer terbaru → Run workflow**.
+
+## ArsipPro dan GaleriPro: build otomatis
+Folder `ArsipPro/` dan `GaleriPro/` berisi kode sumbernya. Setiap ada perubahan di folder itu,
+GitHub Actions (`arsippro.yml`, `galeripro.yml`) mem-build installer (dengan .NET 4.8 offline; ArsipPro juga 7-Zip)
+di Windows dan mengunggahnya ke rilis **installer** sebagai `ArsipPro-Setup.exe` / `GaleriPro-Setup.exe`.
+Manual: **Actions → ArsipPro/GaleriPro - build installer → Run workflow**.

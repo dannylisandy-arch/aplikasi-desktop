@@ -1,0 +1,7 @@
+Pantai_Senja.jpg	5	Merah	liburan, pantai, senja
+Gunung_Pagi.jpg	4	Hijau	alam, gunung
+Danau_Biru.jpg	3	Biru	alam, danau
+Malam_Berbintang.jpg	5	Ungu	malam, bintang
+Sawah_Hijau.jpg	2	Hijau	desa, sawah
+Kota_Malam.jpg	4	Kuning	kota, malam
+Potret_EXIF.jpg	1		contoh exif
