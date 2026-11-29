@@ -1,0 +1,13 @@
+1
+00:00:00,500 --> 00:00:03,500
+Selamat datang di MediaPro Player
+Subtitle ini dimuat otomatis
+
+2
+00:00:03,800 --> 00:00:07,000
+Tekan < atau > untuk menggeser
+waktu subtitle
+
+3
+00:00:07,300 --> 00:00:11,500
+Credit to Danny Lisandy
