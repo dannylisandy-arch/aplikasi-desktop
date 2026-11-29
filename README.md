@@ -33,3 +33,15 @@ Folder `MediaPro/` berisi kode sumbernya. Setiap ada perubahan di folder itu,
 GitHub Actions (`.github/workflows/mediapro.yml`) otomatis mem-build installer di Windows
 dan mengunggahnya ke rilis **installer** sebagai `MediaPro-Setup.exe` (menimpa versi lama).
 Bisa juga dijalankan manual: tab **Actions → MediaPro - build installer → Run workflow**.
+
+## PDF Studio: build otomatis
+Folder `PDFStudio/` berisi kode sumbernya. Setiap ada perubahan di folder itu,
+GitHub Actions (`.github/workflows/pdfstudio.yml`) mem-build installer lengkap (.NET 4.8, Visual C++, OCR)
+di Windows dan mengunggahnya ke rilis **installer** sebagai `PDFStudio-Setup.exe`.
+Manual: **Actions → PDF Studio - build installer → Run workflow**.
+
+## MailPro: salin otomatis
+MailPro sudah di-build oleh repo `mailpro` dan diterbitkan di `mailpro-update`.
+Workflow `.github/workflows/mailpro-sync.yml` mengecek tiap 3 jam dan menyalin installer Windows 10/11
+terbaru dari sana ke rilis **installer** sebagai `MailPro-Setup.exe` (hanya bila versinya lebih baru).
+Manual: **Actions → MailPro - salin installer terbaru → Run workflow**.

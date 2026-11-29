@@ -1,0 +1,77 @@
+# PDF Studio: build installer otomatis di Windows (GitHub Actions), lalu upload ke rilis "installer"
+# sebagai PDFStudio-Setup.exe (nama tetap, link katalog tidak berubah).
+# Jalan sendiri setiap ada perubahan di folder PDFStudio, atau manual lewat tab Actions > Run workflow.
+# Credit to Danny Lisandy
+name: PDF Studio - build installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'PDFStudio/**'
+      - '.github/workflows/pdfstudio.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdfstudio
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: PDFStudio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 1. Ambil & verifikasi komponen (.NET 4.8, Visual C++, OCR)
+        shell: powershell
+        run: |
+          & .\tools\ambil-komponen.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Komponen gagal diunduh/diverifikasi' }
+
+      - name: 2. Build PDFStudio.exe
+        shell: pwsh
+        run: |
+          dotnet build PDFStudio.csproj -c Release
+          if (-not (Test-Path 'bin\Release\net48\PDFStudio.exe')) { throw 'Build gagal' }
+          $out = 'hasil\PDF Studio'
+          New-Item -ItemType Directory -Force "$out\tessdata" | Out-Null
+          Copy-Item 'bin\Release\net48\*' $out -Recurse -Force
+          Copy-Item README.txt, CHANGELOG.txt $out -Force
+          Remove-Item "$out\*.pdb" -ErrorAction SilentlyContinue
+          Copy-Item 'komponen\tessdata\*.traineddata' "$out\tessdata" -Force
+
+      - name: 3. Buat installer (Inno Setup 6)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup 6 tidak bisa dipasang' }
+          & $iscc /Q setup.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer gagal' }
+          $exe = Get-ChildItem hasil -Filter 'PDFStudio-Setup-v*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Installer tidak ditemukan' }
+          if ($exe.Length -lt 50MB) { throw 'Installer terlalu kecil - .NET/Visual C++ tidak ikut dibundel' }
+
+      - name: 4. Upload ke rilis "installer"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Get-ChildItem hasil -Filter 'PDFStudio-Setup-v*.exe' | Select-Object -First 1
+          $f = Join-Path $PWD 'hasil\PDFStudio-Setup.exe'
+          Copy-Item $exe.FullName $f -Force
+          Write-Host "PDFStudio-Setup.exe  SHA-256 $((Get-FileHash $f -Algorithm SHA256).Hash)"
+          gh release upload installer $f --clobber -R $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Upload ke rilis gagal.' }
+          Write-Host "Selesai: $($exe.Name) diunggah sebagai PDFStudio-Setup.exe"

@@ -1,0 +1,56 @@
+# MailPro: installer sudah di-build otomatis oleh repo mailpro dan diterbitkan di repo publik
+# dannylisandy-arch/mailpro-update. Workflow ini menyalin installer Windows 10/11 dari rilis terbaru
+# di sana ke rilis "installer" sebagai MailPro-Setup.exe (nama tetap, link katalog tidak berubah).
+# Hanya mengganti bila versinya lebih baru. Jalan tiap 3 jam, atau manual (Actions > Run workflow).
+# Credit to Danny Lisandy
+name: MailPro - salin installer terbaru
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mailpro-sync.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mailpro-sync
+  cancel-in-progress: false
+
+jobs:
+  salin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SUMBER: dannylisandy-arch/mailpro-update
+    steps:
+      - name: Bandingkan versi dan salin bila lebih baru
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG=$(gh api repos/$SUMBER/releases/latest -q .tag_name)
+          V=${TAG#v}
+          ASET="MailPro-Setup-$V.exe"
+          echo "Versi terbaru di $SUMBER: $V"
+          LABEL=$(gh api repos/$GITHUB_REPOSITORY/releases/tags/installer -q '.assets[] | select(.name=="MailPro-Setup.exe") | .label' || true)
+          SEKARANG=$(printf %s "$LABEL" | sed -n 's/.*(v\([0-9.]*\)).*/\1/p')
+          echo "Versi di rilis installer: ${SEKARANG:-tidak diketahui}"
+          if [ -n "$SEKARANG" ]; then
+            TERTINGGI=$(printf '%s\n%s\n' "$SEKARANG" "$V" | sort -V | tail -1)
+            if [ "$SEKARANG" = "$V" ] || [ "$TERTINGGI" = "$SEKARANG" ]; then
+              echo "Sudah terbaru, tidak ada yang diganti."; exit 0
+            fi
+          fi
+          mkdir -p unduh
+          gh release download "$TAG" -R $SUMBER -p "$ASET" -D unduh
+          [ -s "unduh/$ASET" ] || { echo "Aset $ASET tidak ada di rilis $TAG"; exit 1; }
+          [ "$(stat -c %s "unduh/$ASET")" -gt 50000000 ] || { echo "File terlalu kecil, dibatalkan"; exit 1; }
+          mv "unduh/$ASET" unduh/MailPro-Setup.exe
+          sha256sum unduh/MailPro-Setup.exe
+          gh release upload installer unduh/MailPro-Setup.exe --clobber -R $GITHUB_REPOSITORY
+          echo "Selesai: $ASET diunggah sebagai MailPro-Setup.exe"

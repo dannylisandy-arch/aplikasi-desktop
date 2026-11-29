@@ -2,7 +2,7 @@
 # lalu tulis sebagai label aset, mis. "MailPro-Setup.exe (v1.10.0)".
 # Nama file dan link download TIDAK berubah. Katalog katalog-danny.pages.dev membaca label ini,
 # jadi versi di katalog selalu sama dengan file yang diunduh.
-# Jalan otomatis tiap 3 jam, setelah build SaveAll Desktop atau MediaPro, atau manual (Actions > Run workflow).
+# Jalan otomatis tiap 3 jam, setelah build SaveAll Desktop, MediaPro, PDF Studio atau salin MailPro, atau manual (Actions > Run workflow).
 # Credit to Danny Lisandy
 name: Label versi installer
 
@@ -11,7 +11,7 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_run:
-    workflows: ['SaveAll Desktop - build installer', 'MediaPro - build installer']
+    workflows: ['SaveAll Desktop - build installer', 'MediaPro - build installer', 'PDF Studio - build installer', 'MailPro - salin installer terbaru']
     types: [completed]
   push:
     branches: [main]
