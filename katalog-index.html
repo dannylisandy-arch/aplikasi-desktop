@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebasedatabase.app https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://katalog-danny.firebaseapp.com https://*.firebasedatabase.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Katalog aplikasi web, AI, dan ekstensi browser karya Danny Lisandy — siap pakai untuk usaha Anda.">
+<title>Katalog Aplikasi Danny Lisandy v1.7.1</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f6f7fb; --card:#ffffff; --ink:#0f172a; --ink2:#334155; --ink3:#475569; --line:#e2e8f0;
+    --brand:#4f46e5; --brand2:#0ea5e9; --wa:#15803d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:16px}
+  .ver{font-family:inherit;font-size:11px;font-weight:700;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;padding:3px 8px;border-radius:999px;cursor:pointer}
+  .ver:hover{background:#e0e7ff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;transition:.15s}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#166534}
+  .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#1e293b}
+  .btn-blue{background:#1d4ed8;color:#fff}.btn-blue:hover{background:#1e40af}
+  .btn-red{background:#fee2e2;color:#991b1b}.btn-red:hover{background:#fecaca}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1}.btn-ghost:hover{border-color:var(--ink3)}
+  .btn-sm{padding:6px 10px;font-size:13px;border-radius:8px}
+  header.hero{padding:64px 0 36px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(79,70,229,.16),transparent 65%);pointer-events:none}
+  .hero:after{content:"";position:absolute;left:-200px;top:60px;width:520px;height:520px;background:radial-gradient(circle,rgba(14,165,233,.13),transparent 65%);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#3730a3;background:#fff;border:1px solid #c7d2fe;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 14px;font-weight:800;max-width:820px}
+  h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:17px;color:var(--ink2);max-width:640px;line-height:1.6;margin:0 0 26px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:140px}
+  .stat b{display:block;font-size:26px;font-weight:800}
+  .stat small{color:var(--ink3);font-size:13px;font-weight:600}
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:10px 0 22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid #cbd5e1;background:#fff;color:var(--ink2);border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .search{position:relative;flex:0 1 320px;width:100%}
+  .search input{width:100%;padding:11px 14px 11px 40px;border:1px solid #cbd5e1;border-radius:12px;font-family:inherit;font-weight:500;font-size:14px;color:var(--ink);background:#fff}
+  input::placeholder,textarea::placeholder{color:#64748b}
+  .search input:focus{outline:2px solid #a5b4fc;border-color:var(--brand)}
+  .search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#64748b}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:.18s;cursor:pointer;position:relative}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -14px rgba(15,23,42,.25);border-color:#cbd5e1}
+  .card:focus-visible{outline:3px solid #a5b4fc}
+  .top{display:flex;gap:14px;align-items:flex-start}
+  .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:21px;flex:none}
+  .card h3{margin:0;font-size:18px;font-weight:800}
+  .cat{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+  .appver{text-transform:none;letter-spacing:0;color:#0f172a;font-weight:800;white-space:nowrap}
+  .vsrc{font-size:11px;color:#475569;font-weight:600}
+  .btn small{font-weight:700;opacity:.85;font-size:12px}
+  .card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.55}
+  .card.has-cover{padding-top:0}
+  .cover{margin:0 -20px;aspect-ratio:2/1;overflow:hidden;border-radius:17px 17px 0 0;background:#e2e8f0;border-bottom:1px solid var(--line)}
+  .cover img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+  .card.has-cover .badge{top:12px;right:12px;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+  .gal{margin-top:18px}
+  .gal-main{width:100%;min-height:160px;border-radius:12px;overflow:hidden;background:#e2e8f0;border:1px solid var(--line);cursor:zoom-in;display:grid;place-items:center;color:#475569;font-size:14px;font-weight:600}
+  .gal-main img{width:100%;height:auto;max-height:64vh;object-fit:contain;background:#fff;display:block}
+  .gal-strip{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+  .gal-strip button{flex:none;width:104px;height:52px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#e2e8f0}
+  .gal-strip button.on{border-color:#4f46e5}
+  .gal-strip img{width:100%;height:100%;object-fit:cover;display:block}
+  #ovImg{background:rgba(2,6,23,.92);z-index:70}
+  #ovImg img{max-width:94vw;max-height:86vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+  .lb-btn:hover{background:rgba(255,255,255,.26)}
+  .lb-x{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+  .lb-n{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#e2e8f0;font-size:13px;font-weight:700}
+  .shots-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .st{position:relative;aspect-ratio:2/1;border-radius:10px;overflow:hidden;border:1px solid #cbd5e1;background:#e2e8f0}
+  .st img{width:100%;height:100%;object-fit:cover;display:block}
+  .st .stb{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}
+  .st .stb button{width:26px;height:26px;border-radius:6px;border:0;background:rgba(15,23,42,.8);color:#fff;cursor:pointer;font-size:12px}
+  .st .stb button.del{background:#b91c1c}
+  .st .cv{position:absolute;left:4px;top:4px;background:#4f46e5;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px}
+  .st-empty{grid-column:1/-1;border:2px dashed #cbd5e1;border-radius:10px;padding:18px;text-align:center;color:#475569;font-size:13px;font-weight:600}
+  .mini img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+  .stores{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569}.stores i{font-size:17px;color:#0f172a}
+  .stores a{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;text-decoration:none}.stores a:hover{border-color:#0f172a;background:#f1f5f9}
+  .price.free{color:#15803d;display:inline-flex;align-items:center;gap:6px}
+  .chip.free{border-color:#86efac;color:#166534}.chip.free.on{background:#15803d;border-color:#15803d;color:#fff}
+  .price{font-weight:800;color:#1e3a8a;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .tag{font-size:12px;font-weight:600;color:#1e293b;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:3px 8px}
+  .badge{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .b-siap{background:#dcfce7;color:#14532d}
+  .b-dev{background:#fef3c7;color:#78350f}
+  .b-custom{background:#e0f2fe;color:#0c4a6e}
+  .b-hide{background:#f1f5f9;color:#334155}
+  .empty{text-align:center;padding:50px;color:var(--ink3);grid-column:1/-1}
+  .cta{margin:30px 0 50px;background:linear-gradient(135deg,#1e1b4b,#0f172a);color:#fff;border-radius:22px;padding:38px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .cta h2{margin:0 0 6px;font-size:26px}
+  .cta p{margin:0;color:#e2e8f0;max-width:560px;line-height:1.55}
+  footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--ink3);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  footer b{color:var(--ink)}
+  .lnk{background:none;border:0;padding:0;font:inherit;color:var(--ink3);cursor:pointer;text-decoration:underline}
+  .ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .ov.show{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:26px;position:relative}
+  .modal.wide{max-width:760px}
+  .modal .x{z-index:3;box-shadow:0 2px 8px rgba(15,23,42,.18)}
+  .modal.det-wide{max-width:1120px;width:96vw;padding:22px;overflow:hidden}
+  #detail .acts{position:sticky;bottom:-26px;background:#fff;margin:20px -26px -26px;padding:14px 26px 18px;border-top:1px solid var(--line);z-index:2}
+  .dgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:center}
+  .dleft .gal{margin-top:0}
+  .dleft .gal-main{min-height:120px}
+  .dleft .gal-main img{max-height:calc(92vh - 120px)}
+  .dright{display:flex;flex-direction:column;max-height:calc(92vh - 44px);overflow:auto;padding-right:4px}
+  .dright .top{padding-right:40px}
+  .dright h2{font-size:22px}
+  .dright h4{margin:16px 0 8px}
+  .dright ul{gap:6px}
+  .dright li{font-size:14px;line-height:1.45}
+  #detail.det-wide .acts{position:static;margin:18px 0 0;padding:0;border:0;background:none}
+  @media (max-width:820px){
+    .modal.det-wide{overflow:auto;padding:18px}
+    .dgrid{grid-template-columns:1fr;gap:14px}
+    .dleft .gal-main img{max-height:30vh}
+    .dleft .gal-strip button{width:72px;height:36px}
+    .dright{max-height:none;overflow:visible;padding-right:0}
+    .dright .top{padding-right:44px}
+    #detail.det-wide .acts{position:sticky;bottom:-18px;background:#fff;margin:14px -18px -18px;padding:12px 18px 14px;border-top:1px solid var(--line)}
+  }
+  .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink2)}
+  .modal h2{margin:0;font-size:24px}
+  .modal h4{margin:20px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+  .modal ul{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+  .modal li{display:flex;gap:10px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+  .modal li i{color:#16a34a;margin-top:4px}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .log h3{margin:16px 0 4px;font-size:15px}
+  .log small{color:var(--ink3);font-weight:600}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:80;max-width:90vw}
+  /* FORM */
+  .f{display:grid;gap:14px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fl label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#334155;margin-bottom:6px}
+  .fl input,.fl select,.fl textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:14px;color:var(--ink);background:#fff}
+  .fl textarea{min-height:84px;resize:vertical;line-height:1.5}
+  .fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid #a5b4fc;border-color:var(--brand)}
+  .fl input[type=color]{padding:3px;height:42px}
+  .hint{font-size:12px;color:#475569;margin-top:4px}
+  .pw{position:relative}
+  .pw input{padding-right:44px}
+  .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:#475569;cursor:pointer;font-size:15px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);font-weight:600}
+  .err{background:#fee2e2;color:#991b1b;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;display:none}
+  /* ADMIN */
+  #adminPage{display:none;min-height:100vh}
+  body.admin #publicPage{display:none}
+  body.admin #adminPage{display:block}
+  .abar{background:#0f172a;color:#fff}
+  .abar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .abar .ver{background:#1e293b;color:#e0e7ff;border-color:#334155}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:20px 0}
+  .panel h3{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th{background:#e2e8f0;color:#0f172a;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;position:sticky;top:0}
+  .tbl td{padding:8px 10px;border-bottom:1px solid #eef2f7;color:var(--ink);vertical-align:middle}
+  .tbl tr:nth-child(even) td{background:#f8fafc}
+  .tbox{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh}
+  .mini{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px}
+  .rowacts{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{width:32px;height:32px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;color:#334155}
+  .ib:hover{border-color:#475569}
+  .ib.del{color:#b91c1c;border-color:#fecaca}
+  .gchk{border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;padding:6px}
+  .gchk .gk{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#475569;padding:8px 8px 4px}
+  .gchk label{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px;color:#0f172a}
+  .gchk label:hover{background:#f1f5f9}
+  .gchk .mini{width:26px;height:26px;font-size:12px;flex:none}
+  .fl .gchk label{display:flex;margin:0;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:#0f172a}
+  .fl .gchk input[type=checkbox]{width:18px;height:18px;padding:0;flex:none;accent-color:#1d4ed8}
+  .slugbox{display:flex;align-items:stretch;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
+  .slugbox span{background:#f1f5f9;color:#334155;font-size:13px;padding:10px;white-space:nowrap;border-right:1px solid #cbd5e1}
+  .slugbox input{border:0 !important;border-radius:0 !important}
+  .glink{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#1e3a8a}
+  .note{background:#fef9c3;border:1px solid #fde68a;color:#713f12;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  @media (max-width:600px){.modal{padding:20px}#detail .acts{bottom:-20px;margin:16px -20px -20px;padding:12px 20px 14px}#detail .acts .btn{flex:1 1 auto}.hide-sm{display:none}.cta{padding:26px}.toolbar{flex-direction:column;align-items:stretch}.search{flex:1 1 auto}.f2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ======================= HALAMAN PUBLIK ======================= -->
+<div id="publicPage">
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><i class="fa-solid fa-layer-group"></i></span><span class="js-nama">Danny Lisandy Apps</span></a>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="ver js-ver" title="Lihat changelog">v1.8.0</button>
+      <a class="btn btn-wa js-wa" role="button" data-msg="umum"><i class="fa-brands fa-whatsapp"></i><span class="hide-sm">Konsultasi</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="eyebrow"><i class="fa-solid fa-bolt"></i> <span id="tEyebrow"></span></span>
+    <h1><span id="tJudul1"></span> <span class="grad" id="tJudul2"></span><span id="tJudul3"></span></h1>
+    <p class="lead" id="tLead"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn btn-dark" href="#katalog"><i class="fa-solid fa-grip"></i> Lihat Katalog</a>
+      <a class="btn btn-ghost js-wa" role="button" data-msg="umum"><i class="fa-brands fa-whatsapp" style="color:#15803d"></i> Tanya via WhatsApp</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="wrap" id="katalog">
+  <div class="toolbar">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <a class="btn btn-ghost btn-sm" id="lnkAll" href="/" style="display:none"><i class="fa-solid fa-arrow-left"></i> Lihat semua aplikasi</a>
+      <div class="chips" id="chips"></div>
+      <button class="btn btn-ghost btn-sm" id="btnShare" title="Salin link untuk dibagikan"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
+    </div>
+    <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" placeholder="Cari aplikasi atau fitur…" maxlength="60" autocomplete="off"></label>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <section class="cta">
+    <div>
+      <h2>Butuh aplikasi khusus?</h2>
+      <p>Semua aplikasi bisa disesuaikan: nama &amp; logo usaha, menu, laporan, hak akses pengguna, sampai sistem trial untuk banyak cabang. Ceritakan kebutuhan Anda.</p>
+    </div>
+    <a class="btn btn-wa js-wa" role="button" data-msg="custom" style="padding:13px 20px"><i class="fa-brands fa-whatsapp"></i> Diskusi Sekarang</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> <b class="js-nama">Danny Lisandy Apps</b> · <span class="js-vertext">v1.8.0</span></span>
+    <span>Credit to <b>Danny Lisandy</b> · <button class="lnk" id="btnAdmin">Admin</button></span>
+  </div>
+</footer>
+</div>
+
+<!-- ======================= HALAMAN ADMIN ======================= -->
+<div id="adminPage">
+  <div class="abar">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:800"><i class="fa-solid fa-gear"></i> Admin Katalog <button class="ver js-ver">v1.8.0</button></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="hide-sm" id="adminEmail" style="font-size:13px;color:#e2e8f0"></span>
+        <button class="btn btn-ghost btn-sm" id="btnLihat"><i class="fa-solid fa-eye"></i> Lihat Website</button>
+        <button class="btn btn-red btn-sm" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="note" id="noteNew" style="display:none;margin-top:20px;background:#dcfce7;border-color:#86efac;color:#14532d">
+      <b><i class="fa-solid fa-gift"></i> Ada <span id="newCount"></span> aplikasi baru di data bawaan:</b> <span id="newList"></span>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-blue btn-sm" id="btnAddNew"><i class="fa-solid fa-plus"></i> Tambahkan ke katalog</button>
+        <button class="btn btn-ghost btn-sm" id="btnSkipNew">Abaikan</button>
+      </div>
+    </div>
+    <div class="note" id="noteSeed" style="display:none;margin-top:20px">
+      Database masih kosong. Website sementara menampilkan data bawaan.
+      <button class="btn btn-blue btn-sm" id="btnSeed" style="margin-left:8px"><i class="fa-solid fa-database"></i> Simpan data bawaan ke database</button>
+    </div>
+
+    <div class="panel">
+      <h3><i class="fa-solid fa-sliders"></i> Pengaturan Website</h3>
+      <div class="f" id="formSite">
+        <div class="f2">
+          <div class="fl"><label>Nama Brand</label><input id="sNama" maxlength="60"></div>
+          <div class="fl"><label>Nomor WhatsApp</label><input id="sWa" maxlength="20" inputmode="numeric" placeholder="6281234567890"><div class="hint">Format 62…, tanpa + dan spasi. Awalan 0 otomatis jadi 62.</div></div>
+        </div>
+        <div class="fl"><label>Teks Label Atas</label><input id="sEyebrow" maxlength="80"></div>
+        <div class="f2">
+          <div class="fl"><label>Judul (bagian awal)</label><input id="sJudul1" maxlength="60"></div>
+          <div class="fl"><label>Judul (bagian berwarna)</label><input id="sJudul2" maxlength="40"></div>
+        </div>
+        <div class="fl"><label>Judul (bagian akhir)</label><input id="sJudul3" maxlength="60"></div>
+        <div class="fl"><label>Deskripsi</label><textarea id="sLead" maxlength="300"></textarea></div>
+        <div><button class="btn btn-blue" id="btnSaveSite"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="justify-content:space-between;flex-wrap:wrap;gap:10px"><span><i class="fa-solid fa-grip"></i> Daftar Aplikasi <span id="appCount" style="color:#475569;font-weight:600"></span></span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="aq" placeholder="Cari…" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:14px">
+          <button class="btn btn-blue btn-sm" id="btnAdd"><i class="fa-solid fa-plus"></i> Tambah Aplikasi</button>
+        </span>
+      </h3>
+      <div class="tbox">
+        <table class="tbl">
+          <thead><tr><th>No</th><th></th><th>Nama</th><th>Kategori</th><th>Status</th><th>Versi</th><th>Harga</th><th>Tampil</th><th style="width:190px">Aksi</th></tr></thead>
+          <tbody id="atbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="justify-content:space-between;flex-wrap:wrap;gap:10px"><span><i class="fa-solid fa-link"></i> Grup Link <span id="grpCount" style="color:#475569;font-weight:600"></span></span>
+        <button class="btn btn-blue btn-sm" id="btnAddGrp"><i class="fa-solid fa-plus"></i> Buat Grup</button>
+      </h3>
+      <p style="margin:-6px 0 12px;color:#475569;font-size:13px">Pilih aplikasi apa saja untuk dibagikan dalam satu link. Pengunjung hanya melihat aplikasi yang dipilih.</p>
+      <div class="tbox">
+        <table class="tbl">
+          <thead><tr><th>No</th><th>Judul</th><th>Link</th><th>Aplikasi</th><th style="width:200px">Aksi</th></tr></thead>
+          <tbody id="gtbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><i class="fa-solid fa-database"></i> Database</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span id="dbStatus" style="font-size:14px;font-weight:600"></span>
+        <button class="btn btn-ghost btn-sm" id="btnBackup"><i class="fa-solid fa-download"></i> Backup JSON</button>
+        <button class="btn btn-ghost btn-sm" id="btnRestore"><i class="fa-solid fa-upload"></i> Restore JSON</button>
+        <button class="btn btn-red btn-sm" id="btnReset"><i class="fa-solid fa-rotate-left"></i> Kembalikan ke Data Bawaan</button>
+        <input type="file" id="fileRestore" accept="application/json,.json" style="display:none">
+      </div>
+    </div>
+    <p style="color:#475569;font-size:13px;margin:0 0 30px">Credit to <b style="color:#0f172a">Danny Lisandy</b></p>
+  </div>
+</div>
+
+<!-- ======================= MODAL ======================= -->
+<div class="ov" id="ovDetail" role="dialog" aria-modal="true"><div class="modal" id="detail"></div></div>
+<div class="ov" id="ovLog" role="dialog" aria-modal="true"><div class="modal log" id="logBox"></div></div>
+
+<div class="ov" id="ovLogin" role="dialog" aria-modal="true"><div class="modal" style="max-width:420px">
+  <button class="x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+  <h2 style="display:flex;align-items:center;gap:10px"><i class="fa-solid fa-lock" style="color:#4f46e5"></i> Login Admin</h2>
+  <p style="color:#475569;font-size:13px;margin:6px 0 18px">Katalog Aplikasi <span class="js-vertext">v1.8.0</span></p>
+  <div class="f" data-form>
+    <div class="err" id="loginErr"></div>
+    <div class="fl"><label>Email</label><input id="lEmail" type="email" autocomplete="username" maxlength="100"></div>
+    <div class="fl"><label>Password</label><input id="lPass" type="password" autocomplete="current-password" maxlength="100"></div>
+    <label class="chk"><input type="checkbox" id="lRemember" checked> Ingat saya</label>
+    <button class="btn btn-blue" id="btnLogin" data-submit><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ovEdit" role="dialog" aria-modal="true"><div class="modal wide">
+  <button class="x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+  <h2 id="editTitle">Tambah Aplikasi</h2>
+  <div class="f" data-form style="margin-top:18px">
+    <div class="err" id="editErr"></div>
+    <div class="f2">
+      <div class="fl"><label>Nama Aplikasi *</label><input id="eNama" maxlength="50"></div>
+      <div class="fl"><label style="display:flex;justify-content:space-between;align-items:center;gap:8px">Harga (opsional) <span class="chk" style="text-transform:none;letter-spacing:0;font-size:13px;margin:0"><input type="checkbox" id="eGratis" style="width:18px;height:18px;padding:0;accent-color:#15803d"> Gratis</span></label><input id="eHarga" maxlength="40" placeholder="mis. Mulai Rp 1.500.000"></div>
+    </div>
+    <div class="f2">
+      <div class="fl"><label>Kategori</label><select id="eKat"></select></div>
+      <div class="fl"><label>Status</label><select id="eStatus"></select></div>
+    </div>
+    <div class="fl"><label>Versi (opsional)</label><input id="eVersi" maxlength="20" placeholder="mis. 1.2.0" autocomplete="off"><div class="hint" id="eVersiHint">Aplikasi desktop dengan link download GitHub: versi dibaca otomatis dari file installer, kolom ini hanya cadangan.</div></div>
+    <div class="fl"><label>Deskripsi Singkat *</label><textarea id="eRingkas" maxlength="220" style="min-height:64px"></textarea></div>
+    <div class="fl"><label>Fitur Utama (satu fitur per baris)</label><textarea id="eFitur" maxlength="2000" style="min-height:120px"></textarea><div class="hint">Shift+Enter untuk baris baru.</div></div>
+    <div class="f2">
+      <div class="fl"><label>Tag (pisahkan dengan koma)</label><input id="eTags" maxlength="120" placeholder="Kasir, Stok, AI"></div>
+      <div class="fl"><label>Link Demo (https, opsional)</label><input id="eDemo" maxlength="200" placeholder="https://..."></div>
+    </div>
+    <div class="f2">
+      <div class="fl"><label>Ikon <span id="icoPrev" class="mini" style="display:inline-grid;width:24px;height:24px;vertical-align:middle;margin-left:6px"></span></label><input id="eIkon" maxlength="40" placeholder="fa-mug-hot"><div class="hint">Nama ikon dari fontawesome.com/icons (gratis, solid).</div></div>
+      <div class="f2">
+        <div class="fl"><label>Warna 1</label><input id="eW1" type="color"></div>
+        <div class="fl"><label>Warna 2</label><input id="eW2" type="color"></div>
+      </div>
+    </div>
+    <div id="dlBox" class="f">
+      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-top:4px"><i class="fa-brands fa-windows"></i> Aplikasi Desktop (opsional)</div>
+      <div class="f2">
+        <div class="fl"><label>Link Download (https)</label><input id="eDownload" maxlength="250" placeholder="https://github.com/.../releases/download/..."></div>
+        <div class="fl"><label>Platform</label><input id="ePlatform" maxlength="40" placeholder="Windows 7 – 11"></div>
+      </div>
+      <div class="fl"><label>Link Download khusus Windows 7 (opsional)</label><input id="eDownload7" maxlength="250" placeholder="Isi bila installer Windows 7 berbeda"><div class="hint">Bila diisi, muncul 2 tombol: Download Windows 10/11 dan Download Windows 7.</div></div>
+    </div>
+    <div id="storeBox" class="f">
+      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-top:4px"><i class="fa-solid fa-store"></i> Link Store (untuk ekstensi, opsional)</div>
+      <div class="f2">
+        <div class="fl"><label><i class="fa-brands fa-chrome"></i> Chrome Web Store</label><input id="stChrome" maxlength="250" placeholder="https://chromewebstore.google.com/detail/..."></div>
+        <div class="fl"><label><i class="fa-brands fa-firefox-browser"></i> Firefox Add-ons</label><input id="stFirefox" maxlength="250" placeholder="https://addons.mozilla.org/firefox/addon/..."></div>
+      </div>
+      <div class="f2">
+        <div class="fl"><label><i class="fa-brands fa-opera"></i> Opera Add-ons</label><input id="stOpera" maxlength="250" placeholder="addons.opera.com atau link Chrome Web Store"></div>
+        <div class="fl"><label><i class="fa-brands fa-edge"></i> Microsoft Edge Add-ons</label><input id="stEdge" maxlength="250" placeholder="microsoftedge.microsoft.com atau link Chrome Web Store"></div>
+      </div>
+    </div>
+    <div class="f">
+      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-top:4px"><i class="fa-solid fa-images"></i> Screenshot <span style="font-weight:600;color:#475569">(maks 6 · gambar pertama jadi sampul kartu)</span></div>
+      <div class="shots-ed" id="shotsEd"></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnAddShot"><i class="fa-solid fa-plus"></i> Tambah Screenshot</button>
+        <span class="hint" style="margin:0">atau tekan <b>Ctrl+V</b> untuk menempel screenshot · PNG/JPG/WEBP, otomatis dikompres</span>
+      </div>
+      <input type="file" id="fileShot" accept="image/png,image/jpeg,image/webp" multiple style="display:none">
+    </div>
+    <label class="chk"><input type="checkbox" id="eTampil"> Tampilkan di website</label>
+    <div class="acts" style="margin-top:4px">
+      <button class="btn btn-red" data-close>Batal</button>
+      <button class="btn btn-blue" id="btnSaveApp" data-submit><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+    </div>
+  </div>
+</div></div>
+
+<div class="ov" id="ovGrp" role="dialog" aria-modal="true"><div class="modal wide">
+  <button class="x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+  <h2 id="grpTitle">Buat Grup Link</h2>
+  <div class="f" data-form style="margin-top:18px">
+    <div class="err" id="grpErr"></div>
+    <div class="fl"><label>Judul Grup *</label><input id="gJudul" maxlength="80" placeholder="mis. Aplikasi untuk UMKM"></div>
+    <div class="fl"><label>Link *</label><div class="slugbox"><span id="gBase">katalog-danny.pages.dev/g/</span><input id="gSlug" maxlength="40" placeholder="aplikasi-umkm"></div><div class="hint">Huruf kecil, angka, dan tanda minus. Otomatis dari judul.</div></div>
+    <div class="fl"><label>Deskripsi (opsional)</label><textarea id="gLead" maxlength="300" style="min-height:64px" placeholder="Kalimat singkat yang tampil di bawah judul"></textarea></div>
+    <div class="fl">
+      <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">Pilih Aplikasi * <span id="gCount" style="text-transform:none;color:#1e3a8a"></span></label>
+      <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <input id="gq" placeholder="Cari aplikasi…" style="flex:1 1 200px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:14px">
+        <button type="button" class="btn btn-ghost btn-sm" id="gAll">Pilih semua</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="gNone">Kosongkan</button>
+      </div>
+      <div class="gchk" id="gList"></div>
+    </div>
+    <div class="acts" style="margin-top:4px">
+      <button class="btn btn-red" data-close>Batal</button>
+      <button class="btn btn-blue" id="btnSaveGrp" data-submit><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+    </div>
+  </div>
+</div></div>
+
+<div class="ov" id="ovImg" role="dialog" aria-modal="true">
+  <button class="lb-x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-btn" id="lbPrev" style="left:16px" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lbImg" alt="Screenshot">
+  <button class="lb-btn" id="lbNext" style="right:16px" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-n" id="lbN"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   KONFIGURASI
+   ===================================================================== */
+const APP_VERSION = '1.8.0';
+const CHANGELOG = [
+  { v: '1.8.0', tgl: '2026-11-29', isi: [
+    'Versi aplikasi tampil di kartu, detail (juga di tombol Download), dan kolom Versi di tabel Admin',
+    'Aplikasi desktop: versi dibaca otomatis dari label installer di rilis GitHub, selalu sama dengan file yang diunduh',
+    'Kolom Versi (opsional) di form Edit untuk aplikasi tanpa installer GitHub, mis. ekstensi',
+    'Data bawaan: versi ekstensi ShieldAll 1.5.3, SaveAll 2.22.0, ReachAll 1.4.8',
+  ]},
+  { v: '1.7.1', tgl: '2026-11-28', isi: [
+    'Tombol "Tambahkan aplikasi baru dari data bawaan" di Admin (sekali klik, tanpa ketik ulang)',
+    'Data bawaan: PDF Studio, ArsipPro, GaleriPro, MediaPro Player, MailPro, SaveAll Desktop — gratis + link download GitHub',
+    'Link Download khusus Windows 7 (opsional): tombol Download Windows 10/11 dan Windows 7 terpisah',
+  ]},
+  { v: '1.7.0', tgl: '2026-11-27', isi: [
+    'Kategori baru Aplikasi Desktop (Windows) + link grup /desktop',
+    'Kolom Link Download & Platform: tombol "Download untuk Windows" di detail, label Windows di kartu',
+    'PDF Studio, ArsipPro, GaleriPro, dan MediaPro Player masuk data bawaan',
+  ]},
+  { v: '1.6.0', tgl: '2026-11-21', isi: [
+    'Opsi Gratis per aplikasi: centang di form Edit, tampil label GRATIS di kartu & detail',
+    'Filter "Gratis" di halaman utama dan link khusus /gratis',
+    'Tombol WhatsApp untuk aplikasi gratis jadi "Tanya" (bukan Tanya / Beli)',
+  ]},
+  { v: '1.5.0', tgl: '2026-11-19', isi: [
+    'Grup Link buatan sendiri: pilih aplikasi apa saja, beri judul & deskripsi, dapat link /g/nama-grup',
+    'Menu Grup Link di Admin: buat, edit, hapus, salin link, dan buka grup',
+    'Backup / Restore ikut menyimpan Grup Link',
+  ]},
+  { v: '1.4.0', tgl: '2026-11-19', isi: [
+    'Link grup per kategori untuk disebar: /ekstensi, /bisnis, /ai, /tools',
+    'Halaman grup punya judul, deskripsi, dan statistik khusus kategorinya',
+    'Tombol Bagikan: salin link grup / kategori yang sedang dibuka (atau bagikan langsung di HP)',
+    'Ikon store di kartu ekstensi bisa langsung diklik untuk pasang',
+  ]},
+  { v: '1.3.2', tgl: '2026-11-18', isi: [
+    'Popup detail 2 kolom (screenshot kiri, info kanan) dan muat dalam satu layar tanpa scroll',
+    'Ukuran screenshot menyesuaikan tinggi layar, tidak ada bagian yang terpotong',
+  ]},
+  { v: '1.3.1', tgl: '2026-11-18', isi: [
+    'Popup detail lebih lebar saat ada screenshot, gambar tampil utuh tanpa pinggiran hitam',
+    'Tombol Tanya / Beli dan Demo selalu terlihat di bawah popup (tidak terpotong)',
+    'Sampul kartu & thumbnail mengikuti ukuran screenshot layar (2:1) supaya tidak terpotong',
+  ]},
+  { v: '1.3.0', tgl: '2026-11-18', isi: [
+    'Screenshot aplikasi: maksimal 6 per aplikasi, upload atau tempel (Ctrl+V) dari Admin',
+    'Gambar otomatis dikecilkan & dikompres sebelum disimpan',
+    'Screenshot pertama jadi sampul kartu, galeri + tampilan layar penuh di detail aplikasi',
+    'Backup / Restore ikut menyimpan screenshot',
+  ]},
+  { v: '1.2.1', tgl: '2026-11-18', isi: [
+    'Kolom Opera dan Edge juga menerima link Chrome Web Store (ekstensi Chrome bisa dipasang di Opera & Edge)',
+    'Parameter tidak perlu di link store (authuser, hl) dibuang otomatis',
+  ]},
+  { v: '1.2.0', tgl: '2026-11-18', isi: [
+    'Link store untuk ekstensi: Chrome Web Store, Firefox Add-ons, Opera Add-ons, Microsoft Edge Add-ons',
+    'Tombol "Pasang di ..." di detail aplikasi dan ikon store di kartu',
+    'Link store hanya diterima dari alamat resmi masing-masing store',
+  ]},
+  { v: '1.1.0', tgl: '2026-11-18', isi: [
+    'Halaman Admin dengan login (Firebase Authentication)',
+    'Data katalog disimpan di Firebase, perubahan langsung tampil tanpa upload ulang',
+    'Tambah, edit, hapus, urutkan, dan sembunyikan aplikasi dari halaman Admin',
+    'Pengaturan nomor WhatsApp, nama brand, judul, dan deskripsi dari Admin',
+    'Kolom harga (opsional) di kartu dan detail aplikasi',
+    'Backup / Restore JSON dan kembalikan ke data bawaan',
+  ]},
+  { v: '1.0.0', tgl: '2026-11-18', isi: [
+    'Rilis pertama website katalog aplikasi',
+    '19 aplikasi dalam 4 kategori, pencarian & filter kategori',
+    'Detail fitur per aplikasi + tombol tanya/beli via WhatsApp',
+    'Badge versi & changelog, Credit to Danny Lisandy',
+  ]},
+];
+const firebaseConfig = {
+  apiKey: "AIzaSyCSncflppX7udiossQAvmiLB8pyQjDBym0",
+  authDomain: "katalog-danny.firebaseapp.com",
+  databaseURL: "https://katalog-danny-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "katalog-danny",
+  storageBucket: "katalog-danny.firebasestorage.app",
+  messagingSenderId: "593544959908",
+  appId: "1:593544959908:web:9eff13dec5b1e1c5bb9331"
+};
+const DB_PATH = 'katalog', SHOTS_PATH = 'katalogShots', THUMBS_PATH = 'katalogThumbs';
+const MAX_SHOTS = 6;
+
+const KATEGORI = { bisnis:'Aplikasi Bisnis', desktop:'Aplikasi Desktop', ai:'AI & Kreatif', ekstensi:'Ekstensi Browser', tools:'Tools' };
+const STORES = {
+  chrome:  { label:'Chrome',  ikon:'fa-chrome',          hosts:['chromewebstore.google.com','chrome.google.com'] },
+  firefox: { label:'Firefox', ikon:'fa-firefox-browser', hosts:['addons.mozilla.org'] },
+  opera:   { label:'Opera',   ikon:'fa-opera',           hosts:['addons.opera.com','chromewebstore.google.com','chrome.google.com'] },
+  edge:    { label:'Edge',    ikon:'fa-edge',            hosts:['microsoftedge.microsoft.com','chromewebstore.google.com','chrome.google.com'] },
+};
+function storeUrl(key, u){
+  const url = safeUrl(u); if (!url) return '';
+  const x = new URL(url); if (!STORES[key].hosts.includes(x.hostname)) return '';
+  ['authuser','hl','utm_source','utm_medium','utm_campaign'].forEach(k => x.searchParams.delete(k));
+  return x.href;
+}
+const STATUS = { siap:['Siap Pakai','b-siap'], dev:['Pengembangan','b-dev'], custom:['Custom','b-custom'] };
+
+/* ===================== DATA BAWAAN (dipakai bila database kosong) ===================== */
+const DEFAULT_SITE = {
+  nama: 'Danny Lisandy Apps', waNumber: '',
+  eyebrow: 'Aplikasi siap pakai & bisa disesuaikan',
+  judul1: 'Aplikasi untuk', judul2: 'usaha Anda', judul3: ', siap jalan hari ini.',
+  lead: 'Kasir, stok, keuangan, member, hotel, gym, toko online, sampai alat AI dan ekstensi browser. Pilih aplikasinya, minta demo, dan kami sesuaikan dengan kebutuhan bisnis Anda.',
+};
+const DEFAULT_APPS = [
+  { nama:'Cafe QR', kat:'bisnis', ikon:'fa-mug-hot', warna:['#b45309','#f59e0b'], status:'siap',
+    ringkas:'Pesan dari meja lewat QR, kasir, split bill, dan stok dengan peringatan kedaluwarsa.',
+    fitur:['Pemesanan via QR per meja (bayar di awal atau di akhir)','Split bill untuk satu meja','Stok pembelian & penjualan dengan peringatan kedaluwarsa','Hanya Admin & Supervisor yang bisa ubah/batalkan pesanan','Asisten AI untuk membaca laporan','Generator & cetak QR per meja, sistem trial multi cafe'],
+    tags:['Kasir','QR Order','AI'] },
+  { nama:'BarberPro', kat:'bisnis', ikon:'fa-scissors', warna:['#0f766e','#14b8a6'], status:'siap',
+    ringkas:'Aplikasi barbershop: stok, arus kas, dan program member dengan diskon atau poin.',
+    fitur:['Pemantauan stok produk & perlengkapan','Arus kas harian (cashflow)','Program member: diskon setelah N kunjungan','Atau diskon dari poin yang terkumpul','Multi pengguna dengan hak akses menu'],
+    tags:['Member','Stok','Kas'] },
+  { nama:'GymPro', kat:'bisnis', ikon:'fa-dumbbell', warna:['#be123c','#f43f5e'], status:'siap',
+    ringkas:'Manajemen gym lengkap: check-in member, pengingat SMS, personal trainer, dan POS suplemen.',
+    fitur:['Check-in member manual atau scan kartu','SMS pengingat sebelum membership habis','Perpanjang / ganti paket','Aktivitas personal trainer + fee per trainer','POS suplemen, hutang & piutang','Laporan kas harian, laba rugi, insentif PT'],
+    tags:['Membership','POS','Laporan'] },
+  { nama:'TrainerPro', kat:'bisnis', ikon:'fa-person-running', warna:['#7c3aed','#a78bfa'], status:'siap',
+    ringkas:'Untuk personal trainer: catat dan pantau perkembangan latihan setiap klien dari waktu ke waktu.',
+    fitur:['Data klien & program latihan','Catatan sesi latihan per klien','Grafik progres dari waktu ke waktu','Mudah dipakai dari HP'],
+    tags:['Fitness','Progres'] },
+  { nama:'HotelPro', kat:'bisnis', ikon:'fa-hotel', warna:['#1d4ed8','#3b82f6'], status:'siap',
+    ringkas:'Manajemen hotel yang lengkap tapi mudah dioperasikan, mendukung banyak hotel dengan sistem trial.',
+    fitur:['Reservasi, check-in & check-out','Manajemen kamar & tarif','Tagihan dan pembayaran tamu','Laporan okupansi & pendapatan','Sistem trial / multi hotel dalam satu aplikasi'],
+    tags:['Reservasi','Multi Hotel'] },
+  { nama:'Toko Online', kat:'bisnis', ikon:'fa-bag-shopping', warna:['#db2777','#f472b6'], status:'siap',
+    ringkas:'Toko online milik sendiri: pembayaran otomatis, varian ukuran & warna, lacak paket, kirim ke luar negeri.',
+    fitur:['Pembayaran otomatis lewat payment gateway','Varian ukuran & warna dengan stok per varian','Lacak paket & ongkir otomatis','Pengiriman internasional','Panel admin: produk, pesanan, promo, member'],
+    tags:['E-commerce','Payment Gateway'], demo:'https://tokobaju-ae7.pages.dev' },
+  { nama:'Inventory', kat:'bisnis', ikon:'fa-boxes-stacked', warna:['#0369a1','#0ea5e9'], status:'siap',
+    ringkas:'Stok, buku kas, hutang piutang, aset, dan laporan dalam satu aplikasi, dengan sistem trial multi usaha.',
+    fitur:['Stok masuk & keluar multi-item','Buku kas','Hutang & piutang dengan pelunasan','Data aset','Laporan lengkap','Sistem trial untuk banyak usaha'],
+    tags:['Stok','Keuangan','Multi Usaha'] },
+  { nama:'Inventory Kontraktor', kat:'bisnis', ikon:'fa-helmet-safety', warna:['#c2410c','#fb923c'], status:'siap',
+    ringkas:'Versi khusus kontraktor: proyek, tukang dengan jatah masing-masing, pinjaman tukang, dan pemakaian material.',
+    fitur:['Menu Proyek','Beberapa tukang per proyek dengan jatah masing-masing','Catat pinjaman tukang','Barang keluar tercatat rinci sampai lokasi pemakaian','Tampilan PC dan HP'],
+    tags:['Proyek','Tukang','Material'] },
+  { nama:'Pasir Putih', kat:'bisnis', ikon:'fa-truck', warna:['#4338ca','#818cf8'], status:'custom',
+    ringkas:'Sistem operasional & keuangan usaha distribusi: muatan armada, penjualan, stok, dan buku kas.',
+    fitur:['Daftar muatan per armada & trip','Penjualan dan stok','Kas masuk & keluar dengan bukti kas','Hutang piutang & pelunasan','Laporan Neraca dan Laba Rugi'],
+    tags:['Distribusi','Armada','Akuntansi'] },
+  { nama:'Sistem Absensi', kat:'bisnis', ikon:'fa-user-clock', warna:['#047857','#34d399'], status:'siap',
+    ringkas:'Absensi karyawan berbasis web dengan rekap kehadiran.',
+    fitur:['Absen masuk & pulang','Rekap kehadiran per karyawan','Laporan per periode','Hak akses pengguna'],
+    tags:['HR','Kehadiran'] },
+  { nama:'NadaAI', kat:'ai', ikon:'fa-music', warna:['#9333ea','#ec4899'], status:'dev',
+    ringkas:'Studio lagu AI: buat lirik, musik, vokal, dan cover art otomatis dari satu ide.',
+    fitur:['Mode Smart, Custom, dan Simple','Lirik & musik dibuat AI','Cover art otomatis','Workspace & unduh hasil','Sistem trial + kredit'],
+    tags:['AI Musik','Kreator'] },
+  { nama:'DeteksiAI', kat:'ai', ikon:'fa-magnifying-glass-chart', warna:['#0e7490','#22d3ee'], status:'dev',
+    ringkas:'Cek apakah sebuah gambar atau video dibuat oleh AI atau asli.',
+    fitur:['Unggah gambar atau video','Analisis kemungkinan buatan AI','Hasil mudah dibaca'],
+    tags:['AI','Verifikasi'] },
+  { nama:'FotoPro Studio', kat:'ai', ikon:'fa-wand-magic-sparkles', warna:['#e11d48','#fb7185'], status:'dev',
+    ringkas:'Edit foto kelas pro yang tetap mudah, termasuk perbaikan foto lama/rusak dan fitur AI.',
+    fitur:['Alat edit lengkap tapi sederhana','Perbaikan foto lama & rusak','Fitur AI untuk editing','Langsung di browser, tanpa instal'],
+    tags:['Edit Foto','AI'] },
+  { nama:'Rekap Berita WA', kat:'ai', ikon:'fa-newspaper', warna:['#15803d','#4ade80'], status:'custom',
+    ringkas:'Agen AI yang memantau berita terbaru & viral, merangkumnya, lalu mengirim ke WhatsApp.',
+    fitur:['Pantau berita terbaru & viral otomatis','Rangkuman singkat oleh AI','Dikirim langsung ke WhatsApp (gateway Fonnte)'],
+    tags:['AI Agent','WhatsApp'] },
+  { nama:'ShieldAll', kat:'ekstensi', gratis:true, versi:'1.5.3', ikon:'fa-shield-halved', warna:['#1e40af','#60a5fa'], status:'siap',
+    ringkas:'Pemblokir iklan, pelacak, iklan YouTube, serta situs phishing dan virus. Sudah tayang di Firefox Add-ons.',
+    fitur:['Blokir semua jenis iklan & pelacak','Blokir iklan YouTube','Perlindungan situs phishing & virus','Chrome, Opera, dan Firefox'],
+    tags:['Ad Blocker','Keamanan'] },
+  { nama:'SaveAll', kat:'ekstensi', gratis:true, versi:'2.22.0', ikon:'fa-download', warna:['#b91c1c','#f87171'], status:'siap',
+    ringkas:'Unduh video, audio, gambar, galeri, dan file dari berbagai situs langsung dari browser.',
+    fitur:['Unduh video (mis. YouTube, Telegram)','Unduh audio, gambar & galeri','Unduh file biasa','Chrome, Opera, dan Firefox (dengan helper lokal di Windows)'],
+    tags:['Downloader','Ekstensi'] },
+  { nama:'ReachAll', kat:'ekstensi', gratis:true, versi:'1.4.8', ikon:'fa-globe', warna:['#0f766e','#2dd4bf'], status:'siap',
+    ringkas:'Ekstensi VPN dengan pilihan negara otomatis atau manual.',
+    fitur:['Pilih negara otomatis atau manual','Daftar server diperbarui otomatis','Chrome, Opera, dan Firefox'],
+    tags:['VPN','Privasi'] },
+  { nama:'PDF Studio', kat:'desktop', gratis:true, download:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/PDFStudio-Setup.exe', ikon:'fa-file-pdf', warna:['#b91c1c','#ef4444'], status:'siap', platform:'Windows 7 – 11',
+    ringkas:'Aplikasi PDF lengkap untuk Windows: baca, edit, gabung, pisah, kompres, tanda tangan, konversi, dan OCR.',
+    fitur:['Baca & edit teks PDF, buka banyak PDF sekaligus','Gabung, pisah, dan kompres PDF','Ubah ke hitam-putih / grayscale supaya ukuran lebih kecil','Konversi ke Word dan gambar, plus OCR','Tanda tangan, watermark, dan password','Bisa dijadikan aplikasi PDF default, installer langsung ke Program Files'],
+    tags:['PDF','OCR','Windows'] },
+  { nama:'ArsipPro', kat:'desktop', gratis:true, download:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/ArsipPro-Setup.exe', ikon:'fa-file-zipper', warna:['#a16207','#eab308'], status:'siap', platform:'Windows 7 – 11',
+    ringkas:'Aplikasi kompres & ekstrak file seperti WinRAR / 7-Zip, mendukung ZIP dan RAR.',
+    fitur:['Buat dan ekstrak arsip ZIP','Buka dan ekstrak file RAR','Fitur arsip lengkap dalam tampilan yang mudah'],
+    tags:['ZIP','RAR','Windows'] },
+  { nama:'GaleriPro', kat:'desktop', gratis:true, download:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/GaleriPro-Setup.exe', ikon:'fa-images', warna:['#0369a1','#38bdf8'], status:'siap', platform:'Windows 7 – 11',
+    ringkas:'Penampil & pengelola foto untuk Windows, mirip ACDSee.',
+    fitur:['Lihat dan kelola koleksi foto dengan cepat','Penghapus objek offline','Ringan, jalan di Windows 7 sampai 11'],
+    tags:['Foto','Galeri','Windows'] },
+  { nama:'MediaPro Player', kat:'desktop', gratis:true, download:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/MediaPro-Setup.exe', ikon:'fa-circle-play', warna:['#6d28d9','#a78bfa'], status:'siap', platform:'Windows 7 – 11',
+    ringkas:'Pemutar video & musik untuk Windows, mirip GOM / KMPlayer.',
+    fitur:['Putar berbagai format video dan audio','Tampilan sederhana seperti GOM / KMPlayer','Jalan di Windows 7 sampai 11'],
+    tags:['Video','Musik','Windows'] },
+  { nama:'MailPro', kat:'desktop', gratis:true, download:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/MailPro-Setup.exe', ikon:'fa-envelope', warna:['#1d4ed8','#60a5fa'], status:'siap', platform:'Windows 7 – 11',
+    ringkas:'Aplikasi email untuk Windows seperti Thunderbird: banyak akun email dalam satu aplikasi, gratis.',
+    fitur:['Banyak akun email sekaligus (Gmail, Outlook, email kantor, dll.)','Kotak masuk, kirim, balas, dan lampiran','Tampilan sederhana dan ringan','Gratis untuk dipakai'],
+    tags:['Email','Windows'] },
+  { nama:'SaveAll Desktop', kat:'desktop', gratis:true, download:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/SaveAll-Desktop-Setup-win10.exe', download7:'https://github.com/dannylisandy-arch/aplikasi-desktop/releases/download/installer/SaveAll-Desktop-Setup-win7.exe', ikon:'fa-download', warna:['#9333ea','#ec4899'], status:'siap', platform:'Windows 7 – 11',
+    ringkas:'Versi desktop SaveAll: unduh video, audio, gambar, dan file langsung dari Windows.',
+    fitur:['Unduh video & audio dari YouTube, Telegram, dan ribuan situs','Unduh gambar, galeri, dan file biasa','Langsung tersimpan ke folder yang tepat','Installer terpisah untuk Windows 10/11 dan Windows 7'],
+    tags:['Downloader','Windows'] },
+  { nama:'Pantau Pasar', kat:'tools', ikon:'fa-chart-line', warna:['#166534','#22c55e'], status:'siap',
+    ringkas:'Pantau saham, kripto, dan valas dalam satu dasbor. Tersedia versi Pro dengan fitur tambahan.',
+    fitur:['Saham, kripto & valas dalam satu layar','Grafik & daftar pantauan','Versi Pro dengan fitur tambahan'],
+    tags:['Saham','Kripto','Valas'] },
+  { nama:'NAS Remote', kat:'tools', ikon:'fa-server', warna:['#475569','#94a3b8'], status:'custom',
+    ringkas:'Kelola dan akses NAS Synology dari jarak jauh lewat browser.',
+    fitur:['Akses file NAS dari mana saja','Unggah & unduh file','Dipasang di Web Station Synology'],
+    tags:['NAS','File'] },
+];
+function defaultData(){
+  const apps = {};
+  DEFAULT_APPS.forEach((a,i) => { const id = 'a' + String(i+1).padStart(3,'0'); apps[id] = cleanApp({...a, urut:i+1, tampil:true}); });
+  return { site: {...DEFAULT_SITE}, apps, groups: {} };
+}
+
+/* ===================== HELPER ===================== */
+const BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function tglMedium(s){ const [y,m,d] = String(s).split('-'); return `${d} ${BLN[+m-1]} ${y.slice(2)}`; }
+function tglJamMedium(ts){ const d = new Date(ts); const p = n => String(n).padStart(2,'0');
+  return `${p(d.getDate())} ${BLN[d.getMonth()]} ${String(d.getFullYear()).slice(2)} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function safeUrl(u){ try{ const x = new URL(String(u||'')); return (x.protocol === 'https:') ? x.href : ''; }catch(e){ return ''; } }
+function safeColor(c){ return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#475569'; }
+function safeIcon(i){ return /^fa-[a-z0-9-]{1,40}$/.test(i) ? i : 'fa-cube'; }
+function str(v, max){ return String(v ?? '').replace(/[\u0000-\u001f]/g,' ').trim().slice(0, max); }
+function cleanApp(a){
+  a = a || {};
+  const w = Array.isArray(a.warna) ? a.warna : [];
+  return {
+    nama: str(a.nama, 50), kat: KATEGORI[a.kat] ? a.kat : 'bisnis', status: STATUS[a.status] ? a.status : 'siap',
+    ikon: safeIcon(a.ikon), warna: [safeColor(w[0]), safeColor(w[1])],
+    ringkas: str(a.ringkas, 220), gratis: a.gratis === true, harga: a.gratis === true ? '' : str(a.harga, 40), demo: safeUrl(a.demo),
+    fitur: (Array.isArray(a.fitur) ? a.fitur : []).map(x => str(x, 160)).filter(Boolean).slice(0, 20),
+    tags: (Array.isArray(a.tags) ? a.tags : []).map(x => str(x, 24)).filter(Boolean).slice(0, 6),
+    urut: Number.isFinite(+a.urut) ? +a.urut : 999, tampil: a.tampil !== false,
+    store: Object.fromEntries(Object.keys(STORES).map(k => [k, storeUrl(k, (a.store || {})[k])])),
+    download: safeUrl(a.download), download7: safeUrl(a.download7), platform: str(a.platform, 40),
+    ...(cleanVer(a.versi) ? { versi: cleanVer(a.versi) } : {}),
+  };
+}
+/* ===================== VERSI APLIKASI ===================== */
+// Versi tampil dari: (1) label installer di rilis GitHub ("Nama.exe (v1.2.3)", ditulis otomatis oleh
+// workflow "Label versi installer" di repo aplikasi-desktop), (2) kolom Versi di Admin, (3) data bawaan (ekstensi).
+// Untuk link GitHub, (1) dipakai bila ada supaya versi selalu sama dengan file yang diunduh.
+function cleanVer(v){ const m = String(v ?? '').trim().replace(/^v(?=\d)/i, '').match(/^\d+(?:\.\d+){0,3}(?:[-+][0-9A-Za-z.]{1,12})?$/); return m ? m[0] : ''; }
+const GH_DL_RE = /^https:\/\/github\.com\/([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})\/releases\/download\/([^\/?#]{1,100})\/([^\/?#]{1,200})$/;
+const REL_TTL = 30 * 60 * 1000;
+let RELVER = {};            // 'owner/repo/tag' -> { 'File.exe': '1.2.3' }
+const relPending = {};
+function ghDl(u){ const m = GH_DL_RE.exec(safeUrl(u)); return m ? { key: `${m[1]}/${m[2]}/${decodeURIComponent(m[3])}`.toLowerCase(), file: decodeURIComponent(m[4]) } : null; }
+function relVer(u){ const g = ghDl(u); return g && RELVER[g.key] ? (RELVER[g.key][g.file] || '') : ''; }
+function defaultVer(nama){ const d = DEFAULT_APPS.find(x => x.nama.toLowerCase() === String(nama||'').toLowerCase()); return d && !d.download ? cleanVer(d.versi) : ''; }
+function verOf(a){ return relVer(a.download) || a.versi || defaultVer(a.nama); }
+function verSrc(a){ return relVer(a.download) ? 'otomatis' : a.versi ? 'manual' : defaultVer(a.nama) ? 'bawaan' : ''; }
+function verFromLabel(l){ const m = /\(v(\d+(?:\.\d+){1,3})\)\s*$/.exec(String(l || '')); return m ? m[1] : ''; }
+function loadRelVers(){
+  const keys = new Set(); let fromCache = false;
+  Object.values(DATA.apps || {}).forEach(a => [a.download, a.download7].forEach(u => { const g = ghDl(u); if (g) keys.add(g.key); }));
+  keys.forEach(key => {
+    if (RELVER[key] || relPending[key]) return;
+    try { const c = JSON.parse(sessionStorage.getItem('relver:' + key) || 'null');
+      if (c && Date.now() - c.t < REL_TTL && c.v && typeof c.v === 'object'){ RELVER[key] = c.v; fromCache = true; return; } } catch(e){}
+    const [o, r, ...t] = key.split('/');
+    relPending[key] = fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/releases/tags/${encodeURIComponent(t.join('/'))}`,
+        { headers: { Accept: 'application/vnd.github+json' } })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(rel => {
+        const v = {};
+        (Array.isArray(rel.assets) ? rel.assets : []).forEach(x => { const ver = verFromLabel(x && x.label); if (ver && typeof x.name === 'string') v[x.name] = ver; });
+        RELVER[key] = v;
+        try { sessionStorage.setItem('relver:' + key, JSON.stringify({ t: Date.now(), v })); } catch(e){}
+        renderGrid(); if (user) renderAdminTable();
+      })
+      .catch(e => console.warn('Versi rilis', key, e))
+      .finally(() => { delete relPending[key]; });
+  });
+  if (fromCache){ renderGrid(); if (user) renderAdminTable(); }
+}
+const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
+function slugify(t){ return String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,''); }
+function cleanGroup(g, apps){
+  g = g || {};
+  const ids = (Array.isArray(g.apps) ? g.apps : []).filter(id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(id) && (!apps || apps[id]));
+  return { judul: str(g.judul, 80), lead: str(g.lead, 300), apps: [...new Set(ids)].slice(0, 60), dibuat: +g.dibuat || 0 };
+}
+function cleanGroups(v, apps){
+  const o = {};
+  Object.entries(v || {}).slice(0, 100).forEach(([k,g]) => { if (SLUG_RE.test(k)){ const c = cleanGroup(g, apps); if (c.judul) o[k] = c; } });
+  return o;
+}
+function cleanSite(s){
+  s = s || {};
+  const o = {};
+  o.nama = str(s.nama, 60) || DEFAULT_SITE.nama;
+  o.waNumber = normWa(s.waNumber);
+  o.eyebrow = str(s.eyebrow, 80); o.judul1 = str(s.judul1, 60); o.judul2 = str(s.judul2, 40);
+  o.judul3 = str(s.judul3, 60); o.lead = str(s.lead, 300);
+  return o;
+}
+function normWa(n){ let d = String(n||'').replace(/\D/g,''); if (d.startsWith('0')) d = '62' + d.slice(1); return d.slice(0, 16); }
+const $ = id => document.getElementById(id);
+const IMG_RE = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/;
+function validImg(d, max){ return typeof d === 'string' && d.length < (max || 460000) && IMG_RE.test(d); }
+function cleanShots(v){
+  return Object.entries(v || {}).filter(([k,x]) => /^[A-Za-z0-9_-]{1,40}$/.test(k) && x && validImg(x.d))
+    .sort((a,b) => (+a[1].o||0) - (+b[1].o||0)).slice(0, MAX_SHOTS)
+    .map(([k,x]) => ({ d: x.d, t: validImg(x.t, 90000) ? x.t : x.d }));
+}
+function shotsToDb(list){ if (!list.length) return null; const o = {}; list.forEach((x,i) => o['s'+i] = { d:x.d, t:x.t, o:i }); return o; }
+function toast(t){ const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(()=> el.style.display = 'none', 2600); }
+
+/* ===================== STATE ===================== */
+let DATA = defaultData();      // data yang sedang tampil
+let dbEmpty = false, dbReady = false, user = null;
+let db = null, auth = null;
+let THUMBS = {};            // appId -> dataURL sampul
+let SHOTS_CACHE = {};       // appId -> [{d,t}]
+
+function sortedApps(all){
+  return Object.entries(DATA.apps || {}).map(([id,a]) => ({id, ...a}))
+    .filter(a => all || a.tampil !== false)
+    .sort((x,y) => (x.urut - y.urut) || x.nama.localeCompare(y.nama));
+}
+
+/* ===================== HALAMAN PUBLIK ===================== */
+let aktif = 'semua';
+/* Halaman grup (link khusus untuk disebar) */
+const GRUP = {
+  ekstensi: { eyebrow:'Ekstensi browser gratis', judul1:'Ekstensi browser', judul2:'gratis & aman', judul3:'',
+              lead:'Blokir iklan & situs berbahaya, unduh video & file, dan buka situs lewat proxy. Tersedia untuk Chrome, Firefox, Opera, dan Edge — tinggal klik Pasang.' },
+  bisnis:   { eyebrow:'Aplikasi bisnis siap pakai', judul1:'Aplikasi bisnis', judul2:'siap pakai', judul3:'',
+              lead:'Kasir, stok, keuangan, member, hotel, gym, dan toko online — bisa disesuaikan dengan usaha Anda.' },
+  ai:       { eyebrow:'Alat AI', judul1:'Alat AI', judul2:'untuk kreator', judul3:'',
+              lead:'Buat lagu dengan AI, cek gambar/video buatan AI, edit foto, dan rangkuman berita otomatis.' },
+  gratis:   { eyebrow:'100% gratis', judul1:'Aplikasi &', judul2:'ekstensi gratis', judul3:'',
+              lead:'Semua yang ada di sini bisa dipakai gratis. Klik untuk lihat detail, pasang, atau tanya langsung lewat WhatsApp.' },
+  desktop:  { eyebrow:'Aplikasi Windows', judul1:'Aplikasi desktop', judul2:'untuk Windows', judul3:'',
+              lead:'Aplikasi PDF, arsip ZIP/RAR, galeri foto, dan pemutar media. Jalan di Windows 7 sampai 11, installer sudah lengkap dengan semua komponennya.' },
+  tools:    { eyebrow:'Tools praktis', judul1:'Tools', judul2:'praktis', judul3:'',
+              lead:'Alat bantu sehari-hari: pantau pasar dan akses file dari mana saja.' },
+};
+const KAT_LABEL = () => ({ ...KATEGORI, gratis: 'Aplikasi Gratis' });
+function inKat(a, k){ return k === 'semua' || (k === 'gratis' ? a.gratis === true : a.kat === k); }
+const SLUG_ALIAS = { gratis:'gratis', free:'gratis', ekstensi:'ekstensi', extension:'ekstensi', extensions:'ekstensi', addon:'ekstensi', addons:'ekstensi', 'add-on':'ekstensi', plugin:'ekstensi',
+                     bisnis:'bisnis', ai:'ai', tools:'tools', desktop:'desktop', windows:'desktop', 'aplikasi-desktop':'desktop' };
+function detectGrup(){
+  let k = '';
+  try {
+    const q = new URLSearchParams(location.search).get('kategori') || '';
+    const path = location.protocol.startsWith('http') ? location.pathname.replace(/^\/+|\/+$/g,'').toLowerCase() : '';
+    k = SLUG_ALIAS[q.toLowerCase()] || SLUG_ALIAS[path] || '';
+  } catch(e){}
+  return k;
+}
+const grupMode = detectGrup();
+if (grupMode) aktif = grupMode;
+function detectCustom(){
+  try {
+    const q = (new URLSearchParams(location.search).get('g') || '').toLowerCase();
+    if (SLUG_RE.test(q)) return q;
+    if (location.protocol.startsWith('http')){
+      const m = location.pathname.match(/^\/g\/([^\/]+)\/?$/i);
+      if (m && SLUG_RE.test(m[1].toLowerCase())) return m[1].toLowerCase();
+    }
+  } catch(e){}
+  return '';
+}
+const customSlug = grupMode ? '' : detectCustom();
+const isGroupPage = !!(grupMode || customSlug);
+function siteBase(){ return location.protocol.startsWith('http') ? location.origin : 'https://katalog-danny.pages.dev'; }
+function groupUrl(slug){ return siteBase() + '/g/' + slug; }
+function customGroup(){ return customSlug ? (DATA.groups || {})[customSlug] : null; }
+function customApps(){
+  const g = customGroup(); if (!g) return [];
+  return g.apps.map(id => DATA.apps[id] ? { id, ...DATA.apps[id] } : null).filter(a => a && a.tampil !== false);
+}
+function shareUrl(){
+  if (customSlug) return groupUrl(customSlug);
+  return siteBase() + '/' + (aktif !== 'semua' ? aktif : '');
+}
+function setUrl(){
+  if (isGroupPage || !location.protocol.startsWith('http')) return;
+  try { history.replaceState(null, '', '/' + (aktif !== 'semua' ? aktif : '') + location.hash); } catch(e){}
+}
+async function share(){
+  const url = shareUrl();
+  const cg = customGroup();
+  const title = cg ? `${cg.judul} — ${DATA.site.nama}` : aktif !== 'semua' ? `${KAT_LABEL()[aktif]} — ${DATA.site.nama}` : `Katalog Aplikasi ${DATA.site.nama}`;
+  if (navigator.share && matchMedia('(pointer:coarse)').matches){
+    try { await navigator.share({ title, url }); return; } catch(e){ if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link disalin: ' + url); }
+  catch(e){ window.prompt('Salin link ini:', url); }
+}
+function renderPublic(){
+  const S = DATA.site; let G = GRUP[grupMode];
+  if (customSlug){
+    const cg = customGroup();
+    G = cg ? { eyebrow: 'Pilihan aplikasi', judul1: cg.judul, judul2: '', judul3: '', lead: cg.lead }
+           : dbReady ? { eyebrow: 'Link tidak ditemukan', judul1: 'Grup tidak ditemukan', judul2: '', judul3: '', lead: 'Link ini sudah tidak aktif atau salah ketik. Silakan lihat semua aplikasi kami.' }
+                     : { eyebrow: 'Memuat…', judul1: 'Memuat grup…', judul2: '', judul3: '', lead: '' };
+  }
+  document.title = customSlug ? `${G.judul1} — ${S.nama} v${APP_VERSION}` : G ? `${KAT_LABEL()[grupMode]} — ${S.nama} v${APP_VERSION}` : `Katalog Aplikasi ${S.nama} v${APP_VERSION}`;
+  document.querySelectorAll('.js-nama').forEach(e => e.textContent = S.nama);
+  const T = G || S;
+  $('tEyebrow').textContent = T.eyebrow; $('tJudul1').textContent = T.judul1;
+  $('tJudul2').textContent = T.judul2; $('tJudul3').textContent = T.judul3; $('tLead').textContent = T.lead;
+  $('chips').style.display = isGroupPage ? 'none' : '';
+  $('lnkAll').style.display = isGroupPage ? '' : 'none';
+  renderChips(); renderStats(); renderGrid();
+}
+function renderChips(){
+  const list = sortedApps();
+  const kats = {semua:'Semua', gratis:'Gratis', ...KATEGORI};
+  $('chips').innerHTML = Object.entries(kats).map(([k,v]) => {
+    const n = list.filter(a => inKat(a, k)).length;
+    if (k !== 'semua' && !n) return '';
+    return `<button class="chip ${k==='gratis'?'free':''} ${k===aktif?'on':''}" data-k="${esc(k)}">${k === 'gratis' ? '<i class="fa-solid fa-gift"></i> ' : ''}${esc(v)} <span style="opacity:.7">(${n})</span></button>`;
+  }).join('');
+}
+function renderStats(){
+  const list = sortedApps(); const c = k => list.filter(a => a.kat === k).length;
+  let s = [[list.length,'Total Aplikasi'],[c('bisnis'),'Aplikasi Bisnis'],[c('ai'),'Alat AI'],[c('desktop'),'Aplikasi Desktop'],[c('ekstensi'),'Ekstensi Browser']].filter(([n], i) => i === 0 || n > 0);
+  if (customSlug){
+    const g = customApps(); s = [[g.length, 'Aplikasi Pilihan']];
+    Object.entries(KATEGORI).forEach(([k, v]) => { const n = g.filter(a => a.kat === k).length; if (n) s.push([n, v]); });
+  } else if (grupMode){
+    const g = list.filter(a => inKat(a, grupMode));
+    s = [[g.length, KAT_LABEL()[grupMode]]];
+    if (grupMode === 'ekstensi') Object.entries(STORES).forEach(([k, st]) => { const n = g.filter(a => a.store && a.store[k]).length; if (n) s.push([n, 'Di ' + st.label]); });
+    else if (grupMode === 'gratis') Object.entries(KATEGORI).forEach(([k, v]) => { const n = g.filter(a => a.kat === k).length; if (n) s.push([n, v]); });
+    else s.push([g.filter(a => a.status === 'siap').length, 'Siap Pakai']);
+  } else { const f = list.filter(a => a.gratis).length; if (f) s.push([f, 'Gratis']); }
+  $('stats').innerHTML = s.map(([n,l]) => `<div class="stat"><b>${n}</b><small>${esc(l)}</small></div>`).join('');
+}
+function icoHtml(a, size){
+  const st = size ? `width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px;` : '';
+  return `<div class="ico" style="${st}background:linear-gradient(135deg,${safeColor(a.warna[0])},${safeColor(a.warna[1])})"><i class="fa-solid ${safeIcon(a.ikon)}"></i></div>`;
+}
+function storeList(a){ return Object.keys(STORES).filter(k => a.store && a.store[k]); }
+function storeIcons(a){
+  const l = storeList(a); if (!l.length) return '';
+  return `<div class="stores"><span>Pasang di</span>${l.map(k => `<a href="${esc(a.store[k])}" target="_blank" rel="noopener noreferrer" title="Pasang di ${esc(STORES[k].label)}" aria-label="Pasang di ${esc(STORES[k].label)}"><i class="fa-brands ${STORES[k].ikon}"></i></a>`).join('')}</div>`;
+}
+function renderGrid(){
+  const q = $('q').value.trim().toLowerCase();
+  const list = (customSlug ? customApps() : sortedApps()).filter(a =>
+    (customSlug || inKat(a, aktif)) &&
+    (!q || [a.nama, a.ringkas, ...a.fitur, ...a.tags].join(' ').toLowerCase().includes(q)));
+  $('grid').innerHTML = list.length ? list.map(a => {
+    const [lbl, cls] = STATUS[a.status];
+    const th = THUMBS[a.id];
+    return `<article class="card ${th ? 'has-cover' : ''}" tabindex="0" data-id="${esc(a.id)}">
+      ${th ? `<div class="cover"><img src="${esc(th)}" alt="Screenshot ${esc(a.nama)}" loading="lazy"></div>` : ''}
+      <span class="badge ${cls}">${esc(lbl)}</span>
+      <div class="top">${icoHtml(a)}
+        <div style="padding-right:84px"><h3>${esc(a.nama)}</h3><div class="cat">${esc(KATEGORI[a.kat])}${verOf(a) ? ` · <span class="appver">v${esc(verOf(a))}</span>` : ''}</div></div>
+      </div>
+      <p>${esc(a.ringkas)}</p>
+      ${a.gratis ? `<div class="price free"><i class="fa-solid fa-gift"></i> GRATIS</div>` : a.harga ? `<div class="price">${esc(a.harga)}</div>` : ''}
+      ${storeIcons(a)}
+      ${a.platform ? `<div class="stores"><i class="fa-brands fa-windows" style="color:#0369a1"></i><span>${esc(a.platform)}</span></div>` : ''}
+      <div class="tags">${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    </article>`;
+  }).join('') : `<div class="empty"><i class="fa-regular fa-face-meh" style="font-size:28px"></i><p>Tidak ada aplikasi yang cocok.</p></div>`;
+}
+function showDetail(id){
+  const a = DATA.apps[id]; if (!a) return;
+  const demo = safeUrl(a.demo);
+  const [lbl, cls] = STATUS[a.status];
+  const wide = !!THUMBS[id];
+  $('detail').classList.toggle('det-wide', wide);
+  const head = `<div class="top">${icoHtml(a, wide ? 52 : 58)}
+      <div><h2>${esc(a.nama)}</h2><div class="cat" style="margin-top:4px">${esc(KATEGORI[a.kat])}${verOf(a) ? ` · <span class="appver">Versi ${esc(verOf(a))}</span>` : ''} · <span class="badge ${cls}" style="position:static">${esc(lbl)}</span></div></div>
+    </div>
+    <p style="color:#334155;line-height:1.6;margin:14px 0 0">${esc(a.ringkas)}</p>
+    ${a.gratis ? `<p class="price free" style="margin:10px 0 0;font-size:18px"><i class="fa-solid fa-gift"></i> GRATIS</p>` : a.harga ? `<p class="price" style="margin:10px 0 0;font-size:18px">${esc(a.harga)}</p>` : ''}`;
+  const fitur = a.fitur.length ? `<h4>Fitur utama</h4><ul>${a.fitur.map(f => `<li><i class="fa-solid fa-circle-check"></i><span>${esc(f)}</span></li>`).join('')}</ul>` : '';
+  const acts = `<div class="acts">
+      <button class="btn btn-wa" data-wa="${esc(id)}"><i class="fa-brands fa-whatsapp"></i> ${a.gratis ? 'Tanya' : 'Tanya / Beli'}</button>
+      ${safeUrl(a.download) ? `<a class="btn btn-blue" href="${esc(safeUrl(a.download))}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-windows"></i> ${safeUrl(a.download7) ? 'Download Windows 10/11' : 'Download untuk Windows'}${verOf(a) ? ` <small>v${esc(verOf(a))}</small>` : ''}</a>` : ''}
+      ${safeUrl(a.download7) ? `<a class="btn btn-ghost" href="${esc(safeUrl(a.download7))}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-windows"></i> Download Windows 7${relVer(a.download7) ? ` <small>v${esc(relVer(a.download7))}</small>` : ''}</a>` : ''}
+      ${storeList(a).map(k => `<a class="btn btn-dark" href="${esc(a.store[k])}" target="_blank" rel="noopener noreferrer"><i class="fa-brands ${STORES[k].ikon}"></i> Pasang di ${esc(STORES[k].label)}</a>`).join('')}
+      ${demo ? `<a class="btn btn-dark" href="${esc(demo)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Demo</a>`
+             : (storeList(a).length || safeUrl(a.download)) ? '' : `<button class="btn btn-ghost" data-demo="${esc(id)}"><i class="fa-solid fa-display"></i> ${a.kat === 'desktop' ? 'Minta Installer' : 'Minta Demo'}</button>`}
+    </div>`;
+  const x = `<button class="x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>`;
+  $('detail').innerHTML = wide
+    ? `${x}<div class="dgrid"><div class="dleft"><div class="gal" id="gal"><div class="gal-main">Memuat screenshot…</div></div></div>
+       <div class="dright">${head}${fitur}${acts}</div></div>`
+    : `${x}${head}${fitur}${acts}`;
+  openOv('ovDetail');
+  if (THUMBS[id]) loadGallery(id);
+}
+async function getShots(id){
+  if (SHOTS_CACHE[id]) return SHOTS_CACHE[id];
+  if (!db) return [];
+  const snap = await db.ref(SHOTS_PATH + '/' + id).once('value');
+  return (SHOTS_CACHE[id] = cleanShots(snap.val()));
+}
+let LB = { list: [], i: 0 };
+async function loadGallery(id){
+  let list = [];
+  try { list = await getShots(id); } catch(e){ console.warn(e); }
+  const g = $('gal'); if (!g) return;
+  if (!list.length){ g.remove(); return; }
+  const show = i => {
+    g.querySelector('.gal-main').innerHTML = `<img src="${esc(list[i].d)}" alt="Screenshot ${i+1}">`;
+    g.querySelectorAll('.gal-strip button').forEach((b,k) => b.classList.toggle('on', k === i));
+    g.dataset.i = i;
+  };
+  g.innerHTML = `<div class="gal-main" title="Klik untuk memperbesar"></div>` +
+    (list.length > 1 ? `<div class="gal-strip">${list.map((x,i) => `<button data-gi="${i}" aria-label="Screenshot ${i+1}"><img src="${esc(x.t)}" alt=""></button>`).join('')}</div>` : '');
+  g.querySelector('.gal-main').addEventListener('click', () => openLb(list, +g.dataset.i || 0));
+  g.querySelectorAll('[data-gi]').forEach(b => b.addEventListener('click', () => show(+b.dataset.gi)));
+  show(0);
+}
+function openLb(list, i){ LB = { list, i }; lbShow(); openOv('ovImg'); }
+function lbShow(){
+  const n = LB.list.length; LB.i = (LB.i + n) % n;
+  $('lbImg').src = LB.list[LB.i].d; $('lbN').textContent = `${LB.i+1} / ${n}`;
+  $('lbPrev').style.display = $('lbNext').style.display = n > 1 ? '' : 'none';
+}
+function openWa(pesan){
+  const n = normWa(DATA.site.waNumber);
+  if (!n){ toast('Nomor WhatsApp belum diatur'); return; }
+  window.open(`https://wa.me/${n}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
+}
+function showLog(){
+  $('logBox').innerHTML = `<button class="x" data-close aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    <h2>Changelog</h2>` + CHANGELOG.map(c => `<h3>v${esc(c.v)} <small>· ${esc(tglMedium(c.tgl))}</small></h3>
+    <ul>${c.isi.map(x => `<li><i class="fa-solid fa-circle-check"></i><span>${esc(x)}</span></li>`).join('')}</ul>`).join('');
+  openOv('ovLog');
+}
+function openOv(id){ $(id).classList.add('show'); }
+function closeOv(el){ el.classList.remove('show'); }
+function closeAll(){ document.querySelectorAll('.ov.show').forEach(closeOv); }
+
+/* ===================== FIREBASE ===================== */
+function initFirebase(){
+  if (typeof firebase === 'undefined'){ $('dbStatus').textContent = 'Firebase tidak termuat (cek koneksi internet)'; return; }
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.database(); auth = firebase.auth();
+  db.ref(DB_PATH).on('value', snap => {
+    const v = snap.val();
+    dbReady = true;
+    if (v && v.apps){
+      const apps = {};
+      Object.entries(v.apps).forEach(([id,a]) => { if (/^[A-Za-z0-9_-]{1,40}$/.test(id)) apps[id] = cleanApp(a); });
+      DATA = { site: cleanSite(v.site || DEFAULT_SITE), apps, groups: cleanGroups(v.groups, apps), updatedAt: v.updatedAt || 0,
+               ignoreDefaults: (Array.isArray(v.ignoreDefaults) ? v.ignoreDefaults : []).map(n => str(n, 50)).slice(0, 100) };
+      dbEmpty = false;
+    } else { DATA = defaultData(); dbEmpty = true; }
+    renderPublic(); if (user) renderAdmin(); loadRelVers();
+  }, err => { console.warn('DB:', err && err.code); toast('Gagal membaca database'); });
+  db.ref(THUMBS_PATH).on('value', snap => {
+    const v = snap.val() || {}, t = {};
+    Object.entries(v).forEach(([k,d]) => { if (/^[A-Za-z0-9_-]{1,40}$/.test(k) && validImg(d, 90000)) t[k] = d; });
+    THUMBS = t; SHOTS_CACHE = {}; renderGrid(); if (user) renderAdminTable();
+  }, err => console.warn('Thumbs:', err && err.code));
+  db.ref('.info/connected').on('value', s => { connected = !!s.val(); if (user) renderDbStatus(); });
+  auth.onAuthStateChanged(u => {
+    user = u;
+    if (u){ $('adminEmail').textContent = u.email || ''; if (location.hash === '#admin') enterAdmin(); }
+    else { exitAdmin(); }
+  });
+}
+let connected = false;
+function renderDbStatus(){
+  const t = DATA.updatedAt ? ' · terakhir diubah ' + tglJamMedium(DATA.updatedAt) : '';
+  $('dbStatus').innerHTML = connected ? `<span style="color:#15803d"><i class="fa-solid fa-circle"></i> Terhubung ke Firebase</span>${esc(t)}`
+                                      : `<span style="color:#b91c1c"><i class="fa-solid fa-circle"></i> Tidak terhubung</span>`;
+}
+function stamp(){ return firebase.database.ServerValue.TIMESTAMP; }
+async function dbWrite(fn, okMsg){
+  if (!user){ toast('Silakan login dulu'); return false; }
+  try { await fn(); if (okMsg) toast(okMsg); return true; }
+  catch(e){ console.warn(e); toast(e && e.code === 'PERMISSION_DENIED' ? 'Ditolak: akun ini bukan admin (cek Security Rules)' : 'Gagal menyimpan: ' + (e.message || e)); return false; }
+}
+function newDefaults(){
+  const have = new Set(Object.values(DATA.apps || {}).map(a => a.nama.toLowerCase()));
+  [['graball','saveall'],['lintasvpn','reachall'],['vidgrab','saveall'],['tanpaiklan','shieldall']].forEach(([o, n]) => { if (have.has(o)) have.add(n); if (have.has(n)) have.add(o); });
+  const skip = new Set((DATA.ignoreDefaults || []).map(n => String(n).toLowerCase()));
+  return DEFAULT_APPS.filter(a => !have.has(a.nama.toLowerCase()) && !skip.has(a.nama.toLowerCase()));
+}
+async function addNewDefaults(){
+  const nw = newDefaults(); if (!nw.length) return;
+  const maxUrut = Math.max(0, ...Object.values(DATA.apps).map(a => a.urut || 0));
+  const upd = { updatedAt: stamp() }, base = Date.now().toString(36);
+  nw.forEach((a, i) => { upd[`apps/a${base}${i}`] = cleanApp({ ...a, urut: maxUrut + i + 1, tampil: true }); });
+  await dbWrite(() => db.ref(DB_PATH).update(upd), `${nw.length} aplikasi ditambahkan`);
+}
+async function skipNewDefaults(){
+  const nw = newDefaults(); if (!nw.length) return;
+  const list = [...new Set([...(DATA.ignoreDefaults || []), ...nw.map(a => a.nama)])].slice(0, 100);
+  await dbWrite(() => db.ref(DB_PATH).update({ ignoreDefaults: list, updatedAt: stamp() }), 'Diabaikan');
+}
+async function ensureSeeded(){
+  if (!dbEmpty) return true;
+  const d = defaultData();
+  return dbWrite(() => db.ref(DB_PATH).set({ ...d, updatedAt: stamp() }));
+}
+
+/* ===================== LOGIN ===================== */
+function openLogin(){
+  if (user){ location.hash = '#admin'; enterAdmin(); return; }
+  if (!auth){ toast('Firebase tidak termuat (cek koneksi internet)'); return; }
+  $('loginErr').style.display = 'none'; $('lPass').value = '';
+  openOv('ovLogin'); setTimeout(() => $('lEmail').focus(), 50);
+}
+async function doLogin(){
+  const email = $('lEmail').value.trim(), pass = $('lPass').value;
+  const err = $('loginErr'); err.style.display = 'none';
+  if (!email || !pass){ err.textContent = 'Email dan password wajib diisi'; err.style.display = 'block'; return; }
+  const btn = $('btnLogin'); btn.disabled = true;
+  try {
+    await auth.setPersistence($('lRemember').checked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+    await auth.signInWithEmailAndPassword(email, pass);
+    closeOv($('ovLogin')); location.hash = '#admin'; enterAdmin();
+  } catch(e){
+    const m = { 'auth/invalid-email':'Format email salah', 'auth/user-disabled':'Akun dinonaktifkan', 'auth/too-many-requests':'Terlalu banyak percobaan, coba lagi nanti', 'auth/network-request-failed':'Tidak ada koneksi internet' };
+    err.textContent = m[e.code] || 'Email atau password salah'; err.style.display = 'block';
+  } finally { btn.disabled = false; }
+}
+function enterAdmin(){ if (!user) return; document.body.classList.add('admin'); window.scrollTo(0,0); renderAdmin(); }
+function exitAdmin(){ document.body.classList.remove('admin'); if (location.hash === '#admin') history.replaceState(null,'',location.pathname); }
+
+/* ===================== ADMIN ===================== */
+function renderAdmin(){
+  const S = DATA.site;
+  if (document.activeElement?.closest?.('#formSite') == null){
+    $('sNama').value = S.nama; $('sWa').value = S.waNumber; $('sEyebrow').value = S.eyebrow;
+    $('sJudul1').value = S.judul1; $('sJudul2').value = S.judul2; $('sJudul3').value = S.judul3; $('sLead').value = S.lead;
+  }
+  $('noteSeed').style.display = dbEmpty ? 'block' : 'none';
+  const nw = newDefaults();
+  $('noteNew').style.display = (!dbEmpty && nw.length) ? 'block' : 'none';
+  $('newCount').textContent = nw.length; $('newList').textContent = nw.map(a => a.nama).join(', ');
+  renderAdminTable(); renderGroupTable(); renderDbStatus();
+}
+function renderAdminTable(){
+  const q = $('aq').value.trim().toLowerCase();
+  const all = sortedApps(true);
+  const list = all.filter(a => !q || (a.nama + ' ' + KATEGORI[a.kat]).toLowerCase().includes(q));
+  $('appCount').textContent = `(${all.length})`;
+  $('atbody').innerHTML = list.length ? list.map((a, i) => `<tr>
+    <td>${i+1}</td>
+    <td>${THUMBS[a.id] ? `<div class="mini" style="width:48px;background:#e2e8f0"><img src="${esc(THUMBS[a.id])}" alt=""></div>` : `<div class="mini" style="background:linear-gradient(135deg,${safeColor(a.warna[0])},${safeColor(a.warna[1])})"><i class="fa-solid ${safeIcon(a.ikon)}"></i></div>`}</td>
+    <td style="font-weight:700">${esc(a.nama)}</td>
+    <td>${esc(KATEGORI[a.kat])}</td>
+    <td><span class="badge ${STATUS[a.status][1]}" style="position:static">${esc(STATUS[a.status][0])}</span></td>
+    <td>${verOf(a) ? `<b>v${esc(verOf(a))}</b><div class="vsrc">${esc(verSrc(a))}</div>` : '-'}</td>
+    <td>${a.gratis ? '<b style="color:#15803d">Gratis</b>' : esc(a.harga || '-')}</td>
+    <td><input type="checkbox" data-tampil="${esc(a.id)}" ${a.tampil !== false ? 'checked' : ''} title="Tampilkan di website"></td>
+    <td><div class="rowacts">
+      <button class="ib" data-up="${esc(a.id)}" title="Naik" ${q?'disabled':''}><i class="fa-solid fa-arrow-up"></i></button>
+      <button class="ib" data-down="${esc(a.id)}" title="Turun" ${q?'disabled':''}><i class="fa-solid fa-arrow-down"></i></button>
+      <button class="ib" data-edit="${esc(a.id)}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+      <button class="ib del" data-del="${esc(a.id)}" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+    </div></td></tr>`).join('') : `<tr><td colspan="9" style="text-align:center;color:#475569;padding:24px">Belum ada aplikasi</td></tr>`;
+}
+async function saveSite(){
+  const s = cleanSite({ nama:$('sNama').value, waNumber:$('sWa').value, eyebrow:$('sEyebrow').value,
+    judul1:$('sJudul1').value, judul2:$('sJudul2').value, judul3:$('sJudul3').value, lead:$('sLead').value });
+  const raw = $('sWa').value.trim();
+  if (raw && (s.waNumber.length < 10 || !s.waNumber.startsWith('62'))){ toast('Nomor WhatsApp tidak valid (contoh 6281234567890)'); return; }
+  if (!(await ensureSeeded())) return;
+  await dbWrite(() => db.ref(DB_PATH).update({ site: s, updatedAt: stamp() }), 'Pengaturan tersimpan');
+}
+
+/* ----- grup link ----- */
+function renderGroupTable(){
+  const gs = Object.entries(DATA.groups || {}).sort((a,b) => (b[1].dibuat||0) - (a[1].dibuat||0));
+  $('grpCount').textContent = `(${gs.length})`;
+  $('gtbody').innerHTML = gs.length ? gs.map(([slug, g], i) => `<tr>
+    <td>${i+1}</td>
+    <td style="font-weight:700">${esc(g.judul)}</td>
+    <td><span class="glink">/g/${esc(slug)}</span></td>
+    <td>${g.apps.length} aplikasi</td>
+    <td><div class="rowacts">
+      <button class="ib" data-gcopy="${esc(slug)}" title="Salin link"><i class="fa-solid fa-copy"></i></button>
+      <button class="ib" data-gopen="${esc(slug)}" title="Buka grup"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+      <button class="ib" data-gedit="${esc(slug)}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+      <button class="ib del" data-gdel="${esc(slug)}" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+    </div></td></tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:#475569;padding:24px">Belum ada grup. Klik "Buat Grup".</td></tr>`;
+}
+let grpEdit = null, grpSel = new Set(), slugManual = false;
+function openGrp(slug){
+  grpEdit = slug || null;
+  const g = slug ? DATA.groups[slug] : { judul:'', lead:'', apps:[] };
+  $('grpTitle').textContent = slug ? 'Edit Grup Link' : 'Buat Grup Link';
+  $('grpErr').style.display = 'none';
+  $('gBase').textContent = siteBase().replace(/^https?:\/\//,'') + '/g/';
+  $('gJudul').value = g.judul; $('gSlug').value = slug || ''; $('gLead').value = g.lead; $('gq').value = '';
+  slugManual = !!slug; grpSel = new Set(g.apps);
+  renderGrpList(); openOv('ovGrp'); setTimeout(() => $('gJudul').focus(), 50);
+}
+function renderGrpList(){
+  const q = $('gq').value.trim().toLowerCase();
+  const all = sortedApps(true);
+  $('gList').innerHTML = Object.entries(KATEGORI).map(([k, v]) => {
+    const items = all.filter(a => a.kat === k && (!q || a.nama.toLowerCase().includes(q)));
+    if (!items.length) return '';
+    return `<div class="gk">${esc(v)}</div>` + items.map(a => `<label>
+      <input type="checkbox" data-gid="${esc(a.id)}" ${grpSel.has(a.id) ? 'checked' : ''}>
+      ${THUMBS[a.id] ? `<span class="mini" style="width:44px;background:#e2e8f0"><img src="${esc(THUMBS[a.id])}" alt=""></span>` : `<span class="mini" style="background:linear-gradient(135deg,${safeColor(a.warna[0])},${safeColor(a.warna[1])})"><i class="fa-solid ${safeIcon(a.ikon)}"></i></span>`}
+      <span>${esc(a.nama)}${a.tampil === false ? ' <small style="color:#b91c1c">(disembunyikan)</small>' : ''}</span></label>`).join('');
+  }).join('') || `<div style="padding:16px;color:#475569;font-size:14px">Tidak ada aplikasi yang cocok.</div>`;
+  $('gCount').textContent = `${grpSel.size} dipilih`;
+}
+async function saveGrp(){
+  const err = $('grpErr'); err.style.display = 'none';
+  const fail = m => { err.textContent = m; err.style.display = 'block'; err.scrollIntoView({block:'nearest'}); };
+  const judul = $('gJudul').value.trim(), slug = $('gSlug').value.trim().toLowerCase();
+  if (!judul) return fail('Judul grup wajib diisi');
+  if (!SLUG_RE.test(slug)) return fail('Link hanya boleh huruf kecil, angka, dan tanda minus (2–40 karakter)');
+  if (SLUG_ALIAS[slug] || slug === 'admin') return fail('Nama link itu sudah dipakai sistem, pilih yang lain');
+  if (slug !== grpEdit && DATA.groups[slug]) return fail('Link itu sudah dipakai grup lain');
+  const ids = sortedApps(true).map(a => a.id).filter(id => grpSel.has(id));
+  if (!ids.length) return fail('Pilih minimal 1 aplikasi');
+  const old = grpEdit ? DATA.groups[grpEdit] : null;
+  const g = cleanGroup({ judul, lead: $('gLead').value, apps: ids, dibuat: old ? old.dibuat : Date.now() }, DATA.apps);
+  if (!(await ensureSeeded())) return;
+  const upd = { [`groups/${slug}`]: g, updatedAt: stamp() };
+  if (grpEdit && grpEdit !== slug) upd[`groups/${grpEdit}`] = null;
+  const ok = await dbWrite(() => db.ref(DB_PATH).update(upd), grpEdit ? 'Grup diperbarui' : 'Grup dibuat');
+  if (ok){ closeOv($('ovGrp')); copyText(groupUrl(slug), 'Link grup disalin: '); }
+}
+async function delGrp(slug){
+  const g = DATA.groups[slug]; if (!g) return;
+  if (!confirm(`Hapus grup "${g.judul}"? Link /g/${slug} tidak akan bisa dibuka lagi.`)) return;
+  await dbWrite(() => db.ref(DB_PATH).update({ [`groups/${slug}`]: null, updatedAt: stamp() }), 'Grup dihapus');
+}
+async function copyText(t, pre){
+  try { await navigator.clipboard.writeText(t); toast((pre || 'Disalin: ') + t); }
+  catch(e){ window.prompt('Salin link ini:', t); }
+}
+
+/* ----- form aplikasi ----- */
+let editId = null;
+function fillSelect(sel, obj, getLabel){ sel.innerHTML = Object.entries(obj).map(([k,v]) => `<option value="${esc(k)}">${esc(getLabel(v))}</option>`).join(''); }
+function openEdit(id){
+  editId = id || null;
+  const a = id ? DATA.apps[id] : cleanApp({ kat:'bisnis', status:'siap', ikon:'fa-cube', warna:['#4f46e5','#0ea5e9'], tampil:true });
+  $('editTitle').textContent = id ? 'Edit Aplikasi' : 'Tambah Aplikasi';
+  $('editErr').style.display = 'none';
+  $('eNama').value = a.nama; $('eHarga').value = a.harga; $('eGratis').checked = a.gratis === true; toggleGratis(); $('eKat').value = a.kat; $('eStatus').value = a.status;
+  $('eRingkas').value = a.ringkas; $('eFitur').value = a.fitur.join('\n'); $('eTags').value = a.tags.join(', ');
+  $('eDemo').value = a.demo; $('eIkon').value = a.ikon; $('eW1').value = a.warna[0]; $('eW2').value = a.warna[1];
+  $('eTampil').checked = a.tampil !== false; prevIcon();
+  const st = a.store || {}; $('stChrome').value = st.chrome || ''; $('stFirefox').value = st.firefox || ''; $('stOpera').value = st.opera || ''; $('stEdge').value = st.edge || '';
+  $('eDownload').value = a.download || ''; $('eDownload7').value = a.download7 || ''; $('ePlatform').value = a.platform || '';
+  $('eVersi').value = a.versi || (id ? defaultVer(a.nama) : '');
+  $('eVersiHint').textContent = relVer(a.download) ? `Versi installer di GitHub sekarang: v${relVer(a.download)} (otomatis, dipakai di website).`
+    : 'Aplikasi desktop dengan link download GitHub: versi dibaca otomatis dari file installer, kolom ini hanya cadangan.';
+  toggleStoreBox();
+  editToken++; shotsDraft = []; shotsDirty = false; shotsLoading = false; $('btnSaveApp').disabled = false; renderShotsEd();
+  if (id && THUMBS[id]){
+    shotsLoading = true; renderShotsEd(); $('btnSaveApp').disabled = true;
+    const token = editToken;
+    getShots(id).then(l => { if (token !== editToken) return; shotsDraft = l.slice(); })
+      .catch(() => toast('Gagal memuat screenshot'))
+      .finally(() => { if (token !== editToken) return; shotsLoading = false; $('btnSaveApp').disabled = false; renderShotsEd(); });
+  }
+  openOv('ovEdit'); setTimeout(() => $('eNama').focus(), 50);
+}
+let shotsDraft = [], shotsDirty = false, shotsLoading = false, shotsBusy = 0, editToken = 0;
+function renderShotsEd(){
+  const box = $('shotsEd');
+  if (shotsLoading){ box.innerHTML = `<div class="st-empty">Memuat screenshot…</div>`; return; }
+  box.innerHTML = shotsDraft.map((x,i) => `<div class="st">
+      <img src="${esc(x.t)}" alt="Screenshot ${i+1}">
+      ${i === 0 ? '<span class="cv">SAMPUL</span>' : ''}
+      <div class="stb">
+        ${i > 0 ? `<button type="button" data-sl="${i}" title="Geser ke kiri"><i class="fa-solid fa-arrow-left"></i></button>` : ''}
+        ${i < shotsDraft.length-1 ? `<button type="button" data-sr="${i}" title="Geser ke kanan"><i class="fa-solid fa-arrow-right"></i></button>` : ''}
+        <button type="button" class="del" data-sd="${i}" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+      </div></div>`).join('')
+    + (shotsBusy ? `<div class="st" style="display:grid;place-items:center;font-size:12px;font-weight:700;color:#334155">Memproses…</div>` : '')
+    + (!shotsDraft.length && !shotsBusy ? `<div class="st-empty"><i class="fa-regular fa-image"></i> Belum ada screenshot</div>` : '');
+  $('btnAddShot').disabled = shotsDraft.length >= MAX_SHOTS;
+}
+function loadImage(blob){
+  return new Promise((res, rej) => { const u = URL.createObjectURL(blob); const im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')); }; im.src = u; });
+}
+function encode(im, maxSide, q){
+  const r = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * r)); c.height = Math.max(1, Math.round(im.naturalHeight * r));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  let d = c.toDataURL('image/webp', q);
+  if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', q);
+  return d;
+}
+async function processImage(blob){
+  if (!/^image\/(png|jpeg|webp)$/.test(blob.type)) throw new Error('Format harus PNG, JPG, atau WEBP');
+  if (blob.size > 15 * 1024 * 1024) throw new Error('File terlalu besar (maks 15 MB)');
+  const im = await loadImage(blob);
+  let d = '';
+  for (const [side, q] of [[1600,.82],[1600,.7],[1280,.7],[1280,.55],[1000,.5]]){ d = encode(im, side, q); if (d.length < 440000) break; }
+  let t = '';
+  for (const q of [.7,.55,.4]){ t = encode(im, 520, q); if (t.length < 85000) break; }
+  if (!validImg(d) || !validImg(t, 90000)) throw new Error('Gambar tidak bisa diproses');
+  return { d, t };
+}
+async function addShots(files){
+  files = [...files].filter(f => f && f.type && f.type.startsWith('image/'));
+  if (!files.length) return;
+  const room = MAX_SHOTS - shotsDraft.length - shotsBusy;
+  if (room <= 0){ toast(`Maksimal ${MAX_SHOTS} screenshot per aplikasi`); return; }
+  if (files.length > room) toast(`Hanya ${room} gambar yang ditambahkan (maks ${MAX_SHOTS})`);
+  files = files.slice(0, room);
+  const token = editToken;
+  for (const f of files){
+    shotsBusy++; renderShotsEd();
+    try { const x = await processImage(f); if (token === editToken){ shotsDraft.push(x); shotsDirty = true; } }
+    catch(e){ toast(e.message || 'Gagal memproses gambar'); }
+    finally { shotsBusy--; renderShotsEd(); }
+  }
+}
+function toggleGratis(){ const g = $('eGratis').checked; $('eHarga').disabled = g; $('eHarga').placeholder = g ? 'Gratis' : 'mis. Mulai Rp 1.500.000'; if (g) $('eHarga').value = ''; }
+const STORE_INPUT = { chrome:'stChrome', firefox:'stFirefox', opera:'stOpera', edge:'stEdge' };
+function toggleStoreBox(){
+  const has = Object.values(STORE_INPUT).some(id => $(id).value.trim());
+  $('storeBox').style.display = ($('eKat').value === 'ekstensi' || has) ? '' : 'none';
+  const isDesk = $('eKat').value === 'desktop';
+  $('dlBox').style.display = (isDesk || $('eDownload').value.trim() || $('eDownload7').value.trim() || $('ePlatform').value.trim()) ? '' : 'none';
+  if (isDesk && !$('ePlatform').value.trim()) $('ePlatform').value = 'Windows 7 – 11';
+}
+function prevIcon(){
+  const p = $('icoPrev');
+  p.style.background = `linear-gradient(135deg,${safeColor($('eW1').value)},${safeColor($('eW2').value)})`;
+  p.innerHTML = `<i class="fa-solid ${safeIcon($('eIkon').value.trim())}" style="font-size:11px"></i>`;
+}
+async function saveApp(){
+  const err = $('editErr'); err.style.display = 'none';
+  if (shotsBusy || shotsLoading){ toast('Tunggu, screenshot masih diproses'); return; }
+  const fail = m => { err.textContent = m; err.style.display = 'block'; err.scrollIntoView({block:'nearest'}); };
+  const nama = $('eNama').value.trim(), ringkas = $('eRingkas').value.trim();
+  const demoRaw = $('eDemo').value.trim(), ikon = $('eIkon').value.trim();
+  if (!nama) return fail('Nama aplikasi wajib diisi');
+  if (!ringkas) return fail('Deskripsi singkat wajib diisi');
+  if (demoRaw && !safeUrl(demoRaw)) return fail('Link demo harus diawali https://');
+  if (ikon && !/^fa-[a-z0-9-]{1,40}$/.test(ikon)) return fail('Nama ikon harus seperti fa-mug-hot');
+  const dlRaw = $('eDownload').value.trim(), dl7Raw = $('eDownload7').value.trim();
+  if (dlRaw && !safeUrl(dlRaw)) return fail('Link download harus diawali https://');
+  if (dl7Raw && !safeUrl(dl7Raw)) return fail('Link download Windows 7 harus diawali https://');
+  const verRaw = $('eVersi').value.trim();
+  if (verRaw && !cleanVer(verRaw)) return fail('Versi harus seperti 1.2.0');
+  const store = {};
+  for (const [k, id] of Object.entries(STORE_INPUT)){
+    const v = $(id).value.trim();
+    if (v && !storeUrl(k, v)) return fail(`Link ${STORES[k].label} harus dari ${STORES[k].hosts.filter(h => h !== 'chrome.google.com').join(' atau ')}`);
+    store[k] = v;
+  }
+  const dup = Object.entries(DATA.apps).find(([k,a]) => k !== editId && a.nama.toLowerCase() === nama.toLowerCase());
+  if (dup) return fail('Nama aplikasi sudah ada');
+  const old = editId ? DATA.apps[editId] : null;
+  const maxUrut = Math.max(0, ...Object.values(DATA.apps).map(a => a.urut || 0));
+  const a = cleanApp({ nama, ringkas, harga:$('eHarga').value, gratis:$('eGratis').checked, kat:$('eKat').value, status:$('eStatus').value,
+    fitur: $('eFitur').value.split('\n'), tags: $('eTags').value.split(','), demo: demoRaw, ikon: ikon || 'fa-cube',
+    warna: [$('eW1').value, $('eW2').value], tampil: $('eTampil').checked, store, download: dlRaw, download7: dl7Raw, platform: $('ePlatform').value, versi: verRaw, urut: old ? old.urut : maxUrut + 1 });
+  if (!(await ensureSeeded())) return;
+  const id = editId || ('a' + Date.now().toString(36));
+  const upd = { [`${DB_PATH}/apps/${id}`]: a, [`${DB_PATH}/updatedAt`]: stamp() };
+  if (shotsDirty){ upd[`${SHOTS_PATH}/${id}`] = shotsToDb(shotsDraft); upd[`${THUMBS_PATH}/${id}`] = shotsDraft[0] ? shotsDraft[0].t : null; }
+  const ok = await dbWrite(() => db.ref().update(upd), editId ? 'Aplikasi diperbarui' : 'Aplikasi ditambahkan');
+  if (ok && shotsDirty) SHOTS_CACHE[id] = shotsDraft.slice();
+  if (ok) closeOv($('ovEdit'));
+}
+async function delApp(id){
+  const a = DATA.apps[id]; if (!a) return;
+  if (!confirm(`Hapus aplikasi "${a.nama}" dari katalog?`)) return;
+  if (!(await ensureSeeded())) return;
+  const upd = { [`${DB_PATH}/apps/${id}`]: null, [`${DB_PATH}/updatedAt`]: stamp(), [`${SHOTS_PATH}/${id}`]: null, [`${THUMBS_PATH}/${id}`]: null };
+  Object.entries(DATA.groups || {}).forEach(([slug, g]) => { if (g.apps.includes(id)) upd[`${DB_PATH}/groups/${slug}/apps`] = g.apps.filter(x => x !== id); });
+  await dbWrite(() => db.ref().update(upd), 'Aplikasi dihapus');
+}
+async function toggleTampil(id, val){
+  if (!(await ensureSeeded())) return;
+  await dbWrite(() => db.ref(DB_PATH).update({ [`apps/${id}/tampil`]: val, updatedAt: stamp() }), val ? 'Ditampilkan' : 'Disembunyikan');
+}
+async function moveApp(id, dir){
+  const list = sortedApps(true); const i = list.findIndex(a => a.id === id); const j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  const upd = { updatedAt: stamp() }; list.forEach((a, k) => upd[`apps/${a.id}/urut`] = k + 1);
+  if (!(await ensureSeeded())) return;
+  await dbWrite(() => db.ref(DB_PATH).update(upd));
+}
+async function backup(){
+  let shots = {};
+  try { if (db){ const sn = await db.ref(SHOTS_PATH).once('value'); shots = sn.val() || {}; } } catch(e){ toast('Screenshot tidak ikut ter-backup'); }
+  const blob = new Blob([JSON.stringify({ versi: APP_VERSION, dibuat: new Date().toISOString(), data: { site: DATA.site, apps: DATA.apps, groups: DATA.groups || {}, shots } })], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  a.download = `backup-katalog-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function restore(file){
+  if (!file) return;
+  if (file.size > 60*1024*1024){ toast('File terlalu besar'); return; }
+  try {
+    const j = JSON.parse(await file.text()); const src = j.data || j;
+    if (!src || typeof src.apps !== 'object') throw new Error('format');
+    const apps = {};
+    Object.entries(src.apps).slice(0, 200).forEach(([id,a]) => { if (/^[A-Za-z0-9_-]{1,40}$/.test(id)) apps[id] = cleanApp(a); });
+    if (!confirm(`Restore akan mengganti seluruh data katalog dengan ${Object.keys(apps).length} aplikasi dari file. Lanjutkan?`)) return;
+    const shots = {}, thumbs = {};
+    Object.entries(src.shots || {}).forEach(([id, v]) => { if (!apps[id]) return; const l = cleanShots(v); if (l.length){ shots[id] = shotsToDb(l); thumbs[id] = l[0].t; } });
+    await dbWrite(() => db.ref().update({ [DB_PATH]: { site: cleanSite(src.site), apps, groups: cleanGroups(src.groups, apps), updatedAt: stamp() }, [SHOTS_PATH]: shots, [THUMBS_PATH]: thumbs }), 'Restore berhasil');
+  } catch(e){ toast('File backup tidak valid'); }
+}
+async function resetDefault(){
+  if (!confirm('Kembalikan seluruh katalog ke data bawaan? Semua perubahan, screenshot, dan Grup Link akan hilang (backup dulu bila perlu).')) return;
+  const keepWa = DATA.site.waNumber;
+  const d = defaultData(); d.site.waNumber = keepWa;
+  await dbWrite(() => db.ref().update({ [DB_PATH]: { ...d, updatedAt: stamp() }, [SHOTS_PATH]: null, [THUMBS_PATH]: null }), 'Data bawaan dipulihkan');
+}
+
+/* ===================== ENTER & TOMBOL MATA ===================== */
+function addEye(inp){
+  if (inp.dataset.eye) return; inp.dataset.eye = '1';
+  const w = document.createElement('div'); w.className = 'pw';
+  inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.tabIndex = -1; b.setAttribute('aria-label','Lihat password');
+  b.innerHTML = '<i class="fa-solid fa-eye"></i>';
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.addEventListener('click', () => { const s = inp.type === 'password'; inp.type = s ? 'text' : 'password'; b.innerHTML = `<i class="fa-solid ${s ? 'fa-eye-slash' : 'fa-eye'}"></i>`; });
+  w.appendChild(b);
+}
+function enhance(){ document.querySelectorAll('input[type=password]').forEach(addEye); }
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const el = e.target; const form = el.closest && el.closest('[data-form]');
+  if (!form || el.tagName === 'BUTTON') return;
+  if (el.tagName === 'TEXTAREA' && e.shiftKey) return;
+  e.preventDefault();
+  const fields = [...form.querySelectorAll('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=color]):not([disabled]),select:not([disabled]),textarea:not([disabled])')].filter(x => x.offsetParent !== null);
+  const i = fields.indexOf(el);
+  if (i >= 0 && i < fields.length - 1) fields[i+1].focus();
+  else form.querySelector('[data-submit]')?.click();
+}, true);
+
+/* ===================== EVENT ===================== */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.js-ver').forEach(b => { b.textContent = 'v' + APP_VERSION; b.addEventListener('click', showLog); });
+  document.querySelectorAll('.js-vertext').forEach(b => b.textContent = 'v' + APP_VERSION);
+  $('yr').textContent = new Date().getFullYear();
+  fillSelect($('eKat'), KATEGORI, v => v); fillSelect($('eStatus'), STATUS, v => v[0]);
+  enhance(); renderPublic();
+
+  $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; aktif = b.dataset.k; setUrl(); renderChips(); renderGrid(); });
+  $('btnShare').addEventListener('click', share);
+  $('btnAddGrp').addEventListener('click', () => openGrp(null));
+  $('btnAddNew').addEventListener('click', addNewDefaults);
+  $('btnSkipNew').addEventListener('click', skipNewDefaults);
+  $('btnSaveGrp').addEventListener('click', saveGrp);
+  $('gq').addEventListener('input', renderGrpList);
+  $('gJudul').addEventListener('input', () => { if (!slugManual) $('gSlug').value = slugify($('gJudul').value); });
+  $('gSlug').addEventListener('input', () => { slugManual = true; });
+  $('gSlug').addEventListener('change', () => { $('gSlug').value = slugify($('gSlug').value); });
+  $('gList').addEventListener('change', e => { const c = e.target.closest('[data-gid]'); if (!c) return; c.checked ? grpSel.add(c.dataset.gid) : grpSel.delete(c.dataset.gid); $('gCount').textContent = `${grpSel.size} dipilih`; });
+  $('gAll').addEventListener('click', () => { $('gList').querySelectorAll('[data-gid]').forEach(c => grpSel.add(c.dataset.gid)); renderGrpList(); });
+  $('gNone').addEventListener('click', () => { grpSel.clear(); renderGrpList(); });
+  $('gtbody').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.gcopy) copyText(groupUrl(b.dataset.gcopy), 'Link disalin: ');
+    else if (b.dataset.gopen) window.open(groupUrl(b.dataset.gopen), '_blank', 'noopener');
+    else if (b.dataset.gedit) openGrp(b.dataset.gedit);
+    else if (b.dataset.gdel) delGrp(b.dataset.gdel);
+  });
+  $('q').addEventListener('input', renderGrid);
+  $('grid').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.card'); if (c) showDetail(c.dataset.id); });
+  $('grid').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('a')){ const c = e.target.closest('.card'); if (c) showDetail(c.dataset.id); } });
+  document.querySelectorAll('.js-wa').forEach(b => b.addEventListener('click', () => {
+    const n = DATA.site.nama;
+    openWa(b.dataset.msg === 'custom' ? `Halo ${n}, saya butuh aplikasi khusus untuk usaha saya.` : `Halo ${n}, saya tertarik dengan aplikasi Anda. Boleh info lebih lanjut?`);
+  }));
+  document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => {
+    if (e.target === o || e.target.closest('[data-close]')) { closeOv(o); return; }
+    const w = e.target.closest('[data-wa]'); if (w && DATA.apps[w.dataset.wa]) openWa(DATA.apps[w.dataset.wa].gratis ? `Halo, saya tertarik dengan aplikasi ${DATA.apps[w.dataset.wa].nama} (gratis). Boleh info cara pakainya?` : `Halo, saya tertarik dengan aplikasi ${DATA.apps[w.dataset.wa].nama}. Boleh info harga dan fiturnya?`);
+    const d = e.target.closest('[data-demo]'); if (d && DATA.apps[d.dataset.demo]) openWa(DATA.apps[d.dataset.demo].kat === 'desktop' ? `Halo, saya ingin minta installer aplikasi ${DATA.apps[d.dataset.demo].nama} untuk Windows.` : `Halo, saya ingin minta demo aplikasi ${DATA.apps[d.dataset.demo].nama}.`);
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const top = [...document.querySelectorAll('.ov.show')].sort((a,b) => (+getComputedStyle(b).zIndex) - (+getComputedStyle(a).zIndex))[0];
+    if (top) closeOv(top);
+  });
+
+  // login & admin
+  $('btnAdmin').addEventListener('click', openLogin);
+  $('btnLogin').addEventListener('click', doLogin);
+  $('btnLogout').addEventListener('click', async () => { if (auth) await auth.signOut(); exitAdmin(); toast('Anda sudah keluar'); });
+  $('btnLihat').addEventListener('click', () => { exitAdmin(); });
+  $('btnSaveSite').addEventListener('click', saveSite);
+  $('btnSeed').addEventListener('click', async () => { if (await ensureSeeded()) toast('Data bawaan tersimpan ke database'); });
+  $('btnAdd').addEventListener('click', () => openEdit(null));
+  $('btnSaveApp').addEventListener('click', saveApp);
+  $('aq').addEventListener('input', renderAdminTable);
+  ['eIkon','eW1','eW2'].forEach(id => $(id).addEventListener('input', prevIcon));
+  $('eKat').addEventListener('change', toggleStoreBox);
+  $('eGratis').addEventListener('change', toggleGratis);
+  $('btnAddShot').addEventListener('click', () => $('fileShot').click());
+  $('fileShot').addEventListener('change', e => { addShots(e.target.files); e.target.value = ''; });
+  $('shotsEd').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const sw = (i, j) => { [shotsDraft[i], shotsDraft[j]] = [shotsDraft[j], shotsDraft[i]]; shotsDirty = true; renderShotsEd(); };
+    if (b.dataset.sl) sw(+b.dataset.sl, +b.dataset.sl - 1);
+    else if (b.dataset.sr) sw(+b.dataset.sr, +b.dataset.sr + 1);
+    else if (b.dataset.sd){ shotsDraft.splice(+b.dataset.sd, 1); shotsDirty = true; renderShotsEd(); }
+  });
+  document.addEventListener('paste', e => {
+    if (!$('ovEdit').classList.contains('show')) return;
+    const files = [...(e.clipboardData?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile());
+    if (files.length){ e.preventDefault(); addShots(files); }
+  });
+  $('lbPrev').addEventListener('click', e => { e.stopPropagation(); LB.i--; lbShow(); });
+  $('lbNext').addEventListener('click', e => { e.stopPropagation(); LB.i++; lbShow(); });
+  $('lbImg').addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('keydown', e => {
+    if (!$('ovImg').classList.contains('show')) return;
+    if (e.key === 'ArrowLeft'){ LB.i--; lbShow(); } else if (e.key === 'ArrowRight'){ LB.i++; lbShow(); }
+  });
+  $('atbody').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.edit) openEdit(b.dataset.edit);
+    else if (b.dataset.del) delApp(b.dataset.del);
+    else if (b.dataset.up) moveApp(b.dataset.up, -1);
+    else if (b.dataset.down) moveApp(b.dataset.down, 1);
+  });
+  $('atbody').addEventListener('change', e => { const c = e.target.closest('[data-tampil]'); if (c) toggleTampil(c.dataset.tampil, c.checked); });
+  $('btnBackup').addEventListener('click', backup);
+  $('btnRestore').addEventListener('click', () => $('fileRestore').click());
+  $('fileRestore').addEventListener('change', e => { restore(e.target.files[0]); e.target.value = ''; });
+  window.addEventListener('hashchange', () => { if (location.hash === '#admin') { user ? enterAdmin() : openLogin(); } });
+
+  initFirebase();
+  loadRelVers();
+  if (location.hash === '#admin' && !user) setTimeout(() => { if (!user) openLogin(); }, 1200);
+});
+</script>
+</body>
+</html>
