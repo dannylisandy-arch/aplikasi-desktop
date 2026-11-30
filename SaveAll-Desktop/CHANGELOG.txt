@@ -1,6 +1,14 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.12 (2026-11-30)
+- Perbaikan: video X/Twitter yang gagal dengan "No video could be found in this tweet".
+  SaveAll kini otomatis mencoba cara lain (API syndication X, lalu alamat video langsung
+  dari fxtwitter / vxtwitter), termasuk video di postingan yang dikutip (quote).
+- Bila tetap gagal, pesannya jelas dalam bahasa Indonesia: konten sensitif/18+ perlu
+  "Pakai login saya di x.com" di extension, postingan hanya foto, dikunci, atau dihapus.
+- Jendela progres: kotak pesan lebih tinggi supaya petunjuk gagal terbaca utuh.
+
 v1.2.11 (2026-11-29)
 - Baru: selesai install, layar terakhir installer menjelaskan langkah pasang add-on ke browser,
   dan pilihan (tercentang) "Buka SaveAll Desktop dan tampilkan panduan memasang add-on ke

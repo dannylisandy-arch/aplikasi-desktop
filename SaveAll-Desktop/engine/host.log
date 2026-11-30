@@ -1,0 +1,15 @@
+2026-11-30 02:35:26 download j1 https://x.com/u/status/2127068926161178924 best 
+2026-11-30 02:35:26 download j1 https://x.com/u/status/2127068926161178924 best x-try 1
+2026-11-30 02:35:26 x-mirror j1 https://video.twimg.com/a/1280x720/x.mp4
+2026-11-30 02:35:26 download j1 https://video.twimg.com/a/1280x720/x.mp4 best x-try 2
+2026-11-30 02:35:26 download j2 https://x.com/u/status/2127068926161178924 best 
+2026-11-30 02:35:26 download j2 https://x.com/u/status/2127068926161178924 best x-try 1
+2026-11-30 02:35:26 fail j2 Video di postingan X ini tidak bisa diambil tanpa login. Biasanya karena kontennya ditandai sensitif/18+ oleh X. Cara mengatasi: buka postingannya di browser, klik ikon SaveAll di pojok kanan atas, tekan tombol "Pakai login saya di x.com" lalu Izinkan, kemudian unduh lagi. Bila postingannya hanya berisi foto, pakai Unduh gambar. (ERROR: [twitter] 1: No video could be found in this tweet)
+2026-11-30 02:36:19 download j1 https://x.com/u/status/2127068926161178924 best 
+2026-11-30 02:36:19 download j1 https://x.com/u/status/2127068926161178924 best x-try 1
+2026-11-30 02:36:19 x-mirror j1 https://video.twimg.com/a/1280x720/x.mp4
+2026-11-30 02:36:19 download j1 https://video.twimg.com/a/1280x720/x.mp4 best x-try 2
+2026-11-30 02:36:19 download j2 https://x.com/u/status/2127068926161178924 best 
+2026-11-30 02:36:19 download j2 https://x.com/u/status/2127068926161178924 best x-try 1
+2026-11-30 02:36:19 fail-x j2 ERROR: [twitter] 1: No video could be found in this tweet
+2026-11-30 02:36:19 fail j2 Video X ini butuh login (biasanya konten sensitif/18+). Cara mengatasi: buka postingannya di browser, klik ikon SaveAll di pojok kanan atas, tekan "Pakai login saya di x.com" lalu Izinkan, kemudian unduh lagi. Bila postingannya hanya berisi foto, pakai Unduh gambar.

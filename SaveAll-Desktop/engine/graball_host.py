@@ -308,6 +308,98 @@ def last_error(text):
     return ANSI.sub("", lines[-1]).strip() if lines else "yt-dlp gagal"
 
 
+# ---------------------------------------------------------------- X / Twitter
+X_STATUS_RE = re.compile(r"^https?://(?:www\.|mobile\.|m\.)?(?:x|twitter|fixupx|fxtwitter|vxtwitter)\.com/"
+                         r"(?:[A-Za-z0-9_]{1,30}|i(?:/web)?)/status(?:es)?/(\d{5,25})", re.I)
+# Error yt-dlp yang layak dicoba ulang dengan cara lain (API cadangan)
+X_RETRY_RE = re.compile(r"No video could be found|NSFW tweet requires authentication|Requested tweet is unavailable|"
+                        r"NsfwLoggedOut|Bad guest token|guest token|HTTP Error (?:403|404|429)|Unable to (?:download|extract)|"
+                        r"Error\(s\) while querying API|Video #\d+ is unavailable", re.I)
+X_VIDEO_HOST_RE = re.compile(r"^https://video\.twimg\.com/[^\s]+$", re.I)
+
+
+def x_status_id(url):
+    mm = X_STATUS_RE.match(str(url or "").strip())
+    return mm.group(1) if mm else None
+
+
+def _x_json(url):
+    """Ambil JSON kecil (maks. 2 MB) dari API cadangan. Hanya nomor postingan yang dikirim, tanpa cookie/login."""
+    req = urllib.request.Request(url, headers={"User-Agent": "SaveAll-Desktop", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        data = r.read(2 * 1024 * 1024 + 1)
+    if len(data) > 2 * 1024 * 1024:
+        raise RuntimeError("jawaban terlalu besar")
+    return json.loads(data.decode("utf-8", "replace"))
+
+
+def x_mirror_video(twid):
+    """Cari alamat video langsung (video.twimg.com) lewat API cadangan publik fxtwitter / vxtwitter.
+    Dipakai hanya bila yt-dlp gagal. Mengembalikan (url, judul) atau (None, None)."""
+    def pick(videos):
+        best, area = None, -1
+        for v in videos or []:
+            if not isinstance(v, dict):
+                continue
+            u = str(v.get("url") or "")
+            if not X_VIDEO_HOST_RE.match(u) or len(u) > 2000:
+                continue
+            a = (v.get("width") or 0) * (v.get("height") or 0)
+            if a > area:
+                best, area = u, a
+        return best
+    try:
+        d = _x_json("https://api.fxtwitter.com/status/" + twid)
+        t = d.get("tweet") or {}
+        for tw in (t, t.get("quote") or {}):
+            u = pick((tw.get("media") or {}).get("videos"))
+            if u:
+                return u, "%s - %s" % ((t.get("author") or {}).get("name") or "X", t.get("text") or twid)
+    except Exception as e:
+        log("x-fx", twid, e)
+    try:
+        d = _x_json("https://api.vxtwitter.com/Twitter/status/" + twid)
+        vids = [v for v in d.get("media_extended") or [] if isinstance(v, dict) and v.get("type") in ("video", "gif")]
+        qrt = d.get("qrt") or {}
+        vids += [v for v in qrt.get("media_extended") or [] if isinstance(v, dict) and v.get("type") in ("video", "gif")]
+        for v in vids:
+            sz = v.get("size") or {}
+            v.setdefault("width", sz.get("width") or 0)
+            v.setdefault("height", sz.get("height") or 0)
+        u = pick(vids)
+        if u:
+            return u, "%s - %s" % (d.get("user_name") or "X", d.get("text") or twid)
+    except Exception as e:
+        log("x-vx", twid, e)
+    return None, None
+
+
+def x_name(title, twid):
+    """Nama file aman dari teks postingan (tanpa link, karakter kontrol & pemisah folder)."""
+    t = re.sub(r"https?://\S+", "", str(title or ""))
+    t = re.sub(r"[\x00-\x1f\x7f/\\]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip(" .")[:110].strip(" .")
+    return (t.replace("%", "%%") + " [%s]" % twid) if t else "X %s" % twid
+
+
+def x_error(err, logged_in):
+    """Pesan gagal X/Twitter yang mudah dipahami."""
+    e = str(err or "")
+    if re.search(r"protected tweet|Protected", e):
+        return ("Postingan X ini dikunci (akun privat). Hanya pengikut akun itu yang bisa melihatnya; "
+                "pakai login akun yang mengikuti, lalu coba lagi.")
+    if re.search(r"tombstone|Twitter API says|deleted|suspended|does not exist|Requested tweet is unavailable", e, re.I) \
+            and not re.search(r"NSFW", e):
+        return "Postingan X ini sudah dihapus, disembunyikan, atau akunnya ditangguhkan, jadi videonya tidak bisa diambil."
+    if logged_in:
+        return ("Video di postingan X ini tidak bisa diambil, walau sudah memakai login Anda. Biasanya postingan itu "
+                "hanya berisi foto, atau videonya ada di postingan lain (balasan/kutipan): buka postingan yang "
+                "videonya benar-benar diputar, lalu unduh dari sana.")
+    return ("Video X ini butuh login (biasanya konten sensitif/18+). Cara mengatasi: buka postingannya di browser, "
+            "klik ikon SaveAll di pojok kanan atas, tekan \"Pakai login saya di x.com\" lalu Izinkan, kemudian "
+            "unduh lagi. Bila postingannya hanya berisi foto, pakai Unduh gambar.")
+
+
 # ---------------------------------------------------------------- commands
 def cmd_ping(m):
     t = tools()
@@ -440,7 +532,23 @@ def cmd_info(m):
     if r.returncode != 0:
         if pl:   # halaman playlist/channel tanpa video tunggal
             return {"title": pl["playlist_title"], "heights": [], "webpage_url": url, "only_playlist": True, **pl}
-        raise RuntimeError(last_error(r.stderr or r.stdout))
+        err = last_error(r.stderr or r.stdout)
+        twid = x_status_id(url)
+        if twid and X_RETRY_RE.search(err):
+            cf = cookie_file(m)
+            try:
+                r = run(base_args() + (["--cookies", cf] if cf else []) +
+                        ["--extractor-args", "twitter:api=syndication", "-J", "--", url], 150)
+            finally:
+                drop(cf)
+            if r.returncode != 0:
+                vurl, vtitle = x_mirror_video(twid)
+                if vurl:
+                    return {"title": x_name(vtitle, twid).replace("%%", "%"), "heights": [], "webpage_url": url,
+                            "extractor": "Twitter"}
+                raise RuntimeError(x_error(err, bool(m.get("cookies"))))
+        else:
+            raise RuntimeError(err)
     d = json.loads(r.stdout)
     if d.get("_type") == "playlist" and d.get("entries"):
         d = d["entries"][0] or d
@@ -546,60 +654,83 @@ def do_download(m):
                     else sname or "%(title).150B [%(id)s]") + suffix + ".%(ext)s"
         tmp_dir = os.path.join(out_dir, ".graball-tmp", jid)  # file sementara terpisah per unduhan
         cf = cookie_file(m)
-        args = base_args(playlist) + (["--cookies", cf] if cf else []) + sargs + pargs + [
-            "--no-mtime", "--progress", "--windows-filenames", "--ignore-errors" if playlist else "--abort-on-error",
-            "--progress-template",
-            "download:VG|%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s|%(info.playlist_index)s|%(info.n_entries)s|%(progress.downloaded_bytes)s|%(progress.total_bytes,progress.total_bytes_estimate)s|%(info.playlist_title,info.title)s",
-            "--print", "after_move:VGFILE|%(filepath)s",
-            "-P", out_dir, "-P", "temp:" + tmp_dir, "-o", name_tpl,
-            "--", check_url(m["url"]),
-        ]
-        log("download", jid, m["url"], m.get("preset"))
-        p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                             text=True, encoding="utf-8", errors="replace", bufsize=1, **popen_kwargs())
-        _downloads[jid] = p
-        last_send, last_pct, part, file_path, tail, done_files = 0.0, 0.0, 1, None, [], 0
-        for raw in p.stdout:
-            line = ANSI.sub("", raw).strip()
-            if not line:
-                continue
-            if line.startswith("VG|"):
-                bits = line.split("|")
-                try:
-                    pct = float(re.sub(r"[^\d.]", "", bits[1]) or 0)
-                except ValueError:
-                    pct = 0.0
-                if pct + 30 < last_pct:
-                    part += 1
-                last_pct = pct
-                now = time.time()
-                if now - last_send > 0.4 or pct >= 100:
-                    last_send = now
-                    clean = lambda s: "" if (s or "").strip() in ("N/A", "Unknown", "NA") else (s or "").strip()
-                    idx = clean(bits[4] if len(bits) > 4 else "")
-                    tot = clean(bits[5] if len(bits) > 5 else "")
-                    phase = ("Video %s/%s \u00B7 %d%%" % (idx, tot, pct)) if playlist and idx.isdigit() and tot.isdigit() else ""
-                    def num(i):
-                        try:
-                            return int(float(bits[i])) if len(bits) > i and clean(bits[i]) else None
-                        except ValueError:
-                            return None
-                    title = clean("|".join(bits[8:]))[:300]           # judul video (boleh berisi "|")
-                    send({"type": "progress", "id": jid, "pct": pct, "part": part, "phase": phase,
-                          "speed": clean(bits[2] if len(bits) > 2 else ""),
-                          "eta": clean(bits[3] if len(bits) > 3 else ""),
-                          "got": num(6), "size": num(7), "title": title or None})
-            elif line.startswith("VGFILE|"):
-                file_path = line[7:].strip()
-                done_files += 1
-            else:
-                tail = (tail + [line])[-40:]
-                if line.startswith("[Merger]"):
-                    send({"type": "progress", "id": jid, "pct": 100, "phase": "Menggabungkan video + audio\u2026"})
-                elif line.startswith("[ExtractAudio]") and not playlist:
-                    send({"type": "progress", "id": jid, "pct": 100, "phase": "Mengonversi audio\u2026"})
-        rc = p.wait()
-        _downloads.pop(jid, None)
+        url = check_url(m["url"])
+        twid = None if playlist or sargs else x_status_id(url)
+        xtry, xargs, xerr = 0, [], ""
+        while True:
+            args = base_args(playlist) + (["--cookies", cf] if cf else []) + sargs + xargs + pargs + [
+                "--no-mtime", "--progress", "--windows-filenames", "--ignore-errors" if playlist else "--abort-on-error",
+                "--progress-template",
+                "download:VG|%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s|%(info.playlist_index)s|%(info.n_entries)s|%(progress.downloaded_bytes)s|%(progress.total_bytes,progress.total_bytes_estimate)s|%(info.playlist_title,info.title)s",
+                "--print", "after_move:VGFILE|%(filepath)s",
+                "-P", out_dir, "-P", "temp:" + tmp_dir, "-o", name_tpl,
+                "--", url,
+            ]
+            log("download", jid, url, m.get("preset"), "x-try %d" % xtry if xtry else "")
+            p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                 text=True, encoding="utf-8", errors="replace", bufsize=1, **popen_kwargs())
+            _downloads[jid] = p
+            last_send, last_pct, part, file_path, tail, done_files = 0.0, 0.0, 1, None, [], 0
+            for raw in p.stdout:
+                line = ANSI.sub("", raw).strip()
+                if not line:
+                    continue
+                if line.startswith("VG|"):
+                    bits = line.split("|")
+                    try:
+                        pct = float(re.sub(r"[^\d.]", "", bits[1]) or 0)
+                    except ValueError:
+                        pct = 0.0
+                    if pct + 30 < last_pct:
+                        part += 1
+                    last_pct = pct
+                    now = time.time()
+                    if now - last_send > 0.4 or pct >= 100:
+                        last_send = now
+                        clean = lambda s: "" if (s or "").strip() in ("N/A", "Unknown", "NA") else (s or "").strip()
+                        idx = clean(bits[4] if len(bits) > 4 else "")
+                        tot = clean(bits[5] if len(bits) > 5 else "")
+                        phase = ("Video %s/%s \u00B7 %d%%" % (idx, tot, pct)) if playlist and idx.isdigit() and tot.isdigit() else ""
+                        def num(i):
+                            try:
+                                return int(float(bits[i])) if len(bits) > i and clean(bits[i]) else None
+                            except ValueError:
+                                return None
+                        title = clean("|".join(bits[8:]))[:300]           # judul video (boleh berisi "|")
+                        send({"type": "progress", "id": jid, "pct": pct, "part": part, "phase": phase,
+                              "speed": clean(bits[2] if len(bits) > 2 else ""),
+                              "eta": clean(bits[3] if len(bits) > 3 else ""),
+                              "got": num(6), "size": num(7), "title": title or None})
+                elif line.startswith("VGFILE|"):
+                    file_path = line[7:].strip()
+                    done_files += 1
+                else:
+                    tail = (tail + [line])[-40:]
+                    if line.startswith("[Merger]"):
+                        send({"type": "progress", "id": jid, "pct": 100, "phase": "Menggabungkan video + audio\u2026"})
+                    elif line.startswith("[ExtractAudio]") and not playlist:
+                        send({"type": "progress", "id": jid, "pct": 100, "phase": "Mengonversi audio\u2026"})
+            rc = p.wait()
+            _downloads.pop(jid, None)
+            # X/Twitter: bila yt-dlp tidak menemukan video (sering karena konten sensitif tanpa login),
+            # coba API syndication, lalu alamat video langsung dari API cadangan publik.
+            if twid and rc != 0 and not done_files and jid not in _cancelled and xtry < 2:
+                err = last_error("\n".join(tail))
+                if xtry == 0 and not X_RETRY_RE.search(err):
+                    break
+                xerr = xerr or err
+                xtry += 1
+                send({"type": "progress", "id": jid, "pct": 0, "phase": "Video X belum ketemu, mencoba cara lain\u2026"})
+                if xtry == 1:
+                    xargs = ["--extractor-args", "twitter:api=syndication"]
+                    continue
+                vurl, vtitle = x_mirror_video(twid)
+                if vurl:
+                    log("x-mirror", jid, vurl)
+                    url, xargs = vurl, ["--referer", "https://x.com/"]
+                    name_tpl = x_name(vtitle, twid) + suffix + ".%(ext)s"
+                    continue
+            break
         drop(cf)
         shutil.rmtree(tmp_dir, ignore_errors=True)
         try:
@@ -619,6 +750,9 @@ def do_download(m):
                   "warning": " ".join(x for x in (warning, note) if x)})
         else:
             err = last_error("\n".join(tail))
+            if twid and (xerr or X_RETRY_RE.search(err)):
+                log("fail-x", jid, xerr or err)
+                err = x_error(xerr or err, bool(m.get("cookies")))
             log("fail", jid, err)
             send({"type": "error", "id": jid, "msg": err})
     except Exception as e:

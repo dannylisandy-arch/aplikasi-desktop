@@ -844,7 +844,7 @@ namespace SaveAllDesktop
         CheckBox autoClose;
         Timer closer;
 
-        public ProgressForm(MainForm main, Job j) : base(main, L.T("Unduhan", "Download"), 580, 344)
+        public ProgressForm(MainForm main, Job j) : base(main, L.T("Unduhan", "Download"), 580, 374)
         {
             J = j;
             ShowInTaskbar = true;
@@ -870,9 +870,9 @@ namespace SaveAllDesktop
             pct = Lbl("", 506, y, 58);
             pct.TextAlign = ContentAlignment.MiddleRight;
             y += 26;
-            msg = Note("", 16, y, 548, 36);
+            msg = Note("", 16, y, 548, 66);   // pesan gagal bisa 4 baris (mis. petunjuk login X)
             msg.AutoEllipsis = true;
-            y += 40;
+            y += 70;
             bPause = Btn(L.T("Jeda", "Pause"), 16, y, 110, false);
             bPause.Click += delegate
             {
