@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title GaleriPro v1.2.2 - Buat Aplikasi + Installer
+title GaleriPro v1.2.3 - Buat Aplikasi + Installer
 cd /d "%~dp0"
 echo ==========================================================
-echo   GaleriPro v1.2.2 - SEKALI KLIK: unduh .NET, build, Setup
+echo   GaleriPro v1.2.3 - SEKALI KLIK: unduh .NET, build, Setup
 echo   Credit to Danny Lisandy
 echo ==========================================================
 echo.
@@ -58,7 +58,7 @@ if not defined ISCC goto noinno
 if errorlevel 1 goto failsetup
 echo.
 echo ==========================================================
-echo   SELESAI!  installer-output\GaleriPro-Setup-v1.2.2.exe
+echo   SELESAI!  installer-output\GaleriPro-Setup-v1.2.3.exe
 echo   File Setup inilah yang dikirim / dipasang di komputer klien.
 echo ==========================================================
 start "" explorer.exe "%~dp0installer-output"

@@ -11,20 +11,24 @@ using System.Windows.Forms;
 [assembly: AssemblyCopyright("Credit to Danny Lisandy")]
 // Diperlakukan sebagai aplikasi .NET 4.8: TLS 1.2/1.3 & enkripsi kuat aktif otomatis
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
-[assembly: AssemblyVersion("1.2.2.0")]
-[assembly: AssemblyFileVersion("1.2.2.0")]
+[assembly: AssemblyVersion("1.2.3.0")]
+[assembly: AssemblyFileVersion("1.2.3.0")]
 
 namespace GaleriPro
 {
     static class AppInfo
     {
         public const string Name = "GaleriPro";
-        public const string Version = "1.2.2";
+        public const string Version = "1.2.3";
         public const string Credit = "Credit to Danny Lisandy";
         public static string Title { get { return Name + " v" + Version; } }
         public static string ExeDir { get { return Path.GetDirectoryName(Application.ExecutablePath); } }
 
         public const string Changelog =
+            "v1.2.3 (30-11-2026)\r\n" +
+            "- PERBAIKAN: foto dari Windows Explorer tidak lagi membuka 2 jendela (satu hitam kosong); foto langsung tampil di satu jendela viewer.\r\n" +
+            "  Klik foto lain saat GaleriPro terbuka = tampil di jendela yang sama.\r\n" +
+            "- BARU: viewer File > Buka Folder Ini di Galeri (Ctrl+G).\r\n\r\n" +
             "v1.2.2 (27-11-2026)\r\n" +
             "- Editor screenshot tertutup otomatis setelah Simpan (Ctrl+S); notifikasi Tersimpan + Buka folder tetap muncul di pojok layar.\r\n" +
             "  Bisa dimatikan di Pengaturan Screenshot (Tutup jendela editor otomatis setelah disimpan).\r\n" +
@@ -238,6 +242,24 @@ namespace GaleriPro
             try { if (TrayManager.Enabled && !TrayManager.IsRunning) System.Diagnostics.Process.Start(Application.ExecutablePath, "/tray"); } catch { }
 
             string startPath = args.Length > 0 ? args[0] : null;
+
+            // v1.2.3: gambar dari Explorer -> satu jendela viewer saja.
+            // Bila GaleriPro sudah terbuka, gambar dikirim ke jendela itu (tidak membuka jendela baru).
+            string openFile = null;
+            if (startPath != null)
+            {
+                try
+                {
+                    string full = Path.GetFullPath(startPath.Trim('"'));
+                    if (File.Exists(full)) openFile = full;
+                }
+                catch { }
+            }
+            bool first = SingleInstance.TryClaim();
+            if (openFile != null && !first && SingleInstance.Send(openFile)) return;
+            if (first) SingleInstance.StartServer();
+            if (openFile != null) { SingleInstance.RunViewer(openFile); return; }
+
             Application.Run(new MainForm(startPath));
         }
     }

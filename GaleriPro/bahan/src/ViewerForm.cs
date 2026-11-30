@@ -1893,6 +1893,7 @@ namespace GaleriPro
             f.DropDownItems.Add(Mn("Print Foto...", "Ctrl+P", delegate { DoPrint(); }));
             f.DropDownItems.Add(Mn("Print Semua Foto...", "Ctrl+Shift+P", delegate { PrintAll(); }));
             f.DropDownItems.Add(new ToolStripSeparator());
+            f.DropDownItems.Add(Mn("Buka Folder Ini di Galeri", "Ctrl+G", delegate { OpenFolderInGallery(); }));
             f.DropDownItems.Add(Mn("Tampilkan di Explorer", null, delegate { if (path != null && path.IndexOf('"') < 0) try { System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + path + "\""); } catch { } }));
             f.DropDownItems.Add(Mn("Properti (EXIF)", "Alt+Enter", delegate { ShowExif(); }));
             f.DropDownItems.Add(new ToolStripSeparator());
@@ -2015,21 +2016,57 @@ namespace GaleriPro
                 d.Filter = ImageUtil.OpenFilter;
                 if (path != null) d.InitialDirectory = Path.GetDirectoryName(path);
                 if (d.ShowDialog(this) != DialogResult.OK) return;
-                List<string> list = new List<string>();
-                try
-                {
-                    foreach (string fp in Directory.GetFiles(Path.GetDirectoryName(d.FileName)))
-                        if (ImageUtil.IsImage(fp) && (File.GetAttributes(fp) & FileAttributes.Hidden) == 0) list.Add(fp);
-                }
-                catch { }
-                list.Sort(delegate(string a, string b) { return ImageUtil.NaturalCompare(Path.GetFileName(a), Path.GetFileName(b)); });
-                int idx = list.FindIndex(delegate(string x) { return string.Equals(x, d.FileName, StringComparison.OrdinalIgnoreCase); });
-                if (idx < 0) { list.Insert(0, d.FileName); idx = 0; }
-                dirty = false;
-                files.Clear(); files.AddRange(list);
-                index = idx;
-                LoadCurrent();
+                ShowList(d.FileName);
             }
+        }
+
+        // daftar gambar satu folder (urut nama seperti Explorer), idx = posisi file yang diklik
+        public static List<string> FolderImages(string file, out int idx)
+        {
+            List<string> list = new List<string>();
+            try
+            {
+                foreach (string fp in Directory.GetFiles(Path.GetDirectoryName(file)))
+                    if (ImageUtil.IsImage(fp) && (File.GetAttributes(fp) & FileAttributes.Hidden) == 0) list.Add(fp);
+            }
+            catch { }
+            list.Sort(delegate(string a, string b) { return ImageUtil.NaturalCompare(Path.GetFileName(a), Path.GetFileName(b)); });
+            string f = file;
+            idx = list.FindIndex(delegate(string x) { return string.Equals(x, f, StringComparison.OrdinalIgnoreCase); });
+            if (idx < 0) { list.Insert(0, file); idx = 0; }
+            return list;
+        }
+
+        void ShowList(string file)
+        {
+            int idx;
+            List<string> list = FolderImages(file, out idx);
+            dirty = false;
+            files.Clear(); files.AddRange(list);
+            index = idx;
+            LoadCurrent();
+        }
+
+        // v1.2.3: gambar baru dari Explorer dibuka di jendela ini (tidak membuka jendela baru).
+        // false = jendela sedang sibuk / user memilih Batal, buka di jendela lain.
+        public bool ShowFile(string file)
+        {
+            if (IsDisposed || ToolBusy || aiRunning || bgBusy) return false;
+            if (!ConfirmDiscard()) return false;
+            StopSlide();
+            ShowList(file);
+            return true;
+        }
+
+        void OpenFolderInGallery()
+        {
+            try
+            {
+                string dir = path != null ? Path.GetDirectoryName(path) : null;
+                if (dir != null && Directory.Exists(dir)) System.Diagnostics.Process.Start(Application.ExecutablePath, "\"" + dir + "\"");
+                else System.Diagnostics.Process.Start(Application.ExecutablePath);
+            }
+            catch { }
         }
 
         void PrintAll()
@@ -2223,7 +2260,7 @@ namespace GaleriPro
                 "SELEKSI: seret = pilih area, Ctrl+A = seluruh area, Ctrl+Q / Esc = hapus seleksi, C / Enter = crop\r\n" +
                 "EDIT: L / R = putar, T = teks, E = hapus objek, O = foto lama, G = efek kaca, Ctrl+Z = undo\r\n" +
                 "KREATIF: K = Studio Kreatif ala CapCut (filter, efek, teks bergaya, stiker, kanvas, hapus latar); Kolase di menu Alat\r\n" +
-                "FILE: Ctrl+O buka, Ctrl+S simpan, Ctrl+Shift+S simpan sebagai, Ctrl+P print, Ctrl+Shift+P print semua\r\n" +
+                "FILE: Ctrl+O buka, Ctrl+G buka folder ini di Galeri, Ctrl+S simpan, Ctrl+Shift+S simpan sebagai, Ctrl+P print, Ctrl+Shift+P print semua\r\n" +
                 "  Ctrl+C salin gambar, Ctrl+X potong file, Ctrl+V tempel, F2 ganti nama, Alt+C salin ke, Alt+M pindah ke\r\n" +
                 "  Del hapus, Ctrl+0..5 rating, Ctrl+Alt+D tag, F5 muat ulang, Spasi slideshow, Esc / Ctrl+W tutup\r\n\r\n" +
                 AppInfo.Title + "  -  " + AppInfo.Credit, "Pintasan Keyboard - " + AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -2296,6 +2333,7 @@ namespace GaleriPro
                 case Keys.Control | Keys.P: DoPrint(); return true;
                 case Keys.Control | Keys.Shift | Keys.P: PrintAll(); return true;
                 case Keys.Control | Keys.O: OpenFile(); return true;
+                case Keys.Control | Keys.G: OpenFolderInGallery(); return true;
                 case Keys.Control | Keys.W: Close(); return true;
                 case Keys.Alt | Keys.Enter: ShowExif(); return true;
                 case Keys.Control | Keys.X: ClipFile(true); return true;

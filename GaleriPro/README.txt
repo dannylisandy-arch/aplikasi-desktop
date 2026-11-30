@@ -1,5 +1,5 @@
 ==========================================================
-  GaleriPro v1.2.2  -  Penampil & Pengelola Foto (mirip ACDSee)
+  GaleriPro v1.2.3  -  Penampil & Pengelola Foto (mirip ACDSee)
   Windows 7 SP1 / 8 / 8.1 / 10 / 11  (32-bit & 64-bit)
   Credit to Danny Lisandy
 ==========================================================
@@ -12,7 +12,7 @@ ISI PAKET (cukup 3 item)
                          skrip installer). Tidak perlu dibuka.
 
 Setelah BUAT-GALERIPRO.bat dijalankan, muncul folder hasil:
-  installer-output\      GaleriPro-Setup-v1.2.2.exe  (dikirim ke klien)
+  installer-output\      GaleriPro-Setup-v1.2.3.exe  (dikirim ke klien)
   dist\GaleriPro\        versi portable (tanpa instal)
   redist\                .NET Framework 4.8 offline (dipakai ulang tiap build)
 
@@ -27,7 +27,7 @@ Kebutuhan: komputer Windows 10/11 (atau Win7 SP1) dengan internet.
    [1/3] unduh .NET Framework 4.8 offline (+/- 112 MB, hanya pertama kali)
          dan memeriksa tanda tangan digital Microsoft,
    [2/3] membuat GaleriPro.exe,
-   [3/3] membuat installer-output\GaleriPro-Setup-v1.2.2.exe,
+   [3/3] membuat installer-output\GaleriPro-Setup-v1.2.3.exe,
    lalu folder hasilnya terbuka sendiri.
    File Setup inilah yang dikirim ke klien. Isinya sudah lengkap
    (GaleriPro + .NET Framework 4.8 + Demo Foto).
@@ -36,7 +36,7 @@ Bila Inno Setup belum terpasang, versi portable tetap jadi di dist\GaleriPro.
 
 B. INSTALASI DI KOMPUTER KLIEN
 ----------------------------------------------------------
-1. Klik dua kali GaleriPro-Setup-v1.2.2.exe  >  Yes (izin admin).
+1. Klik dua kali GaleriPro-Setup-v1.2.3.exe  >  Yes (izin admin).
 2. Biarkan centang "Jadikan GaleriPro aplikasi foto default" > Next > Install.
 3. Bila .NET Framework belum ada, Setup memasangnya otomatis
    (beberapa menit). Bila diminta restart, pilih restart.
@@ -56,6 +56,9 @@ C. MENJADIKAN DEFAULT (asosiasi file)
                               pilih GaleriPro).
                  Windows 10 : bagian "Photo viewer" -> pilih GaleriPro.
 - Kapan saja bisa diulang dari menu Alat > "Jadikan aplikasi foto default".
+- Foto yang diklik dari Explorer terbuka di SATU jendela viewer (tanpa jendela
+  galeri di belakangnya). Klik foto lain saat GaleriPro masih terbuka: foto
+  tampil di jendela yang sama. Ctrl+G = buka folder foto itu di Galeri.
 - Ikon file: tiap format punya ikon berlabel warna seperti ACDSee
   (JPG biru, PNG hijau, BMP ungu, GIF oranye, TIF merah). Ikon tampil di
   tampilan List/Details/Small icons Explorer; di tampilan Large icons Windows
@@ -321,4 +324,4 @@ L. LISENSI KOMPONEN
   tunduk pada lisensi Microsoft .NET Framework.
 - Inno Setup: gratis (lisensi Inno Setup, jrsoftware.org).
 
-GaleriPro v1.2.2  -  Credit to Danny Lisandy
+GaleriPro v1.2.3  -  Credit to Danny Lisandy
