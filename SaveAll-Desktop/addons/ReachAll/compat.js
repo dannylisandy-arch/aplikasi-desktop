@@ -1,0 +1,1 @@
+/*! ReachAll - Hak cipta (c) 2026 Danny Lisandy. Credit to Danny Lisandy. */if(typeof browser<"u"&&browser.runtime)try{globalThis.chrome=browser}catch{Object.defineProperty(globalThis,"chrome",{value:browser,configurable:!0})}

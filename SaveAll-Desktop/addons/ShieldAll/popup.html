@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ShieldAll</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="24" height="24">
+  <h1>ShieldAll</h1>
+  <span class="ver" id="ver">v-</span>
+  <span class="grow"></span>
+  <span class="lang-sw no-tr" title="Bahasa / Language"><button data-l="id">ID</button><button data-l="en">EN</button></span>
+  <button class="icon" id="btnSet" title="Pengaturan">&#9881;</button>
+  <button class="icon" id="btnLog" title="Changelog">&#9776;</button>
+</header>
+
+<main>
+  <section class="hero">
+    <button class="power" id="power" title="Aktif / nonaktif">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+    </button>
+    <div class="hero-txt">
+      <div class="st" id="stTitle">Perlindungan aktif</div>
+      <div class="muted small" id="stSub"></div>
+    </div>
+  </section>
+
+  <section class="card" id="siteCard">
+    <div class="row between">
+      <div class="host" id="host">-</div>
+      <label class="switch" title="Aktif di situs ini"><input type="checkbox" id="siteOn"><span></span></label>
+    </div>
+    <div class="count"><b id="blocked">0</b><span id="blockedLbl">iklan & pelacak diblokir di halaman ini</span></div>
+    <div class="muted small" id="siteNote"></div>
+    <div class="secline" id="secSite"></div>
+    <div class="row gap tools">
+      <button class="btn" id="btnPick">&#127919; Pilih elemen untuk disembunyikan</button>
+    </div>
+    <div id="mineWrap" class="hidden">
+      <div class="lbl">Elemen yang Anda sembunyikan di situs ini</div>
+      <ul id="mine"></ul>
+    </div>
+  </section>
+
+  <div class="warn hidden" id="limitNote"></div>
+
+  <section class="card" id="filters">
+    <div class="lbl">Perlindungan</div>
+    <label class="opt"><span><b>Iklan</b><small id="cAds"></small></span><span class="switch"><input type="checkbox" data-k="ads"><span></span></span></label>
+    <label class="opt"><span><b>Pelacak</b><small id="cPriv"></small></span><span class="switch"><input type="checkbox" data-k="privacy"><span></span></span></label>
+    <label class="opt"><span><b>Sembunyikan kotak iklan</b><small id="cCos"></small></span><span class="switch"><input type="checkbox" data-k="cosmetic"><span></span></span></label>
+    <label class="opt"><span><b>Iklan YouTube</b><small>Buang & lewati iklan video</small></span><span class="switch"><input type="checkbox" data-k="youtube"><span></span></span></label>
+  </section>
+
+  <section class="card" id="secCard">
+    <div class="lbl">Keamanan</div>
+    <label class="opt"><span><b>Situs phishing &amp; virus</b><small id="cSecList">Memuat daftar&hellip;</small></span><span class="switch"><input type="checkbox" data-k="secPhish"><span></span></span></label>
+    <label class="opt"><span><b>Situs palsu bank &amp; e-wallet</b><small>Alamat yang meniru situs bank, e-wallet &amp; toko online.</small></span><span class="switch"><input type="checkbox" data-k="secLook"><span></span></span></label>
+    <label class="opt" id="optSecDl"><span><b>Periksa unduhan program</b><small>exe, apk, dll. dari situs berbahaya atau bernama dobel (faktur.pdf.exe)</small></span><span class="switch"><input type="checkbox" data-k="secDl"><span></span></span></label>
+    <div class="row between sec-foot"><span class="muted small" id="secInfo"></span><button class="link" id="btnSecUpd">Perbarui sekarang</button></div>
+  </section>
+
+  <section class="card hidden" id="settings">
+    <h2>Situs yang dikecualikan</h2>
+    <p class="muted small">Iklan tetap tampil di situs-situs ini (misalnya untuk mendukung situs favorit, atau bila situs rusak).</p>
+    <ul id="allowlist"></ul>
+    <hr>
+    <h2>Situs yang Anda percayai</h2>
+    <p class="muted small">Tidak diperingatkan sebagai situs palsu/berbahaya.</p>
+    <ul id="trustList"></ul>
+    <hr>
+    <h2>Daftar filter</h2>
+    <p class="muted small" id="lists"></p>
+  </section>
+
+  <section class="card hidden" id="changelog">
+    <h2>Changelog</h2>
+    <div id="logList"></div>
+  </section>
+</main>
+<footer class="credit">Credit to <b>Danny Lisandy</b> &middot; <span id="credVer"></span></footer>
+<script src="compat.js"></script>
+<script src="guard.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="perm.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

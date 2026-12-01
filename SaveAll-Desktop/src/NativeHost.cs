@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
 namespace SaveAllDesktop
@@ -161,7 +162,7 @@ namespace SaveAllDesktop
             Add(list, "Brave", "brave://extensions", false, First(AppPath("brave.exe"),
                 Path.Combine(pfw, "BraveSoftware\\Brave-Browser\\Application\\brave.exe"), Path.Combine(la, "BraveSoftware\\Brave-Browser\\Application\\brave.exe")));
             Add(list, "Vivaldi", "vivaldi://extensions", false, First(AppPath("vivaldi.exe"), Path.Combine(la, "Vivaldi\\Application\\vivaldi.exe")));
-            Add(list, "Mozilla Firefox", "https://addons.mozilla.org/firefox/addon/saveall/", true, First(AppPath("firefox.exe"),
+            Add(list, "Mozilla Firefox", Addons.FirefoxCollection, true, First(AppPath("firefox.exe"),
                 Path.Combine(pfw, "Mozilla Firefox\\firefox.exe"), Path.Combine(pf86, "Mozilla Firefox\\firefox.exe")));
             return list;
         }
@@ -178,6 +179,112 @@ namespace SaveAllDesktop
         public static string ExtensionDir
         {
             get { return Path.Combine(Paths.AppDir, "extension"); }
+        }
+    }
+
+    // Add-on yang dibawa SaveAll Desktop: SaveAll + ShieldAll + ReachAll, dipasang sekali jalan
+    class AddonInfo
+    {
+        public string Name, Desc, Src, Dest;
+        public bool Copy;                 // false = dipakai langsung dari folder aplikasi (SaveAll)
+
+        public string Version(bool installed)
+        {
+            return Addons.ReadVersion(installed ? Dest : Src);
+        }
+    }
+
+    static class Addons
+    {
+        public const string FirefoxCollection = "https://addons.mozilla.org/firefox/collections/20281384/Danny-Lisandy-Add-ons/";
+
+        static string Base
+        {
+            get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Ekstensi"); }
+        }
+
+        // Folder tujuan ShieldAll & ReachAll sama dengan PASANG.bat lama (TanpaIklan / LintasVPN),
+        // jadi add-on yang sudah terpasang tetap dikenali browser dan pengaturannya tidak hilang.
+        public static List<AddonInfo> All()
+        {
+            List<AddonInfo> l = new List<AddonInfo>();
+            AddonInfo a = new AddonInfo();
+            a.Name = "SaveAll"; a.Copy = false;
+            a.Desc = L.T("Tombol Download di atas video & gambar, kirim unduhan ke SaveAll Desktop", "Download button on videos & images, sends downloads to SaveAll Desktop");
+            a.Src = Browsers.ExtensionDir; a.Dest = a.Src;
+            l.Add(a);
+            a = new AddonInfo();
+            a.Name = "ShieldAll"; a.Copy = true;
+            a.Desc = L.T("Blokir iklan, pelacak, iklan YouTube, situs phishing & virus", "Blocks ads, trackers, YouTube ads, phishing & virus sites");
+            a.Src = Path.Combine(Path.Combine(Paths.AppDir, "addons"), "ShieldAll"); a.Dest = Path.Combine(Base, "TanpaIklan");
+            l.Add(a);
+            a = new AddonInfo();
+            a.Name = "ReachAll"; a.Copy = true;
+            a.Desc = L.T("Proxy gratis per negara (otomatis tercepat atau pilih sendiri)", "Free proxy per country (fastest automatically or pick one)");
+            a.Src = Path.Combine(Path.Combine(Paths.AppDir, "addons"), "ReachAll"); a.Dest = Path.Combine(Base, "LintasVPN");
+            l.Add(a);
+            return l;
+        }
+
+        public static string ReadVersion(string dir)
+        {
+            try
+            {
+                string f = Path.Combine(dir, "manifest.json");
+                if (!File.Exists(f)) return "";
+                Match m = Regex.Match(File.ReadAllText(f), "\"version\"\\s*:\\s*\"([0-9.]{1,20})\"");
+                return m.Success ? m.Groups[1].Value : "";
+            }
+            catch (Exception) { return ""; }
+        }
+
+        // Salin add-on ke folder tetap pengguna. create=false: hanya perbarui yang sudah pernah dipasang.
+        // Folder di Program Files tidak bisa ditulisi browser, padahal ShieldAll perlu menulis indeks aturan blokir.
+        public static bool Sync(AddonInfo a, bool create, out string err)
+        {
+            err = "";
+            if (!a.Copy) return File.Exists(Path.Combine(a.Src, "manifest.json"));
+            string sv = ReadVersion(a.Src);
+            if (sv.Length == 0) { err = L.T("File add-on tidak ditemukan di folder SaveAll Desktop.", "Add-on files not found in the SaveAll Desktop folder."); return false; }
+            string dv = ReadVersion(a.Dest);
+            if (dv.Length == 0 && !create) return false;
+            if (dv == sv) return true;
+            try
+            {
+                string full = Path.GetFullPath(a.Dest);
+                if (!full.StartsWith(Path.GetFullPath(Base), StringComparison.OrdinalIgnoreCase)) { err = "path"; return false; }
+                if (Directory.Exists(full)) Directory.Delete(full, true);      // termasuk _metadata lama, dibuat ulang browser
+                CopyDir(a.Src, full, 0);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                err = ex.Message + L.T(" (tutup browser lalu coba lagi)", " (close the browser and try again)");
+                return false;
+            }
+        }
+
+        static void CopyDir(string src, string dst, int depth)
+        {
+            if (depth > 8) return;
+            Directory.CreateDirectory(dst);
+            foreach (string f in Directory.GetFiles(src)) File.Copy(f, Path.Combine(dst, Path.GetFileName(f)), true);
+            foreach (string d in Directory.GetDirectories(src))
+            {
+                string n = Path.GetFileName(d);
+                if (n == "_metadata") continue;
+                CopyDir(d, Path.Combine(dst, n), depth + 1);
+            }
+        }
+
+        // Dipanggil saat SaveAll Desktop dibuka: add-on yang sudah terpasang ikut diperbarui
+        public static void SyncInstalled()
+        {
+            foreach (AddonInfo a in All())
+            {
+                string e;
+                try { Sync(a, false, out e); } catch (Exception) { }
+            }
         }
     }
 }

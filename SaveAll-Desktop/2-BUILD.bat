@@ -45,6 +45,7 @@ for %%V in (win10 win7) do (
     copy /y LICENSE.txt "!D!\" >nul
     xcopy /e /i /q /y demo "!D!\demo" >nul
     xcopy /e /i /q /y extension "!D!\extension" >nul
+    xcopy /e /i /q /y addons "!D!\addons" >nul
     copy /y engine\graball_host.py "!D!\engine\" >nul
     copy /y engine\paket.py "!D!\engine\" >nul
     xcopy /e /i /q /y "komponen\%%V\python" "!D!\engine\python" >nul

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShieldAll - Izin akses</title>
+<style>
+  :root { --a1: #10b981; --a2: #059669; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f1016; color: #ecedf3;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 16px; box-sizing: border-box; }
+  .card { max-width: 520px; width: 100%; background: #181a23; border: 1px solid #2a2d3b; border-radius: 16px; padding: 26px; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  h1 { font-size: 20px; margin: 0; }
+  .ver { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2)); }
+  p { color: #b8bbcc; }
+  ol { color: #b8bbcc; padding-left: 20px; }
+  button { border: 0; border-radius: 10px; padding: 12px 18px; font: 700 15px system-ui, sans-serif; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, var(--a1), var(--a2)); width: 100%; margin-top: 6px; }
+  .err { color: #f87171; font-size: 13px; min-height: 1em; }
+  .ok { color: #4ade80; font-weight: 700; font-size: 17px; }
+  footer { margin-top: 18px; color: #7d8094; font-size: 12px; text-align: center; }
+  footer b { color: #ecedf3; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><img src="icons/48.png" width="36" height="36" alt=""><h1>ShieldAll</h1><span class="ver" id="ver"></span></div>
+  <div id="need">
+    <p>Satu langkah lagi. Versi Firefox ini (mis. Firefox ESR 115 di Windows 7) tidak otomatis memberi
+      izin akses situs, padahal ShieldAll membutuhkannya untuk memblokir iklan & pelacak di semua situs.</p>
+    <ol>
+      <li>Klik tombol di bawah.</li>
+      <li>Di jendela yang muncul, pilih <b>Izinkan</b> / <b>Allow</b>.</li>
+    </ol>
+    <button id="go">Beri izin akses situs</button>
+    <p class="err" id="err"></p>
+  </div>
+  <div id="done" hidden>
+    <p class="ok">&#10004; Izin sudah diberikan.</p>
+    <p>ShieldAll siap dipakai. Tab ini akan tertutup sendiri; muat ulang (F5) tab yang sudah terbuka.</p>
+  </div>
+  <footer class="credit">Credit to <b>Danny Lisandy</b> &middot; <span id="cred"></span></footer>
+</div>
+<script src="compat.js"></script>
+<script src="guard.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="perm.js"></script>
+<script src="izin.js"></script>
+</body>
+</html>

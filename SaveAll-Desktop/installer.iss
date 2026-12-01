@@ -4,7 +4,7 @@
 #ifndef VARIANT
   #define VARIANT "win10"
 #endif
-#define AppVer "1.2.12"
+#define AppVer "1.2.13"
 #define Src "dist\" + VARIANT + "\SaveAll Desktop"
 
 [Setup]
@@ -71,15 +71,15 @@ Root: HKA; Subkey: "Software\Classes\magnet\DefaultIcon"; ValueType: string; Val
 Root: HKA; Subkey: "Software\Classes\magnet\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\SaveAll.exe"" ""%1"""; Tasks: magnet
 
 [CustomMessages]
-en.GuideRun=Open SaveAll Desktop and show the guide to add the add-on to your browser
+en.GuideRun=Open SaveAll Desktop and add the SaveAll + ShieldAll + ReachAll add-ons to your browser
 #if FileExists(AddBackslash(CompilerPath) + "Languages\Indonesian.isl")
-id.GuideRun=Buka SaveAll Desktop dan tampilkan panduan memasang add-on ke browser
+id.GuideRun=Buka SaveAll Desktop dan pasang add-on SaveAll + ShieldAll + ReachAll ke browser
 #endif
 
 [Messages]
-en.FinishedLabel=SaveAll Desktop is installed.%n%nLast step: add the SaveAll add-on to your browser (Chrome, Edge, Opera, Brave, Firefox) so the Download button appears on videos. Leave the box below checked and click Finish: the step-by-step guide opens.%n%nYou can open it again later from the "Browser extension" button in SaveAll Desktop.
+en.FinishedLabel=SaveAll Desktop is installed.%n%nLast step: add the SaveAll, ShieldAll (ad blocker) and ReachAll (proxy) add-ons to your browser (Chrome, Edge, Opera, Brave, Firefox) in one go. Leave the box below checked and click Finish: the step-by-step guide opens.%n%nYou can open it again later from the "Browser extension" button in SaveAll Desktop.
 #if FileExists(AddBackslash(CompilerPath) + "Languages\Indonesian.isl")
-id.FinishedLabel=SaveAll Desktop sudah terpasang.%n%nLangkah terakhir: pasang add-on SaveAll di browser (Chrome, Edge, Opera, Brave, Firefox) supaya tombol Download muncul di atas video. Biarkan kotak di bawah tercentang lalu klik Selesai: panduan langkah demi langkah langsung terbuka.%n%nPanduan bisa dibuka lagi kapan saja lewat tombol "Extension browser" di SaveAll Desktop.
+id.FinishedLabel=SaveAll Desktop sudah terpasang.%n%nLangkah terakhir: pasang add-on SaveAll, ShieldAll (blokir iklan) dan ReachAll (proxy) di browser (Chrome, Edge, Opera, Brave, Firefox) sekali jalan. Biarkan kotak di bawah tercentang lalu klik Selesai: panduan langkah demi langkah langsung terbuka.%n%nPanduan bisa dibuka lagi kapan saja lewat tombol "Extension browser" di SaveAll Desktop.
 #endif
 
 [Run]

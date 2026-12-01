@@ -1,0 +1,16 @@
+TanpaIklan memakai data daftar filter dari proyek berikut (sudah dikonversi ke format aturan MV3):
+
+1. EasyList & EasyPrivacy
+   Sumber  : https://github.com/easylist/easylist  (https://easylist.to)
+   Lisensi : GNU GPL v3 (atau lebih baru) / Creative Commons BY-SA 3.0 (atau lebih baru)
+             https://easylist.to/pages/licence.html
+   Atribusi: The EasyList authors
+
+2. ABPindo (filter iklan berbahasa Indonesia & Malaysia, versi tanpa kategori dewasa)
+   Sumber  : https://github.com/ABPindo/indonesianadblockrules
+   Lisensi : GNU GPL v3 (atau lebih baru) / Creative Commons BY-SA 3.0 (atau lebih baru)
+   Atribusi: The ABPindo authors
+
+File hasil konversi (rules/ads.json, rules/privacy.json, cosmetic/generic.css, cosmetic/specific.json)
+adalah turunan dari daftar di atas dan dibagikan dengan lisensi yang sama (GPLv3 / CC BY-SA 3.0).
+Teks lisensi lengkap: GPL-3.0.txt dan CC-BY-SA-3.0.txt di folder ini.

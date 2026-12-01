@@ -1031,65 +1031,85 @@ namespace SaveAllDesktop
     // ------------------------------------------------------------------ Pasang extension browser
     class ExtensionForm : BaseDialog
     {
-        public ExtensionForm(MainForm main) : base(main, L.T("Panduan pasang add-on SaveAll ke browser", "Guide: add the SaveAll add-on to your browser"), 660, 640)
+        List<AddonInfo> addons = Addons.All();
+        List<CheckBox> picks = new List<CheckBox>();
+        Panel step;
+        Label stepTitle, stepPath, stepNote;
+        Button stepCopy, stepNext;
+        List<AddonInfo> queue = new List<AddonInfo>();
+        int qi;
+
+        public ExtensionForm(MainForm main) : base(main, L.T("Pasang add-on ke browser (SaveAll + ShieldAll + ReachAll)", "Add the add-ons to your browser (SaveAll + ShieldAll + ReachAll)"), 680, 720)
         {
-            Lbl(L.T("Extension SaveAll menambahkan tombol Download di atas video & gambar, klik kanan, dan tangkap stream.",
-                "The SaveAll extension adds a Download button on videos & images, right-click download and stream capture."), 16, 12, 610).Height = 36;
-            Note(L.T("Browser tidak mengizinkan program memasang extension sendiri, jadi pasang sekali di tiap browser. Setelah itu extension otomatis memakai mesin unduh SaveAll Desktop.",
-                "Browsers do not let programs install extensions by themselves, so install it once in each browser. It then uses the SaveAll Desktop engine automatically."), 16, 48, 610, 36);
+            Lbl(L.T("Pilih add-on, lalu klik Pasang di baris browser Anda. Ketiganya ikut SaveAll Desktop dan diperbarui otomatis setiap SaveAll Desktop di-update.",
+                "Pick the add-ons, then click Install on your browser's row. All three come with SaveAll Desktop and update automatically whenever SaveAll Desktop is updated."), 16, 12, 640).Height = 36;
+            int y = 54;
+            foreach (AddonInfo a in addons)
+            {
+                string iv = a.Copy ? a.Version(true) : "";
+                string sv = a.Version(false);
+                CheckBox c = Chk(a.Name + "  v" + (sv.Length > 0 ? sv : "?"), 16, y, 170, sv.Length > 0);
+                c.Enabled = sv.Length > 0;
+                c.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+                picks.Add(c);
+                Note(a.Desc + (iv.Length > 0 ? L.T("  (sudah terpasang)", "  (installed)") : ""), 190, y + 3, 470, 20);
+                y += 28;
+            }
+            y += 8;
             List<BrowserInfo> found = Browsers.Find();
-            int y = 92;
             if (found.Count == 0) { Note(L.T("Tidak ada browser yang dikenali di komputer ini.", "No supported browser was found on this computer."), 16, y, 600, 20); y += 28; }
             foreach (BrowserInfo b in found)
             {
                 BrowserInfo bi = b;
                 Label n = Lbl(bi.Name, 16, y + 6, 170);
                 n.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
-                Note(bi.Firefox ? L.T("Dari Firefox Add-ons (1 klik)", "From Firefox Add-ons (1 click)") : L.T("Load unpacked (folder extension)", "Load unpacked (extension folder)"), 190, y + 6, 240, 20);
-                Button go = Btn(L.T("Pasang", "Install"), 524, y, 100, true);
+                Note(bi.Firefox ? L.T("Dari Firefox Add-ons (klik Add to Firefox di tiap add-on)", "From Firefox Add-ons (click Add to Firefox on each add-on)")
+                    : L.T("Load unpacked, dipandu satu per satu", "Load unpacked, guided one by one"), 190, y + 6, 330, 20);
+                Button go = Btn(L.T("Pasang", "Install"), 544, y, 110, true);
                 go.Click += delegate { Open(bi); };
-                y += 36;
+                y += 34;
             }
             y += 6;
+
+            // Panel langkah demi langkah (muncul setelah Pasang diklik)
+            step = new Panel();
+            step.SetBounds(16, y, 640, 150);
+            step.BorderStyle = BorderStyle.FixedSingle;
+            step.Visible = false;
+            Controls.Add(step);
+            stepTitle = new Label(); stepTitle.SetBounds(10, 8, 618, 22); stepTitle.Font = new Font("Segoe UI", 10f, FontStyle.Bold); step.Controls.Add(stepTitle);
+            stepPath = new Label(); stepPath.SetBounds(10, 32, 618, 20); stepPath.AutoEllipsis = true; step.Controls.Add(stepPath);
+            stepNote = new Label(); stepNote.SetBounds(10, 54, 618, 56); step.Controls.Add(stepNote);
+            stepCopy = new Button(); stepCopy.Text = L.T("Salin alamat lagi", "Copy address again"); stepCopy.SetBounds(10, 112, 150, 28); step.Controls.Add(stepCopy);
+            stepCopy.Click += delegate { CopyCurrent(); };
+            stepNext = new Button(); stepNext.SetBounds(468, 112, 160, 28); step.Controls.Add(stepNext);
+            stepNext.Click += delegate { qi++; ShowStep(); };
+            y += 158;
+
             Label how = Note(L.T(
-                "CHROME / EDGE / OPERA / BRAVE / VIVALDI  (klik Pasang di baris browser Anda):\n" +
-                "  1. Halaman extension browser dan folder extension terbuka sendiri (alamat folder sudah disalin).\n" +
-                "  2. Bila ada SaveAll lama (mis. 2.21.x atau dari toko), klik Remove pada yang lama supaya tidak dobel.\n" +
-                "  3. Nyalakan \"Developer mode\" di pojok kanan atas halaman.\n" +
-                "  4. Klik \"Load unpacked\". Di jendela pilih folder: klik kolom alamat di atas, tekan Ctrl+V, Enter,\n" +
-                "      lalu klik \"Select Folder\". (Isi folder tampak hanya _locales dan icons, itu normal.)\n" +
-                "  5. Tutup browser sampai benar-benar keluar (juga ikon di dekat jam), lalu buka lagi.\n" +
-                "  6. Klik ikon SaveAll di browser: harus tertulis \"Helper aktif\". Selesai, tombol Download di\n" +
-                "      atas video langsung mengirim unduhan ke SaveAll Desktop.\n\n" +
-                "FIREFOX: halaman SaveAll di Firefox Add-ons terbuka, klik \"Add to Firefox\" (perlu versi 2.22.0 ke atas\n" +
-                "  agar unduhan masuk ke SaveAll Desktop), lalu tutup & buka lagi Firefox.\n\n" +
-                "Setelah SaveAll Desktop diperbarui, add-on di Chrome/Opera ikut terbarui: cukup tutup & buka lagi browser.",
-                "CHROME / EDGE / OPERA / BRAVE / VIVALDI  (click Install on your browser's row):\n" +
-                "  1. The browser's extension page and the extension folder open (the folder address is copied).\n" +
-                "  2. If an old SaveAll is there (e.g. 2.21.x or from a store), click Remove on the old one.\n" +
-                "  3. Turn on \"Developer mode\" at the top right of the page.\n" +
-                "  4. Click \"Load unpacked\". In the folder window click the address bar, press Ctrl+V, Enter,\n" +
-                "      then click \"Select Folder\". (The folder only shows _locales and icons, that is normal.)\n" +
-                "  5. Close the browser completely (also the icon near the clock), then open it again.\n" +
-                "  6. Click the SaveAll icon in the browser: it must say \"Helper active\". Done: the Download\n" +
-                "      button on videos now sends downloads to SaveAll Desktop.\n\n" +
-                "FIREFOX: the SaveAll page on Firefox Add-ons opens, click \"Add to Firefox\" (version 2.22.0 or newer is\n" +
-                "  needed to send downloads to SaveAll Desktop), then close & reopen Firefox.\n\n" +
-                "After SaveAll Desktop is updated, the Chrome/Opera add-on updates too: just close & reopen the browser."), 16, y, 630, 270);
+                "Sekali saja di Chrome / Edge / Opera / Brave / Vivaldi:\n" +
+                "  - Nyalakan \"Developer mode\" di halaman extension (pojok kanan atas).\n" +
+                "  - Bila ada SaveAll / ShieldAll / ReachAll lama dari tempat lain (toko, versi lama), klik Remove supaya tidak dobel.\n" +
+                "  - Setelah semua terpasang, tutup browser sampai benar-benar keluar lalu buka lagi.\n" +
+                "Update berikutnya otomatis: buka SaveAll Desktop versi baru, lalu tutup & buka lagi browser.",
+                "Once in Chrome / Edge / Opera / Brave / Vivaldi:\n" +
+                "  - Turn on \"Developer mode\" on the extensions page (top right).\n" +
+                "  - If an old SaveAll / ShieldAll / ReachAll from elsewhere (store, old version) is there, click Remove.\n" +
+                "  - When all are installed, close the browser completely and open it again.\n" +
+                "Later updates are automatic: open the new SaveAll Desktop, then close & reopen the browser."), 16, y, 640, 90);
             how.Tag = null;
-            Button folder = Btn(L.T("Buka folder extension", "Open extension folder"), 16, ClientSize.Height - 44, 190, false);
-            folder.Click += delegate { OpenFolder(); };
+            Button folder = Btn(L.T("Buka folder SaveAll", "Open SaveAll folder"), 16, ClientSize.Height - 44, 170, false);
+            folder.Click += delegate { OpenFolder(Browsers.ExtensionDir); };
             Button ok = Btn(L.T("Tutup", "Close"), ClientSize.Width - 118, ClientSize.Height - 44, 100, false);
             ok.DialogResult = DialogResult.OK;
             CancelButton = ok;
         }
 
-        void OpenFolder()
+        void OpenFolder(string d)
         {
-            string d = Browsers.ExtensionDir;
             if (!Directory.Exists(d) || !File.Exists(Path.Combine(d, "manifest.json")))
             {
-                MessageBox.Show(this, L.T("Folder extension tidak ditemukan. Pasang ulang SaveAll Desktop.", "The extension folder was not found. Reinstall SaveAll Desktop."), Text);
+                MessageBox.Show(this, L.T("Folder add-on tidak ditemukan. Pasang ulang SaveAll Desktop.", "The add-on folder was not found. Reinstall SaveAll Desktop."), Text);
                 return;
             }
             try { Clipboard.SetText(d); } catch (Exception) { }
@@ -1103,18 +1123,71 @@ namespace SaveAllDesktop
                 if (b.Firefox)
                 {
                     Process.Start(b.Exe, "\"" + b.ExtPage + "\"");
+                    step.Visible = true;
+                    stepTitle.Text = L.T("Firefox: halaman add-on Danny Lisandy terbuka", "Firefox: the Danny Lisandy add-ons page is open");
+                    stepPath.Text = b.ExtPage;
+                    stepNote.Text = L.T("Klik \"Add to Firefox\" pada SaveAll, ShieldAll dan ReachAll, lalu tutup & buka lagi Firefox. Firefox memperbarui sendiri dari Firefox Add-ons.",
+                        "Click \"Add to Firefox\" on SaveAll, ShieldAll and ReachAll, then close & reopen Firefox. Firefox updates them itself from Firefox Add-ons.");
+                    stepCopy.Visible = false;
+                    stepNext.Visible = true;
+                    stepNext.Text = L.T("Selesai", "Done");
+                    queue.Clear(); qi = 0;
                     return;
                 }
-                OpenFolder();
+                queue.Clear();
+                List<string> errs = new List<string>();
+                for (int i = 0; i < addons.Count; i++)
+                {
+                    if (!picks[i].Checked) continue;
+                    string e;
+                    if (Addons.Sync(addons[i], true, out e)) queue.Add(addons[i]);
+                    else errs.Add(addons[i].Name + ": " + e);
+                }
+                if (errs.Count > 0) MessageBox.Show(this, string.Join("\n", errs.ToArray()), Text);
+                if (queue.Count == 0) return;
                 ProcessStartInfo psi = new ProcessStartInfo(b.Exe, b.ExtPage);
                 psi.UseShellExecute = false;
                 Process.Start(psi);
+                qi = 0;
+                step.Visible = true;
+                stepCopy.Visible = true;
+                ShowStep();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(this, L.T("Browser tidak bisa dibuka: ", "Could not open the browser: ") + ex.Message + "\n\n" +
                     L.T("Buka sendiri alamat ini di browser: ", "Open this address in the browser yourself: ") + b.ExtPage, Text);
             }
+        }
+
+        void CopyCurrent()
+        {
+            if (qi < 0 || qi >= queue.Count) return;
+            try { Clipboard.SetText(queue[qi].Dest); } catch (Exception) { }
+        }
+
+        void ShowStep()
+        {
+            if (qi >= queue.Count)
+            {
+                if (queue.Count == 0) { step.Visible = false; return; }
+                stepTitle.Text = L.T("Selesai! Semua add-on sudah dipasang.", "Done! All add-ons are installed.");
+                stepPath.Text = "";
+                stepNote.Text = L.T("Tutup browser sampai benar-benar keluar (juga ikon di dekat jam), lalu buka lagi. Ikon SaveAll, ShieldAll dan ReachAll muncul di toolbar (klik ikon puzzle untuk menyematkannya).",
+                    "Close the browser completely (also the icon near the clock), then open it again. The SaveAll, ShieldAll and ReachAll icons appear in the toolbar (click the puzzle icon to pin them).");
+                stepCopy.Visible = false;
+                stepNext.Visible = false;
+                return;
+            }
+            AddonInfo a = queue[qi];
+            CopyCurrent();
+            stepCopy.Visible = true;
+            stepNext.Visible = true;
+            stepTitle.Text = string.Format(L.T("Add-on {0} dari {1}: {2}", "Add-on {0} of {1}: {2}"), qi + 1, queue.Count, a.Name);
+            stepPath.Text = a.Dest;
+            stepNote.Text = L.T("Di halaman extension browser klik \"Load unpacked\". Di jendela pilih folder: klik kolom alamat di atas, tekan Ctrl+V (alamat di atas sudah disalin), Enter, lalu \"Select Folder\". Sudah muncul di daftar? Klik tombol di kanan.",
+                "On the browser's extensions page click \"Load unpacked\". In the folder window click the address bar, press Ctrl+V (the address above is copied), Enter, then \"Select Folder\". Shows up in the list? Click the button on the right.");
+            stepNext.Text = qi + 1 < queue.Count ? L.T("Berikutnya »", "Next »") : L.T("Selesai", "Finish");
         }
     }
 }

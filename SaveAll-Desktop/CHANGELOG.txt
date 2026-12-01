@@ -1,6 +1,19 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.13 (2026-12-01)
+- Baru: SaveAll Desktop membawa tiga add-on sekaligus: SaveAll, ShieldAll 1.5.3 (blokir iklan,
+  pelacak, phishing & virus) dan ReachAll 1.4.8 (proxy gratis per negara).
+- Jendela "Extension browser" kini memasang ketiganya sekali jalan: centang add-on, klik Pasang,
+  lalu dipandu "Add-on 1 dari 3 ... 3 dari 3" dengan alamat folder disalin otomatis tiap langkah.
+  Firefox: membuka halaman "Danny Lisandy Add-ons" di Firefox Add-ons.
+- ShieldAll & ReachAll disalin ke folder yang sama dengan PASANG.bat lama (Ekstensi\TanpaIklan dan
+  Ekstensi\LintasVPN), jadi yang sudah terpasang tetap dikenali browser dan pengaturannya tetap.
+- Update otomatis: saat SaveAll Desktop versi baru dibuka, ShieldAll & ReachAll yang sudah
+  terpasang ikut diperbarui.
+- Keamanan: penyalinan hanya ke dalam folder %LOCALAPPDATA%\Ekstensi, tidak butuh hak admin;
+  isi add-on sama dengan versi yang dirilis (ShieldAll sama dengan versi yang disetujui Mozilla).
+
 v1.2.12 (2026-11-30)
 - Perbaikan: video X/Twitter yang gagal dengan "No video could be found in this tweet".
   SaveAll kini otomatis mencoba cara lain (API syndication X, lalu alamat video langsung

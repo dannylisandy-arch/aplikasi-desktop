@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ReachAll</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="24" height="24">
+  <h1>ReachAll</h1>
+  <span class="ver" id="ver">v-</span>
+  <span class="grow"></span>
+  <button class="icon" id="btnLog" title="Changelog">&#9776;</button>
+  <span class="lang-sw no-tr" title="Bahasa / Language"><button data-l="id">ID</button><button data-l="en">EN</button></span>
+  <button class="icon" id="btnSet" title="Pengaturan">&#9881;</button>
+</header>
+
+<main>
+  <section id="ffPerm" class="card hidden">
+    <b>Satu langkah lagi (Firefox)</b>
+    <p class="muted small">ReachAll perlu izin akses semua situs agar lalu lintas bisa dialihkan.</p>
+    <button class="btn" id="btnFfPerm">Izinkan</button>
+  </section>
+
+  <section class="hero" id="hero">
+    <button id="power" class="power" title="Sambung / putus">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>
+      </svg>
+    </button>
+    <div class="st-text">
+      <div class="st-title" id="stTitle">Tidak terhubung</div>
+      <div class="st-sub" id="stSub">Ketuk tombol untuk menyambung</div>
+      <div class="prog hidden" id="prog"><i id="progBar"></i></div>
+    </div>
+  </section>
+
+  <section class="card conn hidden" id="conn">
+    <img class="flag" id="connFlag" alt=""><span class="flag code-chip hidden" id="connCode"></span>
+    <div class="grow">
+      <div class="cn" id="connName"></div>
+      <div class="muted small" id="connInfo"></div>
+    </div>
+    <button class="btn ghost sm" id="btnNext" title="Pindah ke server lain">Ganti server</button>
+  </section>
+
+  <div class="seg" id="seg">
+    <button data-m="auto">Otomatis</button>
+    <button data-m="top">&#9889; 8 Terbaik</button>
+    <button data-m="manual">Semua negara</button>
+  </div>
+
+  <section class="card hidden" id="autoBox">
+    <b>&#9889; Mode Otomatis</b>
+    <ul>
+      <li>ReachAll memilih server tercepat yang hidup, di negara mana saja.</li>
+      <li>Bila server mati, otomatis pindah ke server cadangan.</li>
+      <li>Butuh negara tertentu? Pilih tab 8 Terbaik atau Semua negara.</li>
+    </ul>
+  </section>
+
+  <section class="card hidden" id="topBox">
+    <div class="top-head">
+      <div class="grow"><b>8 negara dengan koneksi terbaik</b><div class="muted small" id="topInfo"></div></div>
+      <button class="btn ghost sm" id="btnSurvey" title="Ukur ulang semua negara">&#8635; Ukur ulang</button>
+    </div>
+    <div class="prog hidden" id="topProg"><i id="topBar"></i></div>
+    <div class="tlist" id="tlist"></div>
+  </section>
+
+  <section class="card hidden" id="countryBox">
+    <input id="search" type="text" placeholder="Cari negara&hellip;" autocomplete="off">
+    <div class="clist" id="clist"></div>
+  </section>
+
+  <div class="warn">&#9888; Server gratis publik: jangan untuk login penting. Bank &amp; e-wallet otomatis tanpa VPN.</div>
+
+  <section id="settings" class="card hidden">
+    <div class="pn-head"><h2>Pengaturan</h2><button class="icon pn-close" data-for="btnSet" title="Tutup">&#10005;</button></div>
+    <label class="tog"><input type="checkbox" id="optWebrtc"> <span>Cegah kebocoran IP lewat WebRTC</span></label>
+    <label class="tog"><input type="checkbox" id="optKill"> <span>Kill switch: blokir internet bila server mati</span></label>
+    <label class="tog"><input type="checkbox" id="optApp"> <span>Aplikasi web (Firebase, Google login, Cloudflare Pages) selalu tanpa VPN</span></label>
+    <label class="tog"><input type="checkbox" id="optGoogle"> <span>YouTube &amp; Google tanpa VPN (mencegah captcha "unusual traffic")</span></label>
+    <label for="bypass" class="lbl">Situs langsung tanpa VPN (satu domain per baris)</label>
+    <textarea id="bypass" rows="6" spellcheck="false"></textarea>
+    <button class="btn" id="btnSave">Simpan</button>
+  </section>
+
+  <section id="changelog" class="card hidden">
+    <div class="pn-head"><h2>Changelog</h2><button class="icon pn-close" data-for="btnLog" title="Tutup">&#10005;</button></div>
+    <div id="logList"></div>
+  </section>
+</main>
+<footer class="credit">Credit to <b>Danny Lisandy</b> &middot; <span id="credVer"></span></footer>
+<script src="compat.js"></script>
+<script src="guard.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="perm.js"></script>
+<script src="countries.js"></script>
+<script src="popup.js"></script>
+<script src="popup-ui.js"></script>
+</body>
+</html>

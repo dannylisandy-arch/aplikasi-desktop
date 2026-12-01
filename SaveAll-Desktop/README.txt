@@ -1,4 +1,4 @@
-﻿SaveAll Desktop v1.2.12
+﻿SaveAll Desktop v1.2.13
 Credit to Danny Lisandy
 ======================================================================
 
@@ -9,8 +9,8 @@ ffmpeg, aria2 (torrent) dan Deno. Tidak perlu memasang apa pun terpisah,
 dan helper\install.bat dari extension SaveAll TIDAK perlu lagi.
 
 Ada 2 versi installer:
-  SaveAll-Desktop-Setup-v1.2.12-win10.exe  Windows 10 / 11 (64-bit), LENGKAP
-  SaveAll-Desktop-Setup-v1.2.12-win7.exe   Windows 7 SP1 / 8 / 8.1, TERBATAS
+  SaveAll-Desktop-Setup-v1.2.13-win10.exe  Windows 10 / 11 (64-bit), LENGKAP
+  SaveAll-Desktop-Setup-v1.2.13-win7.exe   Windows 7 SP1 / 8 / 8.1, TERBATAS
                                           (32 & 64-bit)
 
 Perbedaan versi Windows 7 (terbatas):
@@ -59,8 +59,8 @@ LANGKAH MEMBUAT INSTALLER
          (keduanya juga bisa dipakai sebagai versi portable, lihat di bawah).
   4. Klik dua kali 3-BUAT-INSTALLER.bat
        - Hasilnya di folder installer-output:
-             SaveAll-Desktop-Setup-v1.2.12-win10.exe
-             SaveAll-Desktop-Setup-v1.2.12-win7.exe
+             SaveAll-Desktop-Setup-v1.2.13-win10.exe
+             SaveAll-Desktop-Setup-v1.2.13-win7.exe
   Memperbarui ke versi baru: ekstrak ZIP di atas folder lama dan pilih
   "Replace the files in the destination" (JANGAN "Keep both"/"simpan
   keduanya"), atau ekstrak ke folder baru.
@@ -73,8 +73,8 @@ LANGKAH MEMBUAT INSTALLER
 
 CARA PASANG (di komputer pengguna)
 ----------------------------------
-  1. Windows 10/11: jalankan SaveAll-Desktop-Setup-v1.2.12-win10.exe
-     Windows 7/8:   jalankan SaveAll-Desktop-Setup-v1.2.12-win7.exe
+  1. Windows 10/11: jalankan SaveAll-Desktop-Setup-v1.2.13-win10.exe
+     Windows 7/8:   jalankan SaveAll-Desktop-Setup-v1.2.13-win7.exe
      (bila muncul "Windows protected your PC": More info -> Run anyway)
   2. Ikuti langkahnya (Next -> Install). Versi Windows 7 otomatis memasang
      .NET Framework 4.8 dan Visual C++ Runtime bila belum ada; bisa jadi
@@ -141,6 +141,36 @@ SUMBER CARI TORRENT (baru di v1.2.8)
   sumber Torznab + Internet Archive. API key disimpan terenkripsi (DPAPI
   Windows), hanya bisa dibaca akun Windows Anda.
   Unduh hanya konten yang legal.
+
+
+ADD-ON BROWSER: SAVEALL + SHIELDALL + REACHALL (mulai v1.2.13)
+--------------------------------------------------------------
+  SaveAll Desktop membawa tiga add-on sekaligus:
+    SaveAll   : tombol Download di atas video & gambar
+    ShieldAll : blokir iklan, pelacak, iklan YouTube, phishing & virus
+    ReachAll  : proxy gratis per negara
+  Cara pasang (Chrome / Edge / Opera / Brave / Vivaldi):
+  1. SaveAll Desktop -> tombol "Extension browser" (juga muncul sendiri
+     setelah install).
+  2. Centang add-on yang diinginkan (bawaan: ketiganya), klik Pasang di
+     baris browser Anda.
+  3. Halaman extension browser terbuka. Nyalakan "Developer mode".
+  4. Panduan menunjukkan "Add-on 1 dari 3". Klik "Load unpacked", di
+     jendela pilih folder klik kolom alamat, Ctrl+V, Enter, "Select
+     Folder". Klik "Berikutnya" di SaveAll Desktop, ulangi untuk add-on 2
+     dan 3 (alamat folder disalin otomatis setiap langkah).
+  5. Tutup browser sampai benar-benar keluar, lalu buka lagi.
+  Browser tidak mengizinkan program memasang add-on sendiri, jadi "Load
+  unpacked" tetap dilakukan sekali untuk tiap add-on; SaveAll Desktop
+  memandu dan menyalin alamatnya.
+  Lokasi folder: SaveAll di folder aplikasi (extension); ShieldAll di
+  %LOCALAPPDATA%\Ekstensi\TanpaIklan; ReachAll di
+  %LOCALAPPDATA%\Ekstensi\LintasVPN (sama dengan PASANG.bat lama, jadi
+  add-on yang sudah terpasang dan pengaturannya tetap dipakai).
+  Update: setiap SaveAll Desktop versi baru dibuka, ShieldAll & ReachAll
+  yang sudah terpasang ikut diperbarui. Tutup & buka lagi browsernya.
+  Firefox: halaman "Danny Lisandy Add-ons" di Firefox Add-ons terbuka,
+  klik Add to Firefox pada ketiganya.
 
 
 PINTASAN KEYBOARD (juga ada di Tentang -> Pintasan & bantuan, F1)

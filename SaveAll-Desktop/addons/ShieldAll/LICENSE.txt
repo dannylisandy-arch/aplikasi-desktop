@@ -1,0 +1,14 @@
+TanpaIklan
+Hak cipta (c) 2026 Danny Lisandy. Semua hak dilindungi.
+Credit to Danny Lisandy
+
+Anda boleh memasang dan memakai TanpaIklan untuk keperluan pribadi.
+Tanpa izin tertulis dari Danny Lisandy, Anda TIDAK boleh:
+  - mengubah, menghapus, atau menyembunyikan tulisan credit / nama pembuat;
+  - menjual, menerbitkan ulang, atau membagikan TanpaIklan (atau versi yang
+    diubah) atas nama orang lain.
+
+Pengecualian: daftar filter di folder rules/ dan cosmetic/ (EasyList,
+EasyPrivacy: GPLv3 / CC BY-SA 3.0; ABPindo: GPLv3) serta daftar situs
+berbahaya di folder security/ (OpenPhish, PhishTank, IPThreat: CC BY-SA 4.0;
+URLhaus: CC0) tetap tunduk pada lisensi aslinya (lihat folder licenses/).

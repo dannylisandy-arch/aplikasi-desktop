@@ -433,6 +433,9 @@ namespace SaveAllDesktop
             Ping();
             LoadAdDomains(false);
             Schedule();
+            System.Threading.Thread at = new System.Threading.Thread(delegate() { Addons.SyncInstalled(); });
+            at.IsBackground = true;                      // perbarui ShieldAll & ReachAll yang sudah terpasang
+            at.Start();
             if (!S.ExtTipShown && !startHidden && !extOpen)       // pertama kali dibuka: tawarkan pasang extension browser
             {
                 S.ExtTipShown = true;

@@ -1,0 +1,16 @@
+Daftar situs berbahaya yang dipakai TanpaIklan (folder security/, diperbarui otomatis)
+
+1. Daftar phishing: phishing-filter oleh malware-filter (curbengh)
+   https://gitlab.com/malware-filter/phishing-filter
+   Lisensi data: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+   Sumber: OpenPhish (gratis, https://openphish.com/terms.html),
+           PhishTank (gratis, https://phishtank.org/faq.php),
+           IPThreat (CC BY-SA 4.0)
+
+2. Daftar situs penyebar malware: urlhaus-filter oleh malware-filter (curbengh)
+   https://gitlab.com/malware-filter/urlhaus-filter
+   Lisensi: CC0 1.0 / MIT
+   Sumber: URLhaus oleh abuse.ch (CC0)
+
+Pemeriksaan dilakukan di perangkat pengguna. TanpaIklan tidak mengirim alamat
+situs yang dibuka ke layanan mana pun; yang diunduh hanya daftar di atas.
