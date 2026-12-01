@@ -59,9 +59,24 @@ function Web() {
 }
 
 function Get-Text($url) {
-    $w = Web
-    $w.Encoding = [System.Text.Encoding]::UTF8
-    return $w.DownloadString($url)
+    # Dicoba sampai 3x (server GitHub kadang menolak sesaat / batas permintaan).
+    # Di build otomatis GitHub Actions, permintaan ke api.github.com memakai token bawaan (GH_TOKEN)
+    # supaya tidak kena batas 60 permintaan/jam per alamat IP.
+    $last = $null
+    for ($n = 1; $n -le 3; $n++) {
+        try {
+            $w = Web
+            $w.Encoding = [System.Text.Encoding]::UTF8
+            if ($env:GH_TOKEN -and $url.StartsWith("https://api.github.com/")) {
+                $w.Headers.Add("Authorization", "Bearer " + $env:GH_TOKEN)
+            }
+            return $w.DownloadString($url)
+        } catch {
+            $last = $_
+            if ($n -lt 3) { Start-Sleep -Seconds (5 * $n) }
+        }
+    }
+    throw $last
 }
 
 function Get-File($url, $out) {
@@ -108,7 +123,7 @@ function Unzip($zip, $dest) {
 function GitHub-Digest($repo, $tag, $asset) {
     $api = "https://api.github.com/repos/$repo/releases/tags/$tag"
     if ($tag -eq "latest") { $api = "https://api.github.com/repos/$repo/releases/latest" }
-    $j = Get-Text $api
+    try { $j = Get-Text $api } catch { Say ("      (API GitHub tidak bisa dibuka: " + $_.Exception.Message + ")"); return "" }
     $i = $j.IndexOf('"name":"' + $asset + '"')
     if ($i -lt 0) { $i = $j.IndexOf('"name": "' + $asset + '"') }
     if ($i -lt 0) { return "" }

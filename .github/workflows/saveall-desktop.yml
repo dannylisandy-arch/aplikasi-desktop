@@ -32,6 +32,8 @@ jobs:
 
       - name: 1. Ambil komponen (Windows 10/11 dan Windows 7)
         shell: cmd
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           call 1-AMBIL-KOMPONEN.bat semua
           if errorlevel 1 exit /b 1
