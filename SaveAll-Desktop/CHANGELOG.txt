@@ -1,6 +1,15 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.15 (2026-12-02)
+- Folder add-on dirapikan: satu folder bernama jelas untuk tiap add-on, langsung disiapkan installer:
+  %LOCALAPPDATA%\Ekstensi\SaveAll, \ShieldAll dan \ReachAll (plus BACA-SAYA.txt). Panduan "Extension
+  browser" menyalin alamat folder ini; tombol "Buka folder add-on" membuka foldernya.
+- Installer menghapus sisa versi lama di folder aplikasi (folder GrabAll, ReachAll, dll.), jadi
+  add-on lama bernama GrabAll tidak terpilih lagi secara tidak sengaja.
+- ReachAll yang dibawa diperbarui ke 1.5.0 (Favorit). SaveAll 2.23.0, ShieldAll 1.5.3.
+- Folder lama (extension, Ekstensi\TanpaIklan, Ekstensi\LintasVPN) tetap diperbarui bila masih dipakai.
+
 v1.2.14 (2026-12-02)
 - Extension SaveAll yang dibawa diperbarui ke v2.23.0: video di Lulustream (dan situs serupa
   dengan JW Player / Video.js, mis. Filemoon, Streamwish, Vidhide) kini terbaca. Bila yt-dlp tidak

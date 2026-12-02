@@ -1046,13 +1046,12 @@ namespace SaveAllDesktop
             int y = 54;
             foreach (AddonInfo a in addons)
             {
-                string iv = a.Copy ? a.Version(true) : "";
                 string sv = a.Version(false);
                 CheckBox c = Chk(a.Name + "  v" + (sv.Length > 0 ? sv : "?"), 16, y, 170, sv.Length > 0);
                 c.Enabled = sv.Length > 0;
                 c.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
                 picks.Add(c);
-                Note(a.Desc + (iv.Length > 0 ? L.T("  (sudah terpasang)", "  (installed)") : ""), 190, y + 3, 470, 20);
+                Note(a.Desc, 190, y + 3, 470, 20);
                 y += 28;
             }
             y += 8;
@@ -1089,17 +1088,24 @@ namespace SaveAllDesktop
             Label how = Note(L.T(
                 "Sekali saja di Chrome / Edge / Opera / Brave / Vivaldi:\n" +
                 "  - Nyalakan \"Developer mode\" di halaman extension (pojok kanan atas).\n" +
-                "  - Bila ada SaveAll / ShieldAll / ReachAll lama dari tempat lain (toko, versi lama), klik Remove supaya tidak dobel.\n" +
+                "  - Klik Remove pada add-on lama: GrabAll (nama lama SaveAll), dan SaveAll / ShieldAll / ReachAll dari folder lain.\n" +
+                "  - Folder yang dipilih: " + Addons.Folder + "\\SaveAll, \\ShieldAll, \\ReachAll (bukan folder di Program Files).\n" +
                 "  - Setelah semua terpasang, tutup browser sampai benar-benar keluar lalu buka lagi.\n" +
                 "Update berikutnya otomatis: buka SaveAll Desktop versi baru, lalu tutup & buka lagi browser.",
                 "Once in Chrome / Edge / Opera / Brave / Vivaldi:\n" +
                 "  - Turn on \"Developer mode\" on the extensions page (top right).\n" +
-                "  - If an old SaveAll / ShieldAll / ReachAll from elsewhere (store, old version) is there, click Remove.\n" +
+                "  - Remove old add-ons: GrabAll (SaveAll's old name), and SaveAll / ShieldAll / ReachAll from other folders.\n" +
+                "  - Folders to pick: " + Addons.Folder + "\\SaveAll, \\ShieldAll, \\ReachAll (not the Program Files folder).\n" +
                 "  - When all are installed, close the browser completely and open it again.\n" +
-                "Later updates are automatic: open the new SaveAll Desktop, then close & reopen the browser."), 16, y, 640, 90);
+                "Later updates are automatic: open the new SaveAll Desktop, then close & reopen the browser."), 16, y, 640, 120);
             how.Tag = null;
-            Button folder = Btn(L.T("Buka folder SaveAll", "Open SaveAll folder"), 16, ClientSize.Height - 44, 170, false);
-            folder.Click += delegate { OpenFolder(Browsers.ExtensionDir); };
+            Button folder = Btn(L.T("Buka folder add-on", "Open add-on folder"), 16, ClientSize.Height - 44, 170, false);
+            folder.Click += delegate
+            {
+                Addons.SyncInstalled(true);
+                try { Clipboard.SetText(Addons.Folder); } catch (Exception) { }
+                try { Process.Start("explorer.exe", "\"" + Addons.Folder + "\""); } catch (Exception) { }
+            };
             Button ok = Btn(L.T("Tutup", "Close"), ClientSize.Width - 118, ClientSize.Height - 44, 100, false);
             ok.DialogResult = DialogResult.OK;
             CancelButton = ok;
