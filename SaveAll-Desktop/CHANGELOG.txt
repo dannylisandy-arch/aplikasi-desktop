@@ -1,6 +1,14 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.18 (2026-12-02)
+- Perbaikan: video yang di browser bisa diputar tapi gagal diunduh dengan "server menolak (403)".
+  Banyak server video (mis. LuluStream) menolak program yang bukan browser dari sidik koneksinya.
+  Bila ditolak 403, SaveAll otomatis mencoba sekali lagi dengan menyamar sebagai Chrome
+  ("Server menolak, mencoba lagi sebagai Chrome…"), memakai curl_cffi (versi Windows 10/11).
+- Komponen baru (Windows 10/11): curl_cffi + cffi dari PyPI, diperiksa SHA-256 resmi PyPI.
+- Mesin unduh helper v2.10.5.
+
 v1.2.17 (2026-12-02)
 - ShieldAll 1.5.4 & ReachAll 1.5.1: tombol "Ekspor ke file" dan "Impor dari file" di Pengaturan add-on untuk
   mencadangkan dan memulihkan pengaturan (ReachAll: termasuk server favorit).

@@ -161,6 +161,9 @@ function Extract-Names($zip, $dest, $names) {
 # ---------- Paket Python dari PyPI tanpa menjalankan Python (wheel murni, SHA-256 dari PyPI) ----------
 $Wheels = @("yt-dlp", "gallery-dl", "requests", "urllib3", "idna", "charset-normalizer", "certifi", "mutagen", "websockets")
 $WheelsRequired = @("yt-dlp", "gallery-dl")
+# Wheel biner (Windows 10/11 64-bit saja): curl_cffi membuat yt-dlp menyamar sebagai Chrome sungguhan
+# (sidik TLS sama), untuk server video yang menolak (403) program selain browser. Tidak wajib.
+$BinWheels = @("pycparser", "cffi", "curl_cffi")
 
 function Ver-Parts($v) {
     if ($v -match "(a|b|rc|dev|alpha|beta|pre)[0-9]*") { return $null }
@@ -218,11 +221,23 @@ function Json-Read($text) {
     return $js.DeserializeObject($text)
 }
 
-function Install-Wheels($site, $pyVer) {
+# Wheel cocok? Murni (py3-none-any), atau biner Windows: cp3XY-cp3XY-<plat> / cp3X-abi3-<plat> (X <= versi Python)
+function Wheel-Ok($fn, $have, $plat) {
+    if ($fn -match "-(py3|py2\.py3)-none-any\.whl$") { return $true }
+    if ($plat -eq "") { return $false }
+    $minor = $have[1]
+    if ($fn -match ("-cp3(\d+)-cp3(\d+)-" + [regex]::Escape($plat) + "\.whl$")) { return ([int64]$matches[1] -eq $minor -and [int64]$matches[2] -eq $minor) }
+    if ($fn -match ("-cp3(\d+)-abi3-" + [regex]::Escape($plat) + "\.whl$")) { return ([int64]$matches[1] -le $minor) }
+    return $false
+}
+
+function Install-Wheels($site, $pyVer, $plat) {
     $have = @(); foreach ($x in ($pyVer -split "\.")) { $have += [int64]$x }
     Say "      Python $pyVer -> $site"
     $errors = 0
-    foreach ($name in $Wheels) {
+    $list = @($Wheels)
+    if ($plat -ne "") { $list += $BinWheels }
+    foreach ($name in $list) {
         $req = $WheelsRequired -contains $name
         try {
             $d = Json-Read (Get-Text "https://pypi.org/pypi/$name/json")
@@ -233,7 +248,7 @@ function Install-Wheels($site, $pyVer) {
                 foreach ($f in $d["releases"][$ver]) {
                     $fn = "" + $f["filename"]
                     if ($f["packagetype"] -ne "bdist_wheel" -or $f["yanked"] -eq $true) { continue }
-                    if ($fn -notmatch "-(py3|py2\.py3)-none-any\.whl$") { continue }
+                    if (-not (Wheel-Ok $fn $have $plat)) { continue }
                     if (-not (Py-Ok ("" + $f["requires_python"]) $have)) { continue }
                     if ($null -eq $best -or (Ver-Cmp $vt $best) -gt 0) { $best = $vt; $bestVer = $ver; $bestFile = $f }
                 }
@@ -319,7 +334,7 @@ function Build-Variant($v) {
 
     # 2. yt-dlp, gallery-dl & pendukung (PyPI, SHA-256 dari PyPI) - versi terbaru yang cocok dengan Python ini
     Say "  [2/5] yt-dlp, gallery-dl (PyPI)"
-    Install-Wheels $site $pyVer
+    if ($v -eq "win7") { Install-Wheels $site $pyVer "" } else { Install-Wheels $site $pyVer "win_amd64" }
 
     # 3. ffmpeg (yt-dlp/FFmpeg-Builds) - SHA-256 dari GitHub
     Say "  [3/5] ffmpeg"

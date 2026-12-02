@@ -18,7 +18,7 @@ import time
 import traceback
 import uuid
 
-HOST_VERSION = "2.10.4"
+HOST_VERSION = "2.10.5"
 IS_WIN = os.name == "nt"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Folder data (log, torrent, sementara). SaveAll Desktop memasang helper di Program Files (hanya-baca),
@@ -275,6 +275,25 @@ def supports_js_runtimes():
         except Exception:
             _cache["jsr"] = False
     return _cache["jsr"]
+
+
+_IMP = None
+
+
+def can_impersonate():
+    """True bila curl_cffi terpasang: yt-dlp bisa menyamar sebagai Chrome (sidik TLS & header sama)."""
+    global _IMP
+    if _IMP is None:
+        try:
+            import importlib.util
+            _IMP = importlib.util.find_spec("curl_cffi") is not None
+        except Exception:
+            _IMP = False
+    return _IMP
+
+
+IMP_RETRY_RE = re.compile(r"HTTP Error 403|403: Forbidden|\b403\b.*(?:Forbidden|refused)|Cloudflare|cf-mitigated|"
+                          r"Got HTTP Error 403|impersonat", re.I)
 
 
 def base_args(playlist=False):
@@ -657,6 +676,7 @@ def do_download(m):
         url = check_url(m["url"])
         twid = None if playlist or sargs else x_status_id(url)
         xtry, xargs, xerr = 0, [], ""
+        imp = False                       # sudah dicoba menyamar sebagai Chrome?
         while True:
             args = base_args(playlist) + (["--cookies", cf] if cf else []) + sargs + xargs + pargs + [
                 "--no-mtime", "--progress", "--windows-filenames", "--ignore-errors" if playlist else "--abort-on-error",
@@ -714,6 +734,15 @@ def do_download(m):
             _downloads.pop(jid, None)
             # X/Twitter: bila yt-dlp tidak menemukan video (sering karena konten sensitif tanpa login),
             # coba API syndication, lalu alamat video langsung dari API cadangan publik.
+            # Server menolak (403) program selain browser: coba sekali lagi menyamar sebagai Chrome (curl_cffi)
+            if (rc != 0 and not done_files and jid not in _cancelled and not imp and not twid and can_impersonate()
+                    and IMP_RETRY_RE.search("\n".join(tail))):
+                imp = True
+                xargs = xargs + ["--impersonate", "chrome"]
+                log("impersonate", jid)
+                send({"type": "progress", "id": jid, "pct": 0, "phase": "Server menolak, mencoba lagi sebagai Chrome\u2026"})
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+                continue
             if twid and rc != 0 and not done_files and jid not in _cancelled and xtry < 2:
                 err = last_error("\n".join(tail))
                 if xtry == 0 and not X_RETRY_RE.search(err):

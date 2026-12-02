@@ -4,7 +4,7 @@
 #ifndef VARIANT
   #define VARIANT "win10"
 #endif
-#define AppVer "1.2.17"
+#define AppVer "1.2.18"
 #define Src "dist\" + VARIANT + "\SaveAll Desktop"
 
 [Setup]
