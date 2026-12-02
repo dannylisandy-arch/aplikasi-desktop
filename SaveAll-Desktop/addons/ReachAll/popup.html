@@ -94,6 +94,10 @@
     <label for="bypass" class="lbl">Situs langsung tanpa VPN (satu domain per baris)</label>
     <textarea id="bypass" rows="6" spellcheck="false"></textarea>
     <button class="btn" id="btnSave">Simpan</button>
+    <label class="lbl">Cadangan pengaturan &amp; favorit</label>
+    <div style="display:flex;gap:8px;margin-top:2px"><button class="btn ghost sm" id="btnExp" style="flex:1">Ekspor ke file</button> <button class="btn ghost sm" id="btnImp" style="flex:1">Impor dari file</button></div>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
+    <p class="muted small" id="bakMsg"></p>
   </section>
 
   <section id="changelog" class="card hidden">

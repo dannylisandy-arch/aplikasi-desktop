@@ -1,6 +1,12 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.17 (2026-12-02)
+- ShieldAll 1.5.4 & ReachAll 1.5.1: tombol "Ekspor ke file" dan "Impor dari file" di Pengaturan add-on untuk
+  mencadangkan dan memulihkan pengaturan (ReachAll: termasuk server favorit).
+- Lokasi & ID add-on tidak berubah; update menimpa isi folder di tempat, pengaturan tetap.
+- Perbaikan: indeks aturan ShieldAll yang ikut terbawa di 1.2.16 dihapus (dibuat ulang otomatis oleh browser).
+
 v1.2.16 (2026-12-02)
 - Lebih sederhana: ketiga add-on kini ada langsung di folder instalasi, satu folder per add-on:
   C:\Program Files (x86)\SaveAll Desktop\SaveAll, \ShieldAll dan \ReachAll. Pilih folder ini di

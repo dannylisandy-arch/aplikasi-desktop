@@ -4,7 +4,7 @@
 #ifndef VARIANT
   #define VARIANT "win10"
 #endif
-#define AppVer "1.2.16"
+#define AppVer "1.2.17"
 #define Src "dist\" + VARIANT + "\SaveAll Desktop"
 
 [Setup]
@@ -55,6 +55,8 @@ Type: filesandordirs; Name: "{app}\TanpaIklan"
 Type: filesandordirs; Name: "{app}\LintasVPN"
 Type: filesandordirs; Name: "{app}\extension"
 Type: filesandordirs; Name: "{app}\addons"
+; Hanya indeks aturan lama di dalam folder ShieldAll (dibuat ulang otomatis oleh browser); foldernya sendiri tetap.
+Type: filesandordirs; Name: "{app}\ShieldAll\_metadata"
 
 [Dirs]
 ; Browser menulis data kecil ke folder add-on (ShieldAll: indeks aturan blokir), jadi pengguna boleh menulis di sini.

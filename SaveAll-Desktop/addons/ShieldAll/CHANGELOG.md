@@ -1,5 +1,9 @@
 # Changelog ShieldAll
 
+## v1.5.4 - 2026-12-02
+- Baru: cadangan pengaturan. Di ⚙ Pengaturan ada tombol "Ekspor ke file" dan "Impor dari file" untuk menyimpan dan memulihkan pengaturan, situs yang dikecualikan, elemen yang disembunyikan dan situs yang dipercaya.
+- File cadangan disimpan ke folder Downloads. Saat impor, hanya isi yang valid yang dipakai.
+
 ## v1.5.2 - 2026-10-30
 - Tampilan: keterangan "Situs palsu bank & e-wallet" kini tanpa daftar nama merek (aturan Chrome Web Store tentang kata kunci berlebihan). Perlindungannya tidak berubah.
 - Deskripsi toko, screenshot dan gambar promo diperbarui tanpa deretan nama merek.

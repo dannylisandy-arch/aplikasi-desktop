@@ -11,6 +11,12 @@ const num = (n) => Number(n || 0).toLocaleString(isEn() ? 'en-US' : 'id-ID');
 
 const CHANGELOG = [
   {
+    v: '1.5.4', d: '2026-12-02', items: [
+      "Baru: cadangan pengaturan. Di ⚙ Pengaturan ada tombol \"Ekspor ke file\" dan \"Impor dari file\" untuk menyimpan dan memulihkan pengaturan, situs yang dikecualikan, elemen yang disembunyikan dan situs yang dipercaya.",
+      "File cadangan disimpan ke folder Downloads. Saat impor, hanya isi yang valid yang dipakai."
+    ]
+  },
+  {
     v: '1.5.3', d: '2026-10-31', items: [
       'Chrome Web Store: kalimat "Credit to Danny Lisandy." dihapus dari ringkasan di paket toko (dianggap kata kunci berlebihan oleh toko). Credit tetap tampil di popup, LICENSE dan README.',
       'Deskripsi toko (store/CHROME-WEB-STORE.txt) diperbarui: memakai "Pengembang: Danny Lisandy." dan petunjuk upload ulang.',
@@ -266,3 +272,47 @@ $('btnPick').onclick = async () => {
 load();
 setInterval(load, 2000);   // perbarui hitungan iklan yang diblokir
 if (window.__i18n) __i18n.onChange(() => { try { renderSec(); } catch (_) {} });   // ganti bahasa: angka & tanggal ikut berganti
+
+// ---------- Cadangan pengaturan: ekspor / impor file .json ----------
+// File disimpan ke folder Downloads; impor hanya mengambil nilai yang lolos pemeriksaan di background.
+(function () {
+  const exp = document.getElementById('btnExp'), imp = document.getElementById('btnImp');
+  const file = document.getElementById('impFile'), out = document.getElementById('bakMsg');
+  if (!exp || !imp || !file || !out) return;
+  const say = (t, err) => { out.textContent = t; out.style.color = err ? '#e5484d' : ''; };
+  exp.onclick = async () => {
+    let r;
+    try { r = await chrome.runtime.sendMessage({ type: 'export' }); } catch (e) { r = { error: String(e.message || e) }; }
+    if (!r || !r.ok) { say((r && r.error) || 'Gagal membuat cadangan.', true); return; }
+    const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = r.data.app + '-cadangan-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    say('Cadangan disimpan ke folder Downloads.');
+  };
+  imp.onclick = () => {
+    // Firefox menutup popup saat jendela pilih file terbuka: buka halaman ini di tab dulu
+    if (typeof browser !== 'undefined' && location.hash !== '#tab') {
+      chrome.tabs.create({ url: chrome.runtime.getURL('popup.html#tab') });
+      window.close();
+      return;
+    }
+    file.click();
+  };
+  file.onchange = async () => {
+    const f = file.files && file.files[0];
+    file.value = '';
+    if (!f) return;
+    if (f.size > 3e6) { say('File terlalu besar untuk cadangan.', true); return; }
+    let data;
+    try { data = JSON.parse(await f.text()); } catch (_) { say('File cadangan tidak valid.', true); return; }
+    let r;
+    try { r = await chrome.runtime.sendMessage({ type: 'import', data }); } catch (e) { r = { error: String(e.message || e) }; }
+    if (!r || !r.ok) { say((r && r.error) || 'Gagal memulihkan.', true); return; }
+    say('Pengaturan dipulihkan.');
+    setTimeout(() => location.reload(), 900);
+  };
+  if (location.hash === '#tab') { const b = document.getElementById('btnSet'); if (b) b.click(); }
+})();
