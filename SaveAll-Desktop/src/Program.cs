@@ -12,8 +12,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Danny Lisandy")]
 [assembly: AssemblyProduct("SaveAll Desktop")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Danny Lisandy. Credit to Danny Lisandy.")]
-[assembly: AssemblyVersion("1.2.16.0")]
-[assembly: AssemblyFileVersion("1.2.16.0")]
+[assembly: AssemblyVersion("1.2.17.0")]
+[assembly: AssemblyFileVersion("1.2.17.0")]
 
 namespace SaveAllDesktop
 {

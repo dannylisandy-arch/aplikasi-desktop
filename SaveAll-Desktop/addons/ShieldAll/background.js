@@ -225,6 +225,34 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         }
         return {};
       }
+      case 'export': {         // cadangan ke file (popup)
+        const { secTrust = [], lang = '' } = await chrome.storage.local.get(['secTrust', 'lang']);
+        const data = { app: 'ShieldAll', version: chrome.runtime.getManifest().version, saved: new Date().toISOString(), lang, secTrust };
+        for (const k of Object.keys(DEF)) data[k] = S[k];
+        return { data };
+      }
+      case 'import': {         // pulihkan dari file cadangan: hanya nilai yang valid yang dipakai
+        const d = msg.data;
+        if (!d || typeof d !== 'object' || d.app !== 'ShieldAll') throw new Error('Ini bukan file cadangan ShieldAll.');
+        const set = {};
+        for (const k of SETTING_KEYS) if (typeof d[k] === 'boolean') set[k] = d[k];
+        if (Array.isArray(d.allowlist)) set.allowlist = [...new Set(d.allowlist.map(cleanHost).filter(validHost))].sort().slice(0, 5000);
+        if (d.userFilters && typeof d.userFilters === 'object') {
+          const uf = {};
+          for (const [h, l] of Object.entries(d.userFilters).slice(0, 5000)) {
+            const host = cleanHost(h);
+            if (!validHost(host) || !Array.isArray(l)) continue;
+            const sel = [...new Set(l.filter(x => typeof x === 'string' && validSelector(x)))].slice(-MAX_FILTERS_PER_SITE);
+            if (sel.length) uf[host] = sel;
+          }
+          set.userFilters = uf;
+        }
+        if (Array.isArray(d.secTrust)) set.secTrust = [...new Set(d.secTrust.map(cleanHost).filter(validHost))].slice(-500);
+        if (d.lang === 'id' || d.lang === 'en') set.lang = d.lang;
+        await chrome.storage.local.set(set);
+        await applyAll();
+        return {};
+      }
       case 'removeFilter': {
         const uf = { ...S.userFilters };
         uf[msg.domain] = (uf[msg.domain] || []).filter(s => s !== msg.selector);

@@ -1,6 +1,21 @@
 /*! Hak cipta (c) 2026 Danny Lisandy. Credit to Danny Lisandy. */
 // Kamus tampilan bahasa Inggris (dibuat otomatis, jangan diedit langsung).
 globalThis.__EN = {
+"Cadangan pengaturan": "Settings backup",
+"Ekspor ke file": "Export to file",
+"Impor dari file": "Import from file",
+"Cadangan disimpan ke folder Downloads.": "Backup saved to your Downloads folder.",
+"Pengaturan dipulihkan.": "Settings restored.",
+"File cadangan tidak valid.": "Invalid backup file.",
+"File terlalu besar untuk cadangan.": "File too large for a backup.",
+"Gagal membuat cadangan.": "Could not create the backup.",
+"Gagal memulihkan.": "Could not restore.",
+"Ini bukan file cadangan ShieldAll.": "This is not a ShieldAll backup file.",
+"Ini bukan file cadangan ReachAll.": "This is not a ReachAll backup file.",
+"Simpan pengaturan, situs yang dikecualikan, elemen yang disembunyikan & situs yang dipercaya ke file, lalu pulihkan kapan saja.": "Save your settings, excluded sites, hidden elements & trusted sites to a file, and restore them any time.",
+"Cadangan pengaturan & favorit": "Settings & favorites backup",
+"Baru: cadangan pengaturan. Di ⚙ Pengaturan ada tombol \"Ekspor ke file\" dan \"Impor dari file\" untuk menyimpan dan memulihkan pengaturan, situs yang dikecualikan, elemen yang disembunyikan dan situs yang dipercaya.": "New: settings backup. ⚙ Settings has \"Export to file\" and \"Import from file\" buttons to save and restore your settings, excluded sites, hidden elements and trusted sites.",
+"File cadangan disimpan ke folder Downloads. Saat impor, hanya isi yang valid yang dipakai.": "The backup file is saved to your Downloads folder. On import, only valid content is used.",
 "(alamat tidak dikenal)": "(unknown address)",
 ", diperbarui otomatis tiap 12 jam.": ", updated automatically every 12 hours.",
 ". Membukanya dapat memasang program jahat di perangkat Anda.": ". Opening it may install malicious programs on your device.",

@@ -1,5 +1,9 @@
 # Changelog ReachAll
 
+## v1.5.1 - 2026-12-02
+- Baru: cadangan pengaturan & favorit. Di ⚙ Pengaturan ada tombol "Ekspor ke file" dan "Impor dari file". Favorit dari file digabung dengan favorit yang sudah ada.
+- File cadangan disimpan ke folder Downloads. Saat impor, hanya isi yang valid yang dipakai.
+
 ## v1.5.0 - 2026-11-30
 - Baru: tab "★ Favorit". Server yang jalan lancar bisa disimpan: saat tersambung, ketuk bintang (☆) di kartu server (maks 20 server).
 - Saat menyambung, sambung ulang, atau saat server mati, server favorit diuji dulu (sekaligus, ±7 detik). Bila ada yang hidup langsung tersambung tanpa mencari dari awal; bila semuanya mati, ReachAll mencari server baru seperti biasa.

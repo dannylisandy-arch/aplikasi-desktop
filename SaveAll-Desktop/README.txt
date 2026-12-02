@@ -1,4 +1,4 @@
-﻿SaveAll Desktop v1.2.16
+﻿SaveAll Desktop v1.2.17
 Credit to Danny Lisandy
 ======================================================================
 
@@ -9,8 +9,8 @@ ffmpeg, aria2 (torrent) dan Deno. Tidak perlu memasang apa pun terpisah,
 dan helper\install.bat dari extension SaveAll TIDAK perlu lagi.
 
 Ada 2 versi installer:
-  SaveAll-Desktop-Setup-v1.2.16-win10.exe  Windows 10 / 11 (64-bit), LENGKAP
-  SaveAll-Desktop-Setup-v1.2.16-win7.exe   Windows 7 SP1 / 8 / 8.1, TERBATAS
+  SaveAll-Desktop-Setup-v1.2.17-win10.exe  Windows 10 / 11 (64-bit), LENGKAP
+  SaveAll-Desktop-Setup-v1.2.17-win7.exe   Windows 7 SP1 / 8 / 8.1, TERBATAS
                                           (32 & 64-bit)
 
 Perbedaan versi Windows 7 (terbatas):
@@ -59,8 +59,8 @@ LANGKAH MEMBUAT INSTALLER
          (keduanya juga bisa dipakai sebagai versi portable, lihat di bawah).
   4. Klik dua kali 3-BUAT-INSTALLER.bat
        - Hasilnya di folder installer-output:
-             SaveAll-Desktop-Setup-v1.2.16-win10.exe
-             SaveAll-Desktop-Setup-v1.2.16-win7.exe
+             SaveAll-Desktop-Setup-v1.2.17-win10.exe
+             SaveAll-Desktop-Setup-v1.2.17-win7.exe
   Memperbarui ke versi baru: ekstrak ZIP di atas folder lama dan pilih
   "Replace the files in the destination" (JANGAN "Keep both"/"simpan
   keduanya"), atau ekstrak ke folder baru.
@@ -73,8 +73,8 @@ LANGKAH MEMBUAT INSTALLER
 
 CARA PASANG (di komputer pengguna)
 ----------------------------------
-  1. Windows 10/11: jalankan SaveAll-Desktop-Setup-v1.2.16-win10.exe
-     Windows 7/8:   jalankan SaveAll-Desktop-Setup-v1.2.16-win7.exe
+  1. Windows 10/11: jalankan SaveAll-Desktop-Setup-v1.2.17-win10.exe
+     Windows 7/8:   jalankan SaveAll-Desktop-Setup-v1.2.17-win7.exe
      (bila muncul "Windows protected your PC": More info -> Run anyway)
   2. Ikuti langkahnya (Next -> Install). Versi Windows 7 otomatis memasang
      .NET Framework 4.8 dan Visual C++ Runtime bila belum ada; bisa jadi
@@ -174,6 +174,9 @@ ADD-ON BROWSER: SAVEALL + SHIELDALL + REACHALL (mulai v1.2.13)
   dipakai.
   Update: setiap SaveAll Desktop versi baru dibuka, add-on yang sudah
   terpasang ikut diperbarui. Tutup & buka lagi browsernya.
+  Cadangan: SaveAll mencadangkan pengaturannya otomatis ke komputer.
+  ShieldAll & ReachAll: Pengaturan -> "Ekspor ke file" menyimpan pengaturan
+  (dan favorit ReachAll) ke folder Downloads; "Impor dari file" memulihkan.
   Firefox: halaman "Danny Lisandy Add-ons" di Firefox Add-ons terbuka,
   klik Add to Firefox pada ketiganya.
 
