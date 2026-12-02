@@ -164,6 +164,8 @@ $WheelsRequired = @("yt-dlp", "gallery-dl")
 # Wheel biner (Windows 10/11 64-bit saja): curl_cffi membuat yt-dlp menyamar sebagai Chrome sungguhan
 # (sidik TLS sama), untuk server video yang menolak (403) program selain browser. Tidak wajib.
 $BinWheels = @("pycparser", "cffi", "curl_cffi")
+# Batas atas versi (harus di bawah ini) agar cocok dengan yt-dlp: yt-dlp menerima curl-cffi < 0.18
+$MaxBelow = @{ "curl_cffi" = "0.18" }
 
 function Ver-Parts($v) {
     if ($v -match "(a|b|rc|dev|alpha|beta|pre)[0-9]*") { return $null }
@@ -245,6 +247,7 @@ function Install-Wheels($site, $pyVer, $plat) {
             foreach ($ver in $d["releases"].Keys) {
                 $vt = Ver-Parts $ver
                 if ($null -eq $vt) { continue }
+                if ($MaxBelow.ContainsKey($name) -and (Ver-Cmp $vt (Ver-Parts $MaxBelow[$name])) -ge 0) { continue }
                 foreach ($f in $d["releases"][$ver]) {
                     $fn = "" + $f["filename"]
                     if ($f["packagetype"] -ne "bdist_wheel" -or $f["yanked"] -eq $true) { continue }
