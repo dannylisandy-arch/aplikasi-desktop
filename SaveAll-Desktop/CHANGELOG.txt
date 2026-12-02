@@ -7,6 +7,8 @@ v1.2.16 (2026-12-02)
   "Load unpacked" (folder extension dan addons lama dihapus).
 - Folder add-on boleh ditulisi browser (perlu untuk ShieldAll), jadi tidak perlu lagi folder di
   %LOCALAPPDATA%. Salinan lama di sana tetap diperbarui bila masih dipakai.
+- ShieldAll & ReachAll kini punya ID tetap (seperti SaveAll): favorit ReachAll dan pengaturan ShieldAll
+  tidak hilang lagi bila foldernya dipindah atau add-on dipasang ulang dari folder lain.
 
 v1.2.15 (2026-12-02)
 - Folder add-on dirapikan: satu folder bernama jelas untuk tiap add-on, langsung disiapkan installer:
