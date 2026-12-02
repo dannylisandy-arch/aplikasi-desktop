@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "SaveAll",
-  "version": "2.22.0",
+  "version": "2.23.0",
   "description": "__MSG_extDesc__",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvJzoeZdwD7qhAezHsuJasx99qH6ensFveFmk+77s+rC2nLy6jbkMCe0uSEah1eJaB7RWnIklHRUFOHz/pC+Dq6eY6A1agznjOerjfpYLlsb1ABwRcWC1m01nsG3B0X9ZV7ll7aC4xqCGEcmYzSfPNkaCuC6tch/tZ+dKa33AGJUdWcgkUETm2Jh09691+JlSxkzFUGOfPnoVedOBmkgmJCzp/l76xWL+vMdHT+2lDIwRiuZ8tQ/cDcn/HcsOhdQB3HU/pn3KqoGtyMy3TpF4IcsWyac3P3mEcrQV0W+OMdgXmBzu+UcO1ScKAJD3umV5YHhp7yHEIli7m3JarjyR4QIDAQAB",
   "icons": {
@@ -13,7 +13,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "SaveAll v2.22.0",
+    "default_title": "SaveAll v2.23.0",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
@@ -65,6 +65,7 @@
         "compat.js",
         "i18n.js",
         "lang-en-ov.js",
+        "pagescan.js",
         "overlay.js"
       ],
       "all_frames": true,

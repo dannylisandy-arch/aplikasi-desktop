@@ -15,7 +15,7 @@ namespace SaveAllDesktop
     static class AppInfo
     {
         public const string Name = "SaveAll Desktop";
-        public const string Version = "1.2.13";
+        public const string Version = "1.2.14";
         public const string Credit = "Credit to Danny Lisandy";
         static string variant;
 

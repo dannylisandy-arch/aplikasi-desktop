@@ -1,5 +1,10 @@
 # Changelog SaveAll (dulu GrabAll / VidGrab)
 
+## v2.23.0 - 2026-12-02
+- Perbaikan: video di Lulustream (dan situs serupa yang memakai JW Player / Video.js, mis. Filemoon, Streamwish, Vidhide) kini terbaca. Bila yt-dlp tidak mengenali halamannya, SaveAll membaca alamat video langsung dari pemutar di halaman, lalu pilihan kualitas dan tombol Unduh tampil seperti biasa (hasil MP4).
+- Tombol Download di atas video juga bekerja di situs seperti itu, tanpa harus menyalakan "Tangkap stream" lebih dulu.
+- Helper tidak berubah (tetap v2.10.2 ke atas).
+
 ## v2.12.3 - 2026-10-30
 - Perbaikan: error "Cannot create item with duplicate id vg-file" di halaman ekstensi tidak muncul lagi. Menu klik kanan kini dibuat ulang secara berurutan saat add-on diperbarui dan saat bahasa dimuat.
 - Helper tidak berubah (tetap v2.4.3).
