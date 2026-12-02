@@ -47,16 +47,14 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "magnet"; Description: "Buka link magnet: dengan SaveAll Desktop / Open magnet: links with SaveAll Desktop"; Flags: unchecked
 
 [InstallDelete]
-; Sisa versi lama di folder aplikasi: GrabAll (nama lama SaveAll) dan salinan add-on lama.
-; extension & addons dikosongkan dulu supaya file yang sudah tidak dipakai tidak tertinggal.
+; Sisa versi lama di folder aplikasi: GrabAll (nama lama SaveAll) dan lokasi add-on lama.
+; PENTING: folder add-on {app}\SaveAll, \ShieldAll, \ReachAll TIDAK dihapus saat update. Isinya ditimpa
+; di tempat (lokasi & ID tetap), supaya browser tetap memakai add-on yang sama dan pengaturannya tidak hilang.
 Type: filesandordirs; Name: "{app}\GrabAll"
-Type: filesandordirs; Name: "{app}\ReachAll"
-Type: filesandordirs; Name: "{app}\ShieldAll"
 Type: filesandordirs; Name: "{app}\TanpaIklan"
 Type: filesandordirs; Name: "{app}\LintasVPN"
 Type: filesandordirs; Name: "{app}\extension"
 Type: filesandordirs; Name: "{app}\addons"
-Type: filesandordirs; Name: "{app}\SaveAll"
 
 [Dirs]
 ; Browser menulis data kecil ke folder add-on (ShieldAll: indeks aturan blokir), jadi pengguna boleh menulis di sini.

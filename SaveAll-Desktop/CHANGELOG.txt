@@ -9,6 +9,9 @@ v1.2.16 (2026-12-02)
   %LOCALAPPDATA%. Salinan lama di sana tetap diperbarui bila masih dipakai.
 - ShieldAll & ReachAll kini punya ID tetap (seperti SaveAll): favorit ReachAll dan pengaturan ShieldAll
   tidak hilang lagi bila foldernya dipindah atau add-on dipasang ulang dari folder lain.
+- Lokasi add-on ini tetap untuk seterusnya. Update SaveAll Desktop menimpa isi folder di tempat (tidak
+  menghapus folder), jadi add-on di browser tetap sama dan pengaturannya tidak hilang. Cukup tutup &
+  buka lagi browser setelah update. Jangan klik Remove: Remove menghapus data add-on di browser.
 
 v1.2.15 (2026-12-02)
 - Folder add-on dirapikan: satu folder bernama jelas untuk tiap add-on, langsung disiapkan installer:
