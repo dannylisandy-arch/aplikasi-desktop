@@ -42,12 +42,14 @@
       <div class="cn" id="connName"></div>
       <div class="muted small" id="connInfo"></div>
     </div>
+    <button class="btn ghost sm fav-star" id="btnFav" title="Simpan ke Favorit">&#9734;</button>
     <button class="btn ghost sm" id="btnNext" title="Pindah ke server lain">Ganti server</button>
   </section>
 
   <div class="seg" id="seg">
     <button data-m="auto">Otomatis</button>
     <button data-m="top">&#9889; 8 Terbaik</button>
+    <button data-m="fav">&#9733; Favorit</button>
     <button data-m="manual">Semua negara</button>
   </div>
 
@@ -67,6 +69,13 @@
     </div>
     <div class="prog hidden" id="topProg"><i id="topBar"></i></div>
     <div class="tlist" id="tlist"></div>
+  </section>
+
+  <section class="card hidden" id="favBox">
+    <div class="top-head">
+      <div class="grow"><b>Server favorit</b><div class="muted small" id="favInfo"></div></div>
+    </div>
+    <div class="tlist" id="flist"></div>
   </section>
 
   <section class="card hidden" id="countryBox">

@@ -4,7 +4,7 @@
 #ifndef VARIANT
   #define VARIANT "win10"
 #endif
-#define AppVer "1.2.14"
+#define AppVer "1.2.15"
 #define Src "dist\" + VARIANT + "\SaveAll Desktop"
 
 [Setup]
@@ -45,6 +45,17 @@ Name: "id"; MessagesFile: "compiler:Languages\Indonesian.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "magnet"; Description: "Buka link magnet: dengan SaveAll Desktop / Open magnet: links with SaveAll Desktop"; Flags: unchecked
+
+[InstallDelete]
+; Sisa versi lama di folder aplikasi: GrabAll (nama lama SaveAll) dan salinan add-on lama.
+; extension & addons dikosongkan dulu supaya file yang sudah tidak dipakai tidak tertinggal.
+Type: filesandordirs; Name: "{app}\GrabAll"
+Type: filesandordirs; Name: "{app}\ReachAll"
+Type: filesandordirs; Name: "{app}\ShieldAll"
+Type: filesandordirs; Name: "{app}\TanpaIklan"
+Type: filesandordirs; Name: "{app}\LintasVPN"
+Type: filesandordirs; Name: "{app}\extension"
+Type: filesandordirs; Name: "{app}\addons"
 
 [Files]
 Source: "{#Src}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

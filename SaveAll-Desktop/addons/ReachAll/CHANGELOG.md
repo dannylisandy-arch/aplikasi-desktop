@@ -1,5 +1,12 @@
 # Changelog ReachAll
 
+## v1.5.0 - 2026-11-30
+- Baru: tab "★ Favorit". Server yang jalan lancar bisa disimpan: saat tersambung, ketuk bintang (☆) di kartu server (maks 20 server).
+- Saat menyambung, sambung ulang, atau saat server mati, server favorit diuji dulu (sekaligus, ±7 detik). Bila ada yang hidup langsung tersambung tanpa mencari dari awal; bila semuanya mati, ReachAll mencari server baru seperti biasa.
+- Di mode Semua negara dan 8 Terbaik, hanya favorit dari negara yang dipilih yang dicoba dulu.
+- Di tab Favorit: klik server untuk menyambung, X untuk menghapus. Server yang 3 kali berturut-turut gagal ditandai "sering gagal" dan ditaruh di bawah.
+- Keamanan: tidak ada izin baru dan tidak ada koneksi baru. Favorit hanya disimpan di browser ini; data favorit diperiksa ulang setiap dibaca.
+
 ## v1.4.8 - 2026-11-28
 - Tampilan popup dirombak: semua muat dalam satu layar (360 x 600), tidak ada lagi bagian yang tertutup atau terpotong. Judul, tombol sambung, kartu server dan credit selalu kelihatan; popup tidak bisa tergulir sendiri lagi.
 - Tombol sambung dan status kini sejajar dan lebih ringkas. Daftar Semua negara & 8 Terbaik mengisi sisa tinggi dan bergulir di dalam kotaknya sendiri.
