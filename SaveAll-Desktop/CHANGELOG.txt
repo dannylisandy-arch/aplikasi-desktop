@@ -1,6 +1,15 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.14 (2026-12-02)
+- Extension SaveAll yang dibawa diperbarui ke v2.23.0: video di Lulustream (dan situs serupa
+  dengan JW Player / Video.js, mis. Filemoon, Streamwish, Vidhide) kini terbaca. Bila yt-dlp tidak
+  mengenali halamannya, SaveAll membaca alamat video langsung dari pemutar di halaman, lalu pilihan
+  kualitas dan tombol Unduh tampil seperti biasa (hasil MP4).
+- Tombol Download di atas video juga bekerja di situs seperti itu tanpa "Tangkap stream".
+- Setelah update: buka chrome://extensions (atau opera:// / edge://) lalu klik ikon reload pada
+  kotak SaveAll, pastikan popup tertulis v2.23.0.
+
 v1.2.13 (2026-12-01)
 - Baru: SaveAll Desktop membawa tiga add-on sekaligus: SaveAll, ShieldAll 1.5.3 (blokir iklan,
   pelacak, phishing & virus) dan ReachAll 1.4.8 (proxy gratis per negara).
