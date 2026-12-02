@@ -1089,20 +1089,19 @@ namespace SaveAllDesktop
                 "Sekali saja di Chrome / Edge / Opera / Brave / Vivaldi:\n" +
                 "  - Nyalakan \"Developer mode\" di halaman extension (pojok kanan atas).\n" +
                 "  - Klik Remove pada add-on lama: GrabAll (nama lama SaveAll), dan SaveAll / ShieldAll / ReachAll dari folder lain.\n" +
-                "  - Folder yang dipilih: " + Addons.Folder + "\\SaveAll, \\ShieldAll, \\ReachAll (bukan folder di Program Files).\n" +
+                "  - Folder yang dipilih: " + Addons.Folder + "\\SaveAll, \\ShieldAll, \\ReachAll (masuk ke foldernya, lalu Select Folder).\n" +
                 "  - Setelah semua terpasang, tutup browser sampai benar-benar keluar lalu buka lagi.\n" +
                 "Update berikutnya otomatis: buka SaveAll Desktop versi baru, lalu tutup & buka lagi browser.",
                 "Once in Chrome / Edge / Opera / Brave / Vivaldi:\n" +
                 "  - Turn on \"Developer mode\" on the extensions page (top right).\n" +
                 "  - Remove old add-ons: GrabAll (SaveAll's old name), and SaveAll / ShieldAll / ReachAll from other folders.\n" +
-                "  - Folders to pick: " + Addons.Folder + "\\SaveAll, \\ShieldAll, \\ReachAll (not the Program Files folder).\n" +
+                "  - Folders to pick: " + Addons.Folder + "\\SaveAll, \\ShieldAll, \\ReachAll (open the folder, then Select Folder).\n" +
                 "  - When all are installed, close the browser completely and open it again.\n" +
                 "Later updates are automatic: open the new SaveAll Desktop, then close & reopen the browser."), 16, y, 640, 120);
             how.Tag = null;
             Button folder = Btn(L.T("Buka folder add-on", "Open add-on folder"), 16, ClientSize.Height - 44, 170, false);
             folder.Click += delegate
             {
-                Addons.SyncInstalled(true);
                 try { Clipboard.SetText(Addons.Folder); } catch (Exception) { }
                 try { Process.Start("explorer.exe", "\"" + Addons.Folder + "\""); } catch (Exception) { }
             };

@@ -3,6 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "ShieldAll",
   "version": "1.5.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsglwAHgs26fwhC0wvAjFNjkOnAUg5shppCBUqdoQ3TOxjh9h+rm0wCpdqyWektQ1mdwwgItwWa0gWmy5kbVmPD8BLWQvsNk1ayg+qOED0JMDyCPV0JDaJmCQR0Y6MnfZSheqsI8hiAlWV7nKFVzxca3Jlum8fdO4E/OMcyY0hMI/W32xBYkWtzNzIvhZ9xKXJHIe0UT+ovEKUFyOKMEpttj3LAPh5YeL8Gg7/KdDsxm9bfiQRNMSosMjfeTGPkhd7GDp3KiLQaTGtTs44D54TQIsx9jyCv75Wmmk2T0lquw/OM8PVOpn7k/mRu/mTD7Ddoy6CjcvUSxyZVFwYZaotwIDAQAB",
   "author": "Danny Lisandy",
   "description": "__MSG_extDesc__",
   "icons": {

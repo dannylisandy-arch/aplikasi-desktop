@@ -3,6 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "ReachAll",
   "version": "1.5.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8XME3imxqPTl1FX4g6ZhD3KK13xU4DTdb0165aw7HTrlmLPRzKYct/UHyDv7VzKZyMT8YK/xOS+ytQm1a2TTo40tw4y5dBs3OyYcN24pfjnFduDUjdtronSdUtxE7OUy4WOa9wbWUNaCdFXcVbnqjEcODaBgvDMTSoWjarbQ3HSZ4gU984hO+Q9QfgUJ0Eo9iOblJU+M2mGT8Uo8yQpU9+e5f3ENb0FfVy1uS9VDJRINc1FuXDFkLdrsC7aHp/aNdRtuamPBeROUUECg1CRyQrFDom2SxR75tm1uJAfXTqDBOixczuNzpDUkWoH/ifrrF6AXryTM6kVOliGNcOyk4QIDAQAB",
   "description": "__MSG_extDesc__",
   "icons": {
     "16": "icons/16.png",

@@ -44,8 +44,10 @@ for %%V in (win10 win7) do (
     copy /y CHANGELOG.txt "!D!\" >nul
     copy /y LICENSE.txt "!D!\" >nul
     xcopy /e /i /q /y demo "!D!\demo" >nul
-    xcopy /e /i /q /y extension "!D!\extension" >nul
-    xcopy /e /i /q /y addons "!D!\addons" >nul
+    rem Add-on browser: satu folder per add-on langsung di folder aplikasi (pilih di "Load unpacked")
+    xcopy /e /i /q /y extension "!D!\SaveAll" >nul
+    xcopy /e /i /q /y addons\ShieldAll "!D!\ShieldAll" >nul
+    xcopy /e /i /q /y addons\ReachAll "!D!\ReachAll" >nul
     copy /y engine\graball_host.py "!D!\engine\" >nul
     copy /y engine\paket.py "!D!\engine\" >nul
     xcopy /e /i /q /y "komponen\%%V\python" "!D!\engine\python" >nul

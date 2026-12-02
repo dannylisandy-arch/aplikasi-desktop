@@ -12,8 +12,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Danny Lisandy")]
 [assembly: AssemblyProduct("SaveAll Desktop")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Danny Lisandy. Credit to Danny Lisandy.")]
-[assembly: AssemblyVersion("1.2.15.0")]
-[assembly: AssemblyFileVersion("1.2.15.0")]
+[assembly: AssemblyVersion("1.2.16.0")]
+[assembly: AssemblyFileVersion("1.2.16.0")]
 
 namespace SaveAllDesktop
 {
@@ -31,7 +31,7 @@ namespace SaveAllDesktop
             {
                 string err;
                 bool ok = NativeHost.Register(out err);
-                try { Addons.SyncInstalled(true); } catch (Exception) { }   // siapkan folder add-on (Ekstensi\SaveAll, ShieldAll, ReachAll)
+                try { Addons.SyncInstalled(true); } catch (Exception) { }   // perbarui salinan add-on lama di %LOCALAPPDATA%\Ekstensi
                 return ok ? 0 : 1;
             }
             if (args.Length > 0 && args[0] == "--unregister")

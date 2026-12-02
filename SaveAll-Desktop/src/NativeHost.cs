@@ -175,10 +175,10 @@ namespace SaveAllDesktop
             list.Add(b);
         }
 
-        // Folder extension (Chrome/Opera/Edge) yang dibawa installer
+        // Folder extension SaveAll (Chrome/Opera/Edge) yang dibawa installer: <folder aplikasi>\SaveAll
         public static string ExtensionDir
         {
-            get { return Path.Combine(Paths.AppDir, "extension"); }
+            get { return Path.Combine(Paths.AppDir, "SaveAll"); }
         }
     }
 
@@ -204,36 +204,36 @@ namespace SaveAllDesktop
             get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Ekstensi"); }
         }
 
-        // Folder add-on untuk "Load unpacked", satu folder bernama jelas per add-on:
-        //   %LOCALAPPDATA%\Ekstensi\SaveAll, \ShieldAll, \ReachAll
-        // (di luar Program Files, karena ShieldAll perlu menulis indeks aturan blokir di foldernya).
-        // Folder lama (Program Files\SaveAll Desktop\extension, Ekstensi\TanpaIklan, Ekstensi\LintasVPN) tetap
-        // diperbarui bila sudah ada, jadi add-on yang terlanjur dipasang dari sana tidak tertinggal versinya.
+        // Folder add-on untuk "Load unpacked": langsung di folder aplikasi, satu folder bernama jelas per add-on:
+        //   C:\Program Files (x86)\SaveAll Desktop\SaveAll, \ShieldAll, \ReachAll
+        // Installer memberi izin tulis ke folder ini (ShieldAll perlu menulis indeks aturan blokir di foldernya).
+        // Folder lama di %LOCALAPPDATA%\Ekstensi (SaveAll/ShieldAll/ReachAll dari 1.2.15, TanpaIklan, LintasVPN)
+        // tetap diperbarui bila sudah ada, jadi add-on yang terlanjur dipasang dari sana tidak tertinggal versinya.
         public static string Folder
         {
-            get { return Base; }
+            get { return Paths.AppDir; }
         }
 
         public static List<AddonInfo> All()
         {
             List<AddonInfo> l = new List<AddonInfo>();
-            string src = Path.Combine(Paths.AppDir, "addons");
             AddonInfo a = new AddonInfo();
-            a.Name = "SaveAll"; a.Copy = true;
+            a.Name = "SaveAll"; a.Copy = false;
             a.Desc = L.T("Tombol Download di atas video & gambar, kirim unduhan ke SaveAll Desktop", "Download button on videos & images, sends downloads to SaveAll Desktop");
-            a.Src = Browsers.ExtensionDir; a.Dest = Path.Combine(Base, "SaveAll");
+            a.Src = Browsers.ExtensionDir; a.Dest = a.Src;
+            a.Legacy = new string[] { Path.Combine(Base, "SaveAll") };
             l.Add(a);
             a = new AddonInfo();
-            a.Name = "ShieldAll"; a.Copy = true;
+            a.Name = "ShieldAll"; a.Copy = false;
             a.Desc = L.T("Blokir iklan, pelacak, iklan YouTube, situs phishing & virus", "Blocks ads, trackers, YouTube ads, phishing & virus sites");
-            a.Src = Path.Combine(src, "ShieldAll"); a.Dest = Path.Combine(Base, "ShieldAll");
-            a.Legacy = new string[] { Path.Combine(Base, "TanpaIklan") };
+            a.Src = Path.Combine(Paths.AppDir, "ShieldAll"); a.Dest = a.Src;
+            a.Legacy = new string[] { Path.Combine(Base, "ShieldAll"), Path.Combine(Base, "TanpaIklan") };
             l.Add(a);
             a = new AddonInfo();
-            a.Name = "ReachAll"; a.Copy = true;
+            a.Name = "ReachAll"; a.Copy = false;
             a.Desc = L.T("Proxy gratis per negara (otomatis tercepat atau pilih sendiri)", "Free proxy per country (fastest automatically or pick one)");
-            a.Src = Path.Combine(src, "ReachAll"); a.Dest = Path.Combine(Base, "ReachAll");
-            a.Legacy = new string[] { Path.Combine(Base, "LintasVPN") };
+            a.Src = Path.Combine(Paths.AppDir, "ReachAll"); a.Dest = a.Src;
+            a.Legacy = new string[] { Path.Combine(Base, "ReachAll"), Path.Combine(Base, "LintasVPN") };
             l.Add(a);
             return l;
         }
@@ -255,11 +255,16 @@ namespace SaveAllDesktop
         public static bool Sync(AddonInfo a, bool create, out string err)
         {
             err = "";
-            if (!a.Copy) return File.Exists(Path.Combine(a.Src, "manifest.json"));
             foreach (string old in a.Legacy)
             {
                 string e2;
                 try { if (ReadVersion(old).Length > 0) SyncDir(a.Src, old, false, out e2); } catch (Exception) { }
+            }
+            if (!a.Copy)
+            {
+                if (File.Exists(Path.Combine(a.Src, "manifest.json"))) return true;
+                err = L.T("File add-on tidak ditemukan di folder SaveAll Desktop. Pasang ulang SaveAll Desktop.", "Add-on files not found in the SaveAll Desktop folder. Reinstall SaveAll Desktop.");
+                return false;
             }
             return SyncDir(a.Src, a.Dest, create, out err);
         }
@@ -300,8 +305,7 @@ namespace SaveAllDesktop
             }
         }
 
-        // Dipanggil saat SaveAll Desktop dibuka: add-on yang sudah terpasang ikut diperbarui.
-        // all=true (installer): semua folder add-on langsung disiapkan, supaya siap dipilih di "Load unpacked".
+        // Dipanggil saat SaveAll Desktop dibuka (dan oleh installer): salinan add-on lama ikut diperbarui.
         public static void SyncInstalled(bool all)
         {
             foreach (AddonInfo a in All())
@@ -309,30 +313,11 @@ namespace SaveAllDesktop
                 string e;
                 try { Sync(a, all, out e); } catch (Exception) { }
             }
-            if (all) WriteReadme();
         }
 
         public static void SyncInstalled()
         {
             SyncInstalled(false);
-        }
-
-        // Petunjuk singkat di folder Ekstensi
-        static void WriteReadme()
-        {
-            try
-            {
-                string t = "\uFEFFADD-ON BROWSER DARI SAVEALL DESKTOP - Credit to Danny Lisandy\r\n\r\n" +
-                    "Di Chrome / Edge / Opera / Brave: halaman extension > Developer mode > Load unpacked,\r\n" +
-                    "lalu pilih SATU folder di bawah ini untuk tiap add-on:\r\n\r\n" +
-                    "  SaveAll    -> " + Path.Combine(Base, "SaveAll") + "\r\n" +
-                    "  ShieldAll  -> " + Path.Combine(Base, "ShieldAll") + "\r\n" +
-                    "  ReachAll   -> " + Path.Combine(Base, "ReachAll") + "\r\n\r\n" +
-                    "Hapus dulu (Remove) add-on lama bernama GrabAll, atau SaveAll / ShieldAll / ReachAll yang dipasang\r\n" +
-                    "dari folder lain. Folder ini diperbarui otomatis setiap SaveAll Desktop di-update.\r\n";
-                File.WriteAllText(Path.Combine(Base, "BACA-SAYA.txt"), t, new System.Text.UTF8Encoding(false));
-            }
-            catch (Exception) { }
         }
     }
 }
