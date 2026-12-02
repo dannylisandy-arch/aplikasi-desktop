@@ -4,7 +4,7 @@
 #ifndef VARIANT
   #define VARIANT "win10"
 #endif
-#define AppVer "1.2.15"
+#define AppVer "1.2.16"
 #define Src "dist\" + VARIANT + "\SaveAll Desktop"
 
 [Setup]
@@ -56,6 +56,13 @@ Type: filesandordirs; Name: "{app}\TanpaIklan"
 Type: filesandordirs; Name: "{app}\LintasVPN"
 Type: filesandordirs; Name: "{app}\extension"
 Type: filesandordirs; Name: "{app}\addons"
+Type: filesandordirs; Name: "{app}\SaveAll"
+
+[Dirs]
+; Browser menulis data kecil ke folder add-on (ShieldAll: indeks aturan blokir), jadi pengguna boleh menulis di sini.
+Name: "{app}\SaveAll"; Permissions: users-modify
+Name: "{app}\ShieldAll"; Permissions: users-modify
+Name: "{app}\ReachAll"; Permissions: users-modify
 
 [Files]
 Source: "{#Src}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

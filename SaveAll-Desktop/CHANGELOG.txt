@@ -1,6 +1,13 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.16 (2026-12-02)
+- Lebih sederhana: ketiga add-on kini ada langsung di folder instalasi, satu folder per add-on:
+  C:\Program Files (x86)\SaveAll Desktop\SaveAll, \ShieldAll dan \ReachAll. Pilih folder ini di
+  "Load unpacked" (folder extension dan addons lama dihapus).
+- Folder add-on boleh ditulisi browser (perlu untuk ShieldAll), jadi tidak perlu lagi folder di
+  %LOCALAPPDATA%. Salinan lama di sana tetap diperbarui bila masih dipakai.
+
 v1.2.15 (2026-12-02)
 - Folder add-on dirapikan: satu folder bernama jelas untuk tiap add-on, langsung disiapkan installer:
   %LOCALAPPDATA%\Ekstensi\SaveAll, \ShieldAll dan \ReachAll (plus BACA-SAYA.txt). Panduan "Extension

@@ -1,4 +1,4 @@
-﻿SaveAll Desktop v1.2.15
+﻿SaveAll Desktop v1.2.16
 Credit to Danny Lisandy
 ======================================================================
 
@@ -9,8 +9,8 @@ ffmpeg, aria2 (torrent) dan Deno. Tidak perlu memasang apa pun terpisah,
 dan helper\install.bat dari extension SaveAll TIDAK perlu lagi.
 
 Ada 2 versi installer:
-  SaveAll-Desktop-Setup-v1.2.15-win10.exe  Windows 10 / 11 (64-bit), LENGKAP
-  SaveAll-Desktop-Setup-v1.2.15-win7.exe   Windows 7 SP1 / 8 / 8.1, TERBATAS
+  SaveAll-Desktop-Setup-v1.2.16-win10.exe  Windows 10 / 11 (64-bit), LENGKAP
+  SaveAll-Desktop-Setup-v1.2.16-win7.exe   Windows 7 SP1 / 8 / 8.1, TERBATAS
                                           (32 & 64-bit)
 
 Perbedaan versi Windows 7 (terbatas):
@@ -59,8 +59,8 @@ LANGKAH MEMBUAT INSTALLER
          (keduanya juga bisa dipakai sebagai versi portable, lihat di bawah).
   4. Klik dua kali 3-BUAT-INSTALLER.bat
        - Hasilnya di folder installer-output:
-             SaveAll-Desktop-Setup-v1.2.15-win10.exe
-             SaveAll-Desktop-Setup-v1.2.15-win7.exe
+             SaveAll-Desktop-Setup-v1.2.16-win10.exe
+             SaveAll-Desktop-Setup-v1.2.16-win7.exe
   Memperbarui ke versi baru: ekstrak ZIP di atas folder lama dan pilih
   "Replace the files in the destination" (JANGAN "Keep both"/"simpan
   keduanya"), atau ekstrak ke folder baru.
@@ -73,8 +73,8 @@ LANGKAH MEMBUAT INSTALLER
 
 CARA PASANG (di komputer pengguna)
 ----------------------------------
-  1. Windows 10/11: jalankan SaveAll-Desktop-Setup-v1.2.15-win10.exe
-     Windows 7/8:   jalankan SaveAll-Desktop-Setup-v1.2.15-win7.exe
+  1. Windows 10/11: jalankan SaveAll-Desktop-Setup-v1.2.16-win10.exe
+     Windows 7/8:   jalankan SaveAll-Desktop-Setup-v1.2.16-win7.exe
      (bila muncul "Windows protected your PC": More info -> Run anyway)
   2. Ikuti langkahnya (Next -> Install). Versi Windows 7 otomatis memasang
      .NET Framework 4.8 dan Visual C++ Runtime bila belum ada; bisa jadi
@@ -163,15 +163,15 @@ ADD-ON BROWSER: SAVEALL + SHIELDALL + REACHALL (mulai v1.2.13)
   Browser tidak mengizinkan program memasang add-on sendiri, jadi "Load
   unpacked" tetap dilakukan sekali untuk tiap add-on; SaveAll Desktop
   memandu dan menyalin alamatnya.
-  Lokasi folder (mulai v1.2.15, disiapkan installer, satu folder per
-  add-on, pilih folder ini di "Load unpacked"):
-    SaveAll   : %LOCALAPPDATA%\Ekstensi\SaveAll
-    ShieldAll : %LOCALAPPDATA%\Ekstensi\ShieldAll
-    ReachAll  : %LOCALAPPDATA%\Ekstensi\ReachAll
-  Jangan pilih folder di C:\Program Files (x86)\SaveAll Desktop. Add-on
-  lama bernama GrabAll (nama lama SaveAll) di-Remove dulu.
-  Folder lama (extension di folder aplikasi, Ekstensi\TanpaIklan,
-  Ekstensi\LintasVPN) tetap diperbarui bila masih dipakai.
+  Lokasi folder (mulai v1.2.16, langsung di folder instalasi, pilih
+  folder ini di "Load unpacked"):
+    SaveAll   : C:\Program Files (x86)\SaveAll Desktop\SaveAll
+    ShieldAll : C:\Program Files (x86)\SaveAll Desktop\ShieldAll
+    ReachAll  : C:\Program Files (x86)\SaveAll Desktop\ReachAll
+  Masuk ke folder add-on-nya (isinya manifest.json, icons, dll.), lalu
+  klik "Select Folder". Add-on lama bernama GrabAll di-Remove dulu.
+  Salinan lama di %LOCALAPPDATA%\Ekstensi tetap diperbarui bila masih
+  dipakai.
   Update: setiap SaveAll Desktop versi baru dibuka, add-on yang sudah
   terpasang ikut diperbarui. Tutup & buka lagi browsernya.
   Firefox: halaman "Danny Lisandy Add-ons" di Firefox Add-ons terbuka,
@@ -198,7 +198,7 @@ EXTENSION SAVEALL DI BROWSER
 ----------------------------
   Browser tidak mengizinkan program memasang extension sendiri, jadi
   extension dipasang sekali di tiap browser. Folder extension sudah ikut
-  terpasang (C:\Program Files (x86)\SaveAll Desktop\extension).
+  terpasang (C:\Program Files (x86)\SaveAll Desktop\SaveAll).
   Saat SaveAll Desktop pertama kali dibuka muncul jendela "Pasang extension
   browser" (bisa dibuka lagi lewat tombol Extension browser di atas):
     - Firefox  : klik Pasang -> halaman SaveAll di Firefox Add-ons terbuka
@@ -234,7 +234,7 @@ EXTENSION SAVEALL DI BROWSER
   dipasang bila SaveAll Desktop ada.
   Extension SaveAll harus versi 2.22.0 ke atas (versi 2.21.x belum bisa
   mengirim unduhan ke SaveAll Desktop). Pakai extension dari folder
-  C:\Program Files (x86)\SaveAll Desktop\extension (tombol Extension browser).
+  C:\Program Files (x86)\SaveAll Desktop\SaveAll (tombol Extension browser).
 
   KIRIM UNDUHAN KE SAVEALL DESKTOP (seperti IDM) - baru di v1.1.0
   Dengan extension SaveAll 2.22.0 ke atas, setiap klik Download di
