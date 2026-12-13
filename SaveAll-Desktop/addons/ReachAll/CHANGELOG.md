@@ -1,5 +1,11 @@
 # Changelog ReachAll
 
+## v1.5.2 - 2026-12-13
+- Baru: pengecualian situs langsung dari popup. Di bawah pilihan negara tampil situs yang sedang dibuka dan tombol "Tanpa VPN": ketuk, maka situs itu selalu memakai koneksi asli walau ReachAll menyala. Ketuk "Pakai VPN" untuk membatalkan.
+- alldebrid.com (juga alldebrid.fr dan debrid.it) kini otomatis tanpa VPN, supaya AllDebrid tidak terus meminta konfirmasi lokasi/IP baru. Pengaturan lama tetap; situs ini hanya ditambahkan sekali (bila dihapus, tidak ditambahkan lagi).
+- Daftar pengecualian bisa diubah di ⚙ Pengaturan dan ikut tersimpan di Ekspor/Impor cadangan. Cadangan dari versi lama yang diimpor tetap mendapat alldebrid.com.
+- Izin baru: activeTab (hanya untuk membaca alamat tab yang sedang dibuka saat popup diklik; tidak ada peringatan izin).
+
 ## v1.5.1 - 2026-12-02
 - Baru: cadangan pengaturan & favorit. Di ⚙ Pengaturan ada tombol "Ekspor ke file" dan "Impor dari file". Favorit dari file digabung dengan favorit yang sudah ada.
 - File cadangan disimpan ke folder Downloads. Saat impor, hanya isi yang valid yang dipakai.

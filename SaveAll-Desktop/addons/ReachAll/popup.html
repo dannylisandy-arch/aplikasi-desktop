@@ -83,6 +83,11 @@
     <div class="clist" id="clist"></div>
   </section>
 
+  <section class="site hidden" id="siteBar">
+    <div class="grow"><b id="siteHost" class="no-tr"></b><div class="muted small" id="siteTxt"></div></div>
+    <button class="btn ghost sm" id="btnSite"></button>
+  </section>
+
   <div class="warn">&#9888; Server gratis publik: jangan untuk login penting. Bank &amp; e-wallet otomatis tanpa VPN.</div>
 
   <section id="settings" class="card hidden">
@@ -91,7 +96,7 @@
     <label class="tog"><input type="checkbox" id="optKill"> <span>Kill switch: blokir internet bila server mati</span></label>
     <label class="tog"><input type="checkbox" id="optApp"> <span>Aplikasi web (Firebase, Google login, Cloudflare Pages) selalu tanpa VPN</span></label>
     <label class="tog"><input type="checkbox" id="optGoogle"> <span>YouTube &amp; Google tanpa VPN (mencegah captcha "unusual traffic")</span></label>
-    <label for="bypass" class="lbl">Situs langsung tanpa VPN (satu domain per baris)</label>
+    <label for="bypass" class="lbl">Pengecualian situs: selalu pakai koneksi asli (satu domain per baris)</label>
     <textarea id="bypass" rows="6" spellcheck="false"></textarea>
     <button class="btn" id="btnSave">Simpan</button>
     <label class="lbl">Cadangan pengaturan &amp; favorit</label>
