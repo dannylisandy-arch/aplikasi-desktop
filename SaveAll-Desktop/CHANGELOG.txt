@@ -1,6 +1,11 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.20 (2026-12-17)
+- Add-on SaveAll 2.23.2: FileMoon tidak lagi mengunduh iklan. Alamat video asli dibaca dari atribut
+  pemutar (data-hls-url) dan diutamakan di atas video lain di halaman.
+- Lokasi & ID add-on tidak berubah; update menimpa isi folder di tempat, pengaturan tetap.
+
 v1.2.19 (2026-12-17)
 - Add-on SaveAll 2.23.1: video FileMoon (dan situs serupa) kini terunduh video aslinya, bukan video
   pratinjau. Bila yt-dlp hanya menemukan "HTML5MediaEmbed", SaveAll memakai alamat video dari pemutar

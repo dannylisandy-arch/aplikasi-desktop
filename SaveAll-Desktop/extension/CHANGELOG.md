@@ -1,5 +1,10 @@
 # Changelog SaveAll (dulu GrabAll / VidGrab)
 
+## v2.23.2 - 2026-12-17
+- Perbaikan FileMoon (lanjutan): yang terunduh sebelumnya masih iklan. FileMoon versi baru menyimpan alamat videonya di atribut pemutar (data-hls-url), bukan di JW Player. SaveAll kini membaca atribut itu, mengutamakannya di atas video lain di halaman (iklan), lalu mengunduh video aslinya sebagai MP4.
+- Tombol Download di atas video juga memakai alamat dari atribut tersebut.
+- Helper tidak berubah (tetap v2.10.2 ke atas).
+
 ## v2.23.1 - 2026-12-17
 - Perbaikan: video FileMoon (dan situs serupa) kini yang terunduh adalah video aslinya. Sebelumnya yt-dlp hanya menemukan video pratinjau di halaman (terlihat sebagai "HTML5MediaEmbed"), padahal video aslinya diputar JW Player di dalam iframe. Kini SaveAll membaca alamat video dari pemutar itu dan mengunduhnya sebagai MP4.
 - Bila pemutarnya baru siap setelah popup dibuka, SaveAll membacanya lagi saat tombol Unduh diklik.
