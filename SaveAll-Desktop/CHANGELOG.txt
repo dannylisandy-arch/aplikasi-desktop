@@ -1,6 +1,12 @@
 ﻿SaveAll Desktop - Changelog
 Credit to Danny Lisandy
 
+v1.2.19 (2026-12-17)
+- Add-on SaveAll 2.23.1: video FileMoon (dan situs serupa) kini terunduh video aslinya, bukan video
+  pratinjau. Bila yt-dlp hanya menemukan "HTML5MediaEmbed", SaveAll memakai alamat video dari pemutar
+  JW Player di halaman (hasil MP4).
+- Lokasi & ID add-on tidak berubah; update menimpa isi folder di tempat, pengaturan tetap.
+
 v1.2.18 (2026-12-02)
 - Perbaikan: video yang di browser bisa diputar tapi gagal diunduh dengan "server menolak (403)".
   Banyak server video (mis. LuluStream) menolak program yang bukan browser dari sidik koneksinya.
