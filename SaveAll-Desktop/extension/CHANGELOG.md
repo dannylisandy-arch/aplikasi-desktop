@@ -1,5 +1,10 @@
 # Changelog SaveAll (dulu GrabAll / VidGrab)
 
+## v2.23.1 - 2026-12-17
+- Perbaikan: video FileMoon (dan situs serupa) kini yang terunduh adalah video aslinya. Sebelumnya yt-dlp hanya menemukan video pratinjau di halaman (terlihat sebagai "HTML5MediaEmbed"), padahal video aslinya diputar JW Player di dalam iframe. Kini SaveAll membaca alamat video dari pemutar itu dan mengunduhnya sebagai MP4.
+- Bila pemutarnya baru siap setelah popup dibuka, SaveAll membacanya lagi saat tombol Unduh diklik.
+- Helper tidak berubah (tetap v2.10.2 ke atas).
+
 ## v2.23.0 - 2026-12-02
 - Perbaikan: video di Lulustream (dan situs serupa yang memakai JW Player / Video.js, mis. Filemoon, Streamwish, Vidhide) kini terbaca. Bila yt-dlp tidak mengenali halamannya, SaveAll membaca alamat video langsung dari pemutar di halaman, lalu pilihan kualitas dan tombol Unduh tampil seperti biasa (hasil MP4).
 - Tombol Download di atas video juga bekerja di situs seperti itu, tanpa harus menyalakan "Tangkap stream" lebih dulu.
