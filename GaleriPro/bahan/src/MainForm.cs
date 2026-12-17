@@ -853,13 +853,13 @@ namespace GaleriPro
         bool thumbWorking;
         const int ThumbQueueMax = 120;
 
-        void RequestThumb(string path)
+        void RequestThumb(string file)
         {
-            if (thumbIndex.ContainsKey(path) || thumbRequested.Contains(path)) return;
-            thumbRequested.Add(path);
+            if (thumbIndex.ContainsKey(file) || thumbRequested.Contains(file)) return;
+            thumbRequested.Add(file);
             lock (thumbLock)
             {
-                thumbQueue.Add(path);
+                thumbQueue.Add(file);
                 // item yang sudah lewat (digulir cepat) dibuang; diminta lagi bila tampil kembali
                 while (thumbQueue.Count > ThumbQueueMax) { thumbRequested.Remove(thumbQueue[0]); thumbQueue.RemoveAt(0); }
                 if (thumbWorking) return;
