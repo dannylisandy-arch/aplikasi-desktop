@@ -11,20 +11,24 @@ using System.Windows.Forms;
 [assembly: AssemblyCopyright("Credit to Danny Lisandy")]
 // Diperlakukan sebagai aplikasi .NET 4.8: TLS 1.2/1.3 & enkripsi kuat aktif otomatis
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
-[assembly: AssemblyVersion("1.2.3.0")]
-[assembly: AssemblyFileVersion("1.2.3.0")]
+[assembly: AssemblyVersion("1.2.4.0")]
+[assembly: AssemblyFileVersion("1.2.4.0")]
 
 namespace GaleriPro
 {
     static class AppInfo
     {
         public const string Name = "GaleriPro";
-        public const string Version = "1.2.3";
+        public const string Version = "1.2.4";
         public const string Credit = "Credit to Danny Lisandy";
         public static string Title { get { return Name + " v" + Version; } }
         public static string ExeDir { get { return Path.GetDirectoryName(Application.ExecutablePath); } }
 
         public const string Changelog =
+            "v1.2.4 (17-12-2026)\r\n" +
+            "- PERBAIKAN: GaleriPro tidak lagi macet (hang) saat membuka foto di folder yang berisi banyak gambar.\r\n" +
+            "  Dulu seluruh gambar di folder dibaca sekaligus; sekarang hanya foto yang dibuka + thumbnail yang tampil di layar.\r\n" +
+            "  Thumbnail lain dibaca saat digulir. Di viewer, foto yang dibuka tampil dulu baru filmstrip dimuat.\r\n\r\n" +
             "v1.2.3 (30-11-2026)\r\n" +
             "- PERBAIKAN: foto dari Windows Explorer tidak lagi membuka 2 jendela (satu hitam kosong); foto langsung tampil di satu jendela viewer.\r\n" +
             "  Klik foto lain saat GaleriPro terbuka = tampil di jendela yang sama.\r\n" +

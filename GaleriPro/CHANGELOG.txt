@@ -1,6 +1,12 @@
 GaleriPro - Changelog
 Credit to Danny Lisandy
 
+v1.2.4 (17-12-2026)
+- PERBAIKAN: GaleriPro tidak lagi macet (hang) saat membuka foto di folder yang berisi banyak gambar.
+  Dulu seluruh gambar di folder dibaca sekaligus untuk thumbnail; sekarang hanya foto yang dibuka
+  dan thumbnail yang tampil di layar. Thumbnail lain dibaca saat digulir.
+- Viewer: foto yang dibuka tampil lebih dulu, baru thumbnail filmstrip (hanya yang terlihat) dimuat.
+
 v1.2.3 (30-11-2026)
 - PERBAIKAN: membuka foto dari Windows Explorer tidak lagi memunculkan 2 jendela (satu hitam kosong) dan foto tidak tampil.
   Sekarang foto langsung tampil di satu jendela viewer; klik foto lain saat GaleriPro terbuka = tampil di jendela yang sama.

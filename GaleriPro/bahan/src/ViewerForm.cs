@@ -503,6 +503,7 @@ namespace GaleriPro
             path = files[index];
             LastPath = path;
             OverlaysDirty();
+            film.Paused = true;
             try { img = ImageUtil.Load(path, out hasAlpha); }
             catch (Exception ex) { loadError = "Tidak bisa membuka gambar:\r\n" + ex.Message; }
             fileMeta = "";
@@ -516,6 +517,10 @@ namespace GaleriPro
             UpdateTitle();
             film.SetCurrent(index);
             canvas.Invalidate();
+            // v1.2.4: foto yang dibuka digambar dulu, baru thumbnail filmstrip (hanya yang tampil) dimuat
+            try { if (canvas.IsHandleCreated) canvas.Update(); } catch { }
+            if (IsHandleCreated) BeginInvoke(new MethodInvoker(delegate { if (!IsDisposed) film.Paused = false; }));
+            else film.Paused = false;
         }
 
         void UpdateTitle()
@@ -2026,8 +2031,10 @@ namespace GaleriPro
             List<string> list = new List<string>();
             try
             {
-                foreach (string fp in Directory.GetFiles(Path.GetDirectoryName(file)))
-                    if (ImageUtil.IsImage(fp) && (File.GetAttributes(fp) & FileAttributes.Hidden) == 0) list.Add(fp);
+                // v1.2.4: hanya daftar NAMA file (untuk tombol berikut/sebelumnya); isi gambar tidak dibaca.
+                // Atribut ikut dari satu kali baca folder, tanpa membuka tiap file.
+                foreach (FileInfo fi in new DirectoryInfo(Path.GetDirectoryName(file)).GetFiles())
+                    if (ImageUtil.IsImage(fi.Name) && (fi.Attributes & FileAttributes.Hidden) == 0) list.Add(fi.FullName);
             }
             catch { }
             list.Sort(delegate(string a, string b) { return ImageUtil.NaturalCompare(Path.GetFileName(a), Path.GetFileName(b)); });
