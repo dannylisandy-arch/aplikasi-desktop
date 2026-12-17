@@ -1,7 +1,7 @@
-; GaleriPro v1.2.3 - Inno Setup 6 script
+; GaleriPro v1.2.4 - Inno Setup 6 script
 ; Credit to Danny Lisandy
 #define AppName "GaleriPro"
-#define AppVersion "1.2.3"
+#define AppVersion "1.2.4"
 #define AppExe "GaleriPro.exe"
 #define ProgId "GaleriPro.Gambar"
 #define NetFile "ndp48-x86-x64-allos-enu.exe"

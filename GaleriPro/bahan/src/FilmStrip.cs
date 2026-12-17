@@ -18,8 +18,15 @@ namespace GaleriPro
         const int TileW = 86, Thumb = 70, Pad = 8;
         Dictionary<string, Bitmap> cache = new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
         HashSet<string> requested = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        Queue<string> queue = new Queue<string>();
+        List<string> queue = new List<string>();
         bool working;
+        // v1.2.4: selama foto utama dimuat, thumbnail filmstrip ditahan dulu supaya foto yang dibuka tampil duluan
+        bool paused;
+        public bool Paused
+        {
+            get { return paused; }
+            set { if (paused == value) return; paused = value; if (!value) Invalidate(); }
+        }
         static readonly Color Back = Color.FromArgb(24, 25, 29);
 
         public FilmStrip(List<string> files)
@@ -81,7 +88,7 @@ namespace GaleriPro
                 else
                 {
                     using (SolidBrush ph = new SolidBrush(Color.FromArgb(36, 38, 43))) g.FillRectangle(ph, tile);
-                    Request(p);
+                    if (!paused) Request(p);
                 }
                 if (i != current)
                 {
@@ -109,7 +116,9 @@ namespace GaleriPro
             requested.Add(p);
             lock (queue)
             {
-                queue.Enqueue(p);
+                queue.Add(p);
+                // hanya yang tampil di layar: yang sudah lewat dibuang, diminta lagi bila tampil kembali
+                while (queue.Count > 40) { requested.Remove(queue[0]); queue.RemoveAt(0); }
                 if (working) return;
                 working = true;
             }
@@ -121,7 +130,8 @@ namespace GaleriPro
                     lock (queue)
                     {
                         if (queue.Count == 0) { working = false; return; }
-                        path = queue.Dequeue();
+                        path = queue[queue.Count - 1];
+                        queue.RemoveAt(queue.Count - 1);
                     }
                     Bitmap b = ImageUtil.MakeThumb(path, Thumb, Back);
                     if (IsDisposed) { if (b != null) b.Dispose(); return; }

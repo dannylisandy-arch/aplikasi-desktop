@@ -786,7 +786,6 @@ namespace GaleriPro
 
             lblCount.Text = fs.Count + " foto" + (filtering ? " (difilter dari " + files.Count + ")" : "") + (ds.Count > 0 && !filtering ? ", " + ds.Count + " folder" : "");
             UpdateSelStatus();
-            StartThumbLoader();
         }
 
         void UpdateRowMeta(string path)
@@ -816,6 +815,7 @@ namespace GaleriPro
         void ClearThumbs()
         {
             gen++;
+            ClearThumbQueue();
             CreateImageList();
         }
 
@@ -845,26 +845,53 @@ namespace GaleriPro
             ApplyFilter();
         }
 
-        void StartThumbLoader()
+        // v1.2.4: thumbnail hanya dibuat untuk item yang TAMPIL di layar (diminta dari OnDrawItem),
+        // bukan seluruh isi folder sekaligus. Folder berisi ratusan foto besar tidak lagi membuat jendela macet.
+        readonly object thumbLock = new object();
+        List<string> thumbQueue = new List<string>();
+        HashSet<string> thumbRequested = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        bool thumbWorking;
+        const int ThumbQueueMax = 120;
+
+        void RequestThumb(string file)
         {
-            int g = ++gen;
-            int size = thumbSize;
-            List<string> todo = new List<string>();
-            foreach (string p in shown) if (!thumbIndex.ContainsKey(p)) todo.Add(p);
-            if (todo.Count == 0) return;
+            if (thumbIndex.ContainsKey(file) || thumbRequested.Contains(file)) return;
+            thumbRequested.Add(file);
+            lock (thumbLock)
+            {
+                thumbQueue.Add(file);
+                // item yang sudah lewat (digulir cepat) dibuang; diminta lagi bila tampil kembali
+                while (thumbQueue.Count > ThumbQueueMax) { thumbRequested.Remove(thumbQueue[0]); thumbQueue.RemoveAt(0); }
+                if (thumbWorking) return;
+                thumbWorking = true;
+            }
             Color back = Theme.Back;
             Thread th = new Thread(delegate()
             {
-                foreach (string p in todo)
+                while (true)
                 {
-                    if (g != gen || IsDisposed) return;
-                    Bitmap b = ImageUtil.MakeThumb(p, size, back);
+                    string p;
+                    int cg, cs;
+                    lock (thumbLock)
+                    {
+                        if (thumbQueue.Count == 0 || IsDisposed) { thumbWorking = false; return; }
+                        // yang terakhir diminta = yang sedang dilihat, dikerjakan lebih dulu
+                        p = thumbQueue[thumbQueue.Count - 1];
+                        thumbQueue.RemoveAt(thumbQueue.Count - 1);
+                        cg = gen; cs = thumbSize;
+                    }
+                    Bitmap b = ImageUtil.MakeThumb(p, cs, back);
                     string path = p;
                     try
                     {
-                        BeginInvoke(new MethodInvoker(delegate { AddThumb(path, b, g); }));
+                        BeginInvoke(new MethodInvoker(delegate { AddThumb(path, b, cg); }));
                     }
-                    catch { if (b != null) b.Dispose(); return; }
+                    catch
+                    {
+                        if (b != null) b.Dispose();
+                        lock (thumbLock) thumbWorking = false;
+                        return;
+                    }
                 }
             });
             th.IsBackground = true;
@@ -872,9 +899,16 @@ namespace GaleriPro
             th.Start();
         }
 
+        void ClearThumbQueue()
+        {
+            lock (thumbLock) thumbQueue.Clear();
+            thumbRequested.Clear();
+        }
+
         void AddThumb(string path, Bitmap b, int g)
         {
             if (g != gen || IsDisposed) { if (b != null) b.Dispose(); return; }
+            thumbRequested.Remove(path);
             if (b == null) thumbIndex[path] = -2;
             else
             {
@@ -899,8 +933,8 @@ namespace GaleriPro
         public void InvalidateThumbs(IEnumerable<string> paths)
         {
             // GDI ImageList tidak bisa ganti satu gambar dgn mudah: hapus indeks, muat ulang (gambar lama tetap di list)
-            foreach (string p in paths) thumbIndex.Remove(p);
-            StartThumbLoader();
+            foreach (string p in paths) { thumbIndex.Remove(p); thumbRequested.Remove(p); }
+            list.Invalidate();
         }
 
         // ================== Gambar item ==================
@@ -928,7 +962,9 @@ namespace GaleriPro
                 else
                 {
                     using (SolidBrush b = new SolidBrush(Theme.Panel)) g.FillRectangle(b, img.X + 8, img.Y + 8, img.Width - 16, img.Height - 16);
-                    string msg = thumbIndex.ContainsKey(t.Path) ? "Tidak bisa dibaca" : "Memuat...";
+                    bool failed = thumbIndex.ContainsKey(t.Path);
+                    if (!failed) RequestThumb(t.Path);
+                    string msg = failed ? "Tidak bisa dibaca" : "Memuat...";
                     TextRenderer.DrawText(g, msg, list.Font, img, Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
                 }
                 MetaInfo m = Db.Get(t.Path);
