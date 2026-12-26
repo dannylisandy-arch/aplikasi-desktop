@@ -10,8 +10,8 @@
     <AssemblyTitle>PDF Studio</AssemblyTitle>
     <Company>Danny Lisandy</Company>
     <Copyright>Credit to Danny Lisandy</Copyright>
-    <Version>1.0.24</Version>
-    <FileVersion>1.0.24.0</FileVersion>
+    <Version>1.0.25</Version>
+    <FileVersion>1.0.25.0</FileVersion>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>

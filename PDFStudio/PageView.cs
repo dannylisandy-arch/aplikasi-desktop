@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace PDFStudio
@@ -7,8 +8,16 @@ namespace PDFStudio
     internal enum PickMode { None, Click, Drag }
 
     /// <summary>Panel penampil satu halaman + pemilihan titik/area (koordinat dikirim dalam satuan point PDF).</summary>
-    internal class PageView : Panel
+    internal class PageView : Panel, IMessageFilter
     {
+        private const int WM_MOUSEWHEEL = 0x20A;
+        [DllImport("user32.dll")]
+        private static extern IntPtr WindowFromPoint(Point p);
+        [DllImport("user32.dll")]
+        private static extern bool IsWindowEnabled(IntPtr hWnd);
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
         private readonly PictureBox pic;
         private float pxPerPoint = 1f;
         private Point? dragStart;
@@ -19,7 +28,7 @@ namespace PDFStudio
         public event Action<RectangleF> RectPicked;
         /// <summary>Klik kanan di halaman / area abu-abu (posisi layar).</summary>
         public event Action<Point> RightClicked;
-        /// <summary>Roda mouse sampai ujung halaman: +1 = halaman berikutnya, -1 = sebelumnya.</summary>
+        /// <summary>Digulir melewati ujung halaman: +1 = halaman berikutnya, -1 = sebelumnya.</summary>
         public event Action<int> FlipRequested;
         private int wheelAccum;
         private DateTime lastFlip = DateTime.MinValue;
@@ -93,10 +102,60 @@ namespace PDFStudio
             if (Math.Abs(wheelAccum) < 120) return;              // touchpad: kumpulkan dulu
             int dir = wheelAccum < 0 ? 1 : -1;
             wheelAccum = 0;
+            RequestFlip(dir);
+        }
+
+        private void RequestFlip(int dir)
+        {
             if ((DateTime.Now - lastFlip).TotalMilliseconds < 200) return;   // cegah loncat beberapa halaman
             lastFlip = DateTime.Now;
             var h = FlipRequested;
             if (h != null) h(dir);
+        }
+
+        /// <summary>Panah / jalur scrollbar ditekan padahal sudah di ujung halaman -> pindah halaman.</summary>
+        protected override void OnScroll(ScrollEventArgs se)
+        {
+            base.OnScroll(se);
+            if (se.ScrollOrientation != ScrollOrientation.VerticalScroll || se.NewValue != se.OldValue) return;
+            if (se.Type == ScrollEventType.SmallIncrement || se.Type == ScrollEventType.LargeIncrement) RequestFlip(1);
+            else if (se.Type == ScrollEventType.SmallDecrement || se.Type == ScrollEventType.LargeDecrement) RequestFlip(-1);
+        }
+
+        /// <summary>Gulir dengan keyboard: +1 = turun, -1 = naik; di ujung halaman pindah halaman.</summary>
+        public void ScrollByKey(int dir, bool screenful)
+        {
+            int step = screenful ? Math.Max(60, ClientSize.Height - 60) : 60;
+            int before = -AutoScrollPosition.Y;
+            AutoScrollPosition = new Point(-AutoScrollPosition.X, Math.Max(0, before + dir * step));
+            if (-AutoScrollPosition.Y == before) RequestFlip(dir);
+        }
+
+        // Windows 7 mengirim roda mouse ke kontrol yang sedang fokus (mis. daftar halaman di kiri),
+        // bukan ke yang ditunjuk mouse. Bila mouse ada di atas halaman, teruskan ke sini.
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            Application.AddMessageFilter(this);
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            Application.RemoveMessageFilter(this);
+            base.OnHandleDestroyed(e);
+        }
+
+        public bool PreFilterMessage(ref Message m)
+        {
+            if (m.Msg != WM_MOUSEWHEEL || !IsHandleCreated || !HasPage || !Enabled) return false;
+            if (m.HWnd == Handle || m.HWnd == pic.Handle) return false;      // sudah ke sini
+            long lp = m.LParam.ToInt64();
+            IntPtr under = WindowFromPoint(new Point((short)(lp & 0xFFFF), (short)((lp >> 16) & 0xFFFF)));
+            if (under != Handle && under != pic.Handle) return false;
+            Control top = TopLevelControl;
+            if (top == null || !IsWindowEnabled(top.Handle)) return false;   // ada jendela dialog terbuka
+            SendMessage(Handle, m.Msg, m.WParam, m.LParam);
+            return true;
         }
 
         /// <summary>Gulung ke bagian bawah halaman (dipakai saat mundur ke halaman sebelumnya).</summary>

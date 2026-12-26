@@ -1,0 +1,32 @@
+# PDF Studio: build + uji gulir halaman di Windows untuk setiap branch/PR (tidak membuat rilis).
+# Credit to Danny Lisandy
+name: PDF Studio - uji
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'PDFStudio/**'
+      - '.github/workflows/pdfstudio-uji.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: PDFStudio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build
+        run: dotnet build PDFStudio.csproj -c Release
+      - name: Uji gulir halaman
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -STA -File tests\uji-gulir.ps1 -Exe bin\Release\net48\PDFStudio.exe

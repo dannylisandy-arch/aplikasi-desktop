@@ -1,5 +1,5 @@
 ==============================================================
-  PDF Studio v1.0.24  -  Aplikasi PDF untuk Windows 7 / 10 / 11
+  PDF Studio v1.0.25  -  Aplikasi PDF untuk Windows 7 / 10 / 11
   Credit to Danny Lisandy
 ==============================================================
 
@@ -106,6 +106,7 @@ Simpan .......... Ctrl+S  (Simpan Sebagai: Ctrl+Shift+S)
 File terakhir ... File > File Terakhir Dibuka (10 file terakhir, lalu tekan 1-0)
 Batalkan ........ Ctrl+Z  (sampai 30 langkah)
 Pindah halaman .. roda mouse (lanjut otomatis ke halaman berikut/sebelumnya),
+                  scrollbar, panah bawah/atas atau Spasi (klik halaman dulu),
                   PageUp / PageDown, klik thumbnail, atau ketik nomor
 Zoom ............ Ctrl + roda mouse, Ctrl+ +/-, Ctrl+0 = pas lebar
 
@@ -211,4 +212,4 @@ F. KEAMANAN
 Versi & riwayat perubahan: lihat CHANGELOG.txt atau menu
 Bantuan > Tentang & Changelog (F1).
 
-PDF Studio v1.0.24 - Credit to Danny Lisandy
+PDF Studio v1.0.25 - Credit to Danny Lisandy
