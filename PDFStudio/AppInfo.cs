@@ -4,14 +4,17 @@ namespace PDFStudio
     internal static class AppInfo
     {
         public const string Name = "PDF Studio";
-        public const string Version = "1.0.24";
+        public const string Version = "1.0.25";
         public const string Credit = "Credit to Danny Lisandy";
 
 
         public static string Title { get { return Name + " v" + Version; } }
 
         public const string Changelog =
-@"v1.0.24 (27-11-2026)
+@"v1.0.25 (26-12-2026)
+- Gulir ke halaman berikutnya kini jalan dari semua cara: roda mouse walaupun baru saja mengklik daftar halaman di kiri (sering terjadi di Windows 7), panah dan jalur scrollbar, serta tombol panah bawah / atas dan Spasi setelah halaman diklik.
+
+v1.0.24 (27-11-2026)
 - Gulir dengan roda mouse kini berlanjut ke halaman berikutnya saat sampai di bawah halaman, dan kembali ke halaman sebelumnya saat di atas (sebelumnya berhenti di halaman 1).
 
 v1.0.23 (23-11-2026)

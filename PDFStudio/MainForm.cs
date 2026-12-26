@@ -373,6 +373,13 @@ namespace PDFStudio
             {
                 if (keyData == Keys.PageDown) { ShowPage(pageIndex + 1, false); return true; }
                 if (keyData == Keys.PageUp) { ShowPage(pageIndex - 1, false); return true; }
+                if (viewer.Focused)
+                {
+                    if (keyData == Keys.Down) { viewer.ScrollByKey(1, false); return true; }
+                    if (keyData == Keys.Up) { viewer.ScrollByKey(-1, false); return true; }
+                    if (keyData == Keys.Space) { viewer.ScrollByKey(1, true); return true; }
+                    if (keyData == (Keys.Shift | Keys.Space)) { viewer.ScrollByKey(-1, true); return true; }
+                }
             }
             return base.ProcessCmdKey(ref msg, keyData);
         }
