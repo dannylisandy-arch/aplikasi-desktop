@@ -1,4 +1,4 @@
-MediaPro Player v1.0.13
+MediaPro Player v1.0.14
 ======================
 Media player mirip GOM / KMPlayer untuk Windows 7 SP1, 8, 8.1, 10 dan 11.
 Credit to Danny Lisandy
@@ -6,10 +6,10 @@ Credit to Danny Lisandy
 
 CARA PALING CEPAT (CUKUP 1 KLIK)
 --------------------------------
-1. Ekstrak MediaPro-v1.0.13.zip (di mana saja, mis. Downloads).
+1. Ekstrak MediaPro-v1.0.14.zip (di mana saja, mis. Downloads).
 2. Buka folder MediaPro, dobel-klik  BUAT-INSTALLER.bat
 3. Tunggu sampai muncul "SELESAI!". Folder installer-output terbuka otomatis
-   berisi  MediaPro-Setup-v1.0.13.exe  -> itu yang dibagikan ke klien.
+   berisi  MediaPro-Setup-v1.0.14.exe  -> itu yang dibagikan ke klien.
 
 Semua langkah dikerjakan otomatis oleh BUAT-INSTALLER.bat:
 - Komponen VLC (mesin pemutar) dan .NET Framework 4.8 dicari sendiri, berurutan:

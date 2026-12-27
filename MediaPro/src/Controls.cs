@@ -151,7 +151,7 @@ namespace MediaPro
         private void SetFromX(int x) { Value = (int)Math.Round(Math.Max(0, Math.Min(1, (x - 2) / (double)Math.Max(1, Width - 4))) * Max); }
         protected override void OnMouseDown(MouseEventArgs e) { if (e.Button == MouseButtons.Left) { Capture = true; SetFromX(e.X); } }
         protected override void OnMouseMove(MouseEventArgs e) { if (Capture) SetFromX(e.X); }
-        protected override void OnMouseUp(MouseEventArgs e) { Capture = false; }
+        protected override void OnMouseUp(MouseEventArgs e) { Capture = false; if (ValueChanged != null) ValueChanged(this, EventArgs.Empty); }
 
         protected override void OnPaint(PaintEventArgs e)
         {

@@ -1,6 +1,12 @@
 MediaPro Player - Riwayat Versi
 ================================
 
+v1.0.14 (27 Des 26)
+- Perbaikan: suara kini langsung berubah SAAT slider volume digeser, tidak
+  menunggu slider dilepas. Penyebab: pengiriman volume memakai timer yang
+  tertahan oleh Windows selama mouse bergerak. Sekarang volume dikirim
+  langsung saat digeser (paling sering tiap 40 ms).
+
 v1.0.13 (29 Nov 26)
 - Perbaikan suara film 5.1 (WEB/Netflix, dll.) sangat kecil walau 200%:
   banyak laptop/driver melaporkan speaker 5.1/7.1 walau hanya ada 2 speaker

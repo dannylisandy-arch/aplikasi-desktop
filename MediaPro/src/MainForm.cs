@@ -71,6 +71,7 @@ namespace MediaPro
         private readonly Timer clickTimer = new Timer();
         private readonly Timer volTimer = new Timer();
         private DateTime volReapplyAt = DateTime.MinValue;
+        private int lastVolPush = Environment.TickCount - 1000;
         private ToolStripMenuItem miTopMost, miShuffle, miVisual, miAutoFolder, miNormalize, miStereo;
 
         // ---------- state ----------
@@ -117,7 +118,7 @@ namespace MediaPro
             timer.Tick += OnTick;
             clickTimer.Interval = Math.Max(150, SystemInformation.DoubleClickTime);
             clickTimer.Tick += delegate { clickTimer.Stop(); TogglePause(); };
-            volTimer.Interval = 80;
+            volTimer.Interval = 45;
             volTimer.Tick += delegate { PushVolume(); };
 
             DragEnter += OnDragEnter;
@@ -1056,9 +1057,17 @@ namespace MediaPro
         {
             lblVol.Text = vol.Value + "%";
             if (muted && vol.Value > 0 && !loadingPrefs) muted = false;
-            // Dikirim ke VLC paling sering tiap 80 ms (bukan setiap piksel geseran slider):
-            // perubahan beruntun terlalu cepat membuat output audio Windows tersendat/kresek.
-            if (player != null && !volTimer.Enabled) volTimer.Start();
+            // Dikirim ke VLC LANGSUNG saat slider digeser, paling sering tiap 40 ms.
+            // v1.0.10-1.0.13 hanya memakai Timer: selama mouse menggeser slider, Windows terus
+            // mengirim pesan gerak mouse + gambar ulang, dan pesan timer (prioritas terendah)
+            // baru diproses setelah mouse dilepas - akibatnya suara baru berubah saat dilepas.
+            // Timer kini hanya untuk nilai terakhir bila geseran berhenti di tengah jeda 40 ms.
+            if (player != null)
+            {
+                int now = Environment.TickCount;
+                if (unchecked(now - lastVolPush) >= 40 || unchecked(now - lastVolPush) < 0) PushVolume();
+                else if (!volTimer.Enabled) volTimer.Start();
+            }
             bVol.Kind = muted || vol.Value == 0 ? IconKind.Mute : IconKind.Volume;
             if (notify) Osd("Volume " + vol.Value + "%" + (vol.Value > 100 ? " (penguat)" : ""));
         }
@@ -1067,6 +1076,7 @@ namespace MediaPro
         private void PushVolume()
         {
             volTimer.Stop();
+            lastVolPush = Environment.TickCount;
             if (player == null) return;
             player.SetVolume(vol.Value);
             player.SetMute(muted);

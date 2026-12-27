@@ -8,21 +8,26 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Danny Lisandy")]
 [assembly: AssemblyProduct("MediaPro Player")]
 [assembly: AssemblyCopyright("Credit to Danny Lisandy")]
-[assembly: AssemblyVersion("1.0.13.0")]
-[assembly: AssemblyFileVersion("1.0.13.0")]
-[assembly: AssemblyInformationalVersion("1.0.13")]
+[assembly: AssemblyVersion("1.0.14.0")]
+[assembly: AssemblyFileVersion("1.0.14.0")]
+[assembly: AssemblyInformationalVersion("1.0.14")]
 
 namespace MediaPro
 {
     internal static class AppInfo
     {
         public const string Name = "MediaPro Player";
-        public const string Version = "1.0.13";
+        public const string Version = "1.0.14";
         public const string Credit = "Credit to Danny Lisandy";
 
         public const string Changelog =
             "MediaPro Player - Riwayat Versi\r\n" +
             "================================\r\n\r\n" +
+            "v1.0.14 (27 Des 26)\r\n" +
+            "- Perbaikan: suara kini langsung berubah SAAT slider volume digeser, tidak\r\n" +
+            "  menunggu slider dilepas. Penyebab: pengiriman volume memakai timer yang\r\n" +
+            "  tertahan oleh Windows selama mouse bergerak. Sekarang volume dikirim\r\n" +
+            "  langsung saat digeser (paling sering tiap 40 ms).\r\n\r\n" +
             "v1.0.13 (29 Nov 26)\r\n" +
             "- Perbaikan suara film 5.1 (WEB/Netflix, dll.) sangat kecil walau 200%:\r\n" +
             "  banyak laptop/driver melaporkan speaker 5.1/7.1 walau hanya ada 2 speaker\r\n" +
