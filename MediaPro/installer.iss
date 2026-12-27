@@ -1,7 +1,7 @@
 ; MediaPro Player - skrip Inno Setup 6
 ; Credit to Danny Lisandy
 #define AppName "MediaPro Player"
-#define AppVer "1.0.13"
+#define AppVer "1.0.14"
 #define DotNetFile "ndp48-x86-x64-allos-enu.exe"
 #if FileExists(SourcePath + "redist\" + DotNetFile)
   #define DotNetBundled
@@ -34,7 +34,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 #else
 ArchitecturesInstallIn64BitMode=x64
 #endif
-VersionInfoVersion=1.0.13.0
+VersionInfoVersion=1.0.14.0
 VersionInfoDescription={#AppName} Setup
 
 [Tasks]
